@@ -112,7 +112,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &lt;img&gt; 标签中使用。 |  -  |
+|**200** | 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &#x60;&lt;img&gt;&#x60; 标签中使用。 |  -  |
 |**404** | 未找到指定类别的图片。 |  -  |
 |**500** | 服务器内部错误。 |  -  |
 

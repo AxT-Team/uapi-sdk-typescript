@@ -5,7 +5,12 @@ All URIs are relative to *https://uapis.cn*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**getSaying**](#getsaying) | **GET** /saying | 一言|
+|[**getSayingDaily**](#getsayingdaily) | **GET** /saying/daily | 每日一言|
+|[**getSayingList**](#getsayinglist) | **GET** /saying/list | 一言语料库目录|
+|[**getSayingMoment**](#getsayingmoment) | **GET** /saying/moment | 按当前时段推荐一言|
 |[**getSayingRandom**](#getsayingrandom) | **GET** /saying/random | 一言（随机/每日/场景/此刻）|
+|[**getSayingRecommend**](#getsayingrecommend) | **GET** /saying/recommend | 按场景推荐一言|
+|[**postSayingMatch**](#postsayingmatch) | **POST** /saying/match | 按文本关键词匹配一言|
 
 # **getSaying**
 > GetSaying200Response getSaying()
@@ -49,6 +54,171 @@ No authorization required
 |-------------|-------------|------------------|
 |**200** | 请求成功！返回一条随机的语录。 |  -  |
 |**500** | 当语料库为空或无法读取时。 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSayingDaily**
+> GetSayingDaily200Response getSayingDaily()
+
+返回与当前日期及调用凭证绑定的确定性每日语料。
+
+### Example
+
+```typescript
+import {
+    PoemApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new PoemApi(configuration);
+
+let source: string; //语料库来源过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let category: string; //语料分类过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let tag: string; //语料标签过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getSayingDaily(
+    source,
+    category,
+    tag
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **source** | [**string**] | 语料库来源过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **category** | [**string**] | 语料分类过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **tag** | [**string**] | 语料标签过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+
+
+### Return type
+
+**GetSayingDaily200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回每日语料 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSayingList**
+> GetSayingList200Response getSayingList()
+
+返回可用的语料库、分类与标签目录。
+
+### Example
+
+```typescript
+import {
+    PoemApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new PoemApi(configuration);
+
+let source: string; //按语料库来源过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getSayingList(
+    source
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **source** | [**string**] | 按语料库来源过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+
+
+### Return type
+
+**GetSayingList200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回语料库目录 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSayingMoment**
+> GetSayingMoment200Response getSayingMoment()
+
+根据当前时间段自动推荐贴合心境的语料。
+
+### Example
+
+```typescript
+import {
+    PoemApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new PoemApi(configuration);
+
+let source: string; //语料库来源过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let category: string; //语料分类过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let tag: string; //语料标签过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getSayingMoment(
+    source,
+    category,
+    tag
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **source** | [**string**] | 语料库来源过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **category** | [**string**] | 语料分类过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **tag** | [**string**] | 语料标签过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+
+
+### Return type
+
+**GetSayingMoment200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回当前时段推荐语料 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -114,6 +284,118 @@ No authorization required
 |**200** | 请求成功。&#x60;random&#x60; 模式直接返回语录对象；&#x60;daily&#x60; / &#x60;recommend&#x60; / &#x60;moment&#x60; 模式返回带模式信息的包装对象，语录本体在 &#x60;item&#x60; 字段中。 |  -  |
 |**400** | 参数无效。通常是由于指定的推荐场景不存在，或者过滤参数格式有误。 |  -  |
 |**404** | 未找到满足当前过滤条件的语录数据。 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSayingRecommend**
+> GetSayingRecommend200Response getSayingRecommend()
+
+根据传入的场景参数（scene）推荐匹配的语料。
+
+### Example
+
+```typescript
+import {
+    PoemApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new PoemApi(configuration);
+
+let scene: string; //推荐场景标识。 (optional) (default to undefined)
+let source: string; //语料库来源过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let category: string; //语料分类过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+let tag: string; //语料标签过滤，支持逗号分隔多个值。 (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getSayingRecommend(
+    scene,
+    source,
+    category,
+    tag
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **scene** | [**string**] | 推荐场景标识。 | (optional) defaults to undefined|
+| **source** | [**string**] | 语料库来源过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **category** | [**string**] | 语料分类过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+| **tag** | [**string**] | 语料标签过滤，支持逗号分隔多个值。 | (optional) defaults to undefined|
+
+
+### Return type
+
+**GetSayingRecommend200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回场景推荐语料 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postSayingMatch**
+> PostSayingMatch200Response postSayingMatch(postSayingMatchRequest)
+
+按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+
+### Example
+
+```typescript
+import {
+    PoemApi,
+    Configuration,
+    PostSayingMatchRequest
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new PoemApi(configuration);
+
+let postSayingMatchRequest: PostSayingMatchRequest; //
+
+const { status, data } = await apiInstance.postSayingMatch(
+    postSayingMatchRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **postSayingMatchRequest** | **PostSayingMatchRequest**|  | |
+
+
+### Return type
+
+**PostSayingMatch200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回匹配结果 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

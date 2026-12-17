@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **include_nearby** | **boolean** | 是否开启前后最近节日查询。 | [optional] [default to undefined]
 **month** | **string** | 月视图查询参数。month 模式下为 YYYY-MM，其余模式下为空字符串。 | [optional] [default to undefined]
 **nearby_limit** | **number** | 前后最近节日返回数量上限。 | [optional] [default to undefined]
+**region** | **string** | 节假日地区：CN（中国大陆）或 HK（香港）。 | [optional] [default to undefined]
 **timezone** | **string** | 实际生效的时区。 | [optional] [default to undefined]
 **year** | **string** | 年视图查询参数。year 模式下为 YYYY，其余模式下为空字符串。 | [optional] [default to undefined]
 
@@ -27,6 +28,7 @@ const instance: GetMiscHolidayCalendar200ResponseQuery = {
     include_nearby,
     month,
     nearby_limit,
+    region,
     timezone,
     year,
 };

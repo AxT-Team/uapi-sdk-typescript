@@ -16,7 +16,8 @@ Name | Type | Description | Notes
 **group_id** | **string** | 群号 | [optional] [default to undefined]
 **group_memo** | **string** | 群公告/简介（可选） | [optional] [default to undefined]
 **group_name** | **string** | 群名称 | [optional] [default to undefined]
-**join_url** | **string** | 加群链接（QR码URL） | [optional] [default to undefined]
+**join_qrcode** | **string** | 加群二维码图片 URL（内容同 &#x60;join_url&#x60;） | [optional] [default to undefined]
+**join_url** | **string** | 加群链接 | [optional] [default to undefined]
 **last_updated** | **string** | 最后更新时间（ISO 8601格式） | [optional] [default to undefined]
 **max_member_count** | **number** | 最大成员数 | [optional] [default to undefined]
 **member_count** | **number** | 当前成员数 | [optional] [default to undefined]
@@ -41,6 +42,7 @@ const instance: GetSocialQqGroupinfo200Response = {
     group_id,
     group_memo,
     group_name,
+    join_qrcode,
     join_url,
     last_updated,
     max_member_count,

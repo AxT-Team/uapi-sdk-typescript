@@ -1,5 +1,6 @@
 # GetGithubUser400ResponseOneOf
 
+参数组合冲突
 
 ## Properties
 

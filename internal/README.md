@@ -53,6 +53,7 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *DefaultApi* | [**getSearchEngines**](docs/DefaultApi.md#getsearchengines) | **GET** /search/engines | 搜索引擎配置
 *DefaultApi* | [**getSensitiveWordAnalyzeQuery**](docs/DefaultApi.md#getsensitivewordanalyzequery) | **GET** /sensitive-word/analyze-query | 敏感词分析 (GET)
+*DefaultApi* | [**postExecutionRun**](docs/DefaultApi.md#postexecutionrun) | **POST** /execution/run | 在线运行代码
 *DefaultApi* | [**postSearchAggregate**](docs/DefaultApi.md#postsearchaggregate) | **POST** /search/aggregate | 智能搜索
 *DefaultApi* | [**postSensitiveWordAnalyze**](docs/DefaultApi.md#postsensitivewordanalyze) | **POST** /sensitive-word/analyze | 分析敏感词
 *DefaultApi* | [**postSensitiveWordQuickCheck**](docs/DefaultApi.md#postsensitivewordquickcheck) | **POST** /text/profanitycheck | 敏感词检测（快速）
@@ -60,6 +61,8 @@ Class | Method | HTTP request | Description
 *AIGCApi* | [**postWatermarkEmbed**](docs/AIGCApi.md#postwatermarkembed) | **POST** /watermark/embed | 添加图片隐水印
 *AIGCApi* | [**postWatermarkLabel**](docs/AIGCApi.md#postwatermarklabel) | **POST** /watermark/label | 添加 AI 生成内容标识
 *AIGCApi* | [**postWatermarkProducerCode**](docs/AIGCApi.md#postwatermarkproducercode) | **POST** /watermark/producer-code | 生成 AIGC 服务提供者编码
+*AIModelsApi* | [**getAiModels**](docs/AIModelsApi.md#getaimodels) | **GET** /ai/models | 查询 AI 模型列表
+*BillingApi* | [**getBillingBalance**](docs/BillingApi.md#getbillingbalance) | **GET** /billing/balance | 查询账户余额与配额快照
 *ClipzyApi* | [**getClipzyGet**](docs/ClipzyApi.md#getclipzyget) | **GET** /api/get | 步骤2 (方法一): 获取加密数据
 *ClipzyApi* | [**getClipzyRaw**](docs/ClipzyApi.md#getclipzyraw) | **GET** /api/raw/{id} | 步骤2 (方法二): 获取原始文本
 *ClipzyApi* | [**postClipzyStore**](docs/ClipzyApi.md#postclipzystore) | **POST** /api/store | 步骤1：上传加密数据
@@ -69,7 +72,13 @@ Class | Method | HTTP request | Description
 *DailyApi* | [**getDailyWord**](docs/DailyApi.md#getdailyword) | **GET** /daily/word | 每日单词
 *DictionaryApi* | [**getDictionaryAudio**](docs/DictionaryApi.md#getdictionaryaudio) | **GET** /dictionary/audio | 单词发音
 *DictionaryApi* | [**getDictionaryLookup**](docs/DictionaryApi.md#getdictionarylookup) | **GET** /dictionary/lookup | 单词查询
+*DictionaryApi* | [**getDictionarySuggest**](docs/DictionaryApi.md#getdictionarysuggest) | **GET** /dictionary/suggest | 词典推荐语
+*FoodApi* | [**getFoodIngredient**](docs/FoodApi.md#getfoodingredient) | **GET** /food/ingredient | 食材搜索
+*FoodApi* | [**getFoodIngredientDetail**](docs/FoodApi.md#getfoodingredientdetail) | **GET** /food/ingredient/detail | 食材营养详情
+*FoodApi* | [**getFoodRecipe**](docs/FoodApi.md#getfoodrecipe) | **GET** /food/recipe | 菜谱搜索
+*FoodApi* | [**getFoodRecipeDetail**](docs/FoodApi.md#getfoodrecipedetail) | **GET** /food/recipe/detail | 菜谱详情
 *GameApi* | [**getGameEpicFree**](docs/GameApi.md#getgameepicfree) | **GET** /game/epic-free | Epic 免费游戏
+*GameApi* | [**getGameMinecraftBedrockstatus**](docs/GameApi.md#getgameminecraftbedrockstatus) | **GET** /game/minecraft/bedrockstatus | 查询 MC 基岩版服务器
 *GameApi* | [**getGameMinecraftHistoryid**](docs/GameApi.md#getgameminecrafthistoryid) | **GET** /game/minecraft/historyid | 查询 MC 曾用名
 *GameApi* | [**getGameMinecraftMods**](docs/GameApi.md#getgameminecraftmods) | **GET** /game/minecraft/mods | 搜索 MC Mod/插件
 *GameApi* | [**getGameMinecraftServerstatus**](docs/GameApi.md#getgameminecraftserverstatus) | **GET** /game/minecraft/serverstatus | 查询 MC 服务器
@@ -86,6 +95,7 @@ Class | Method | HTTP request | Description
 *ImageApi* | [**postImageCompress**](docs/ImageApi.md#postimagecompress) | **POST** /image/compress | 无损压缩图片
 *ImageApi* | [**postImageDecode**](docs/ImageApi.md#postimagedecode) | **POST** /image/decode | 解码并缩放图片
 *ImageApi* | [**postImageFrombase64**](docs/ImageApi.md#postimagefrombase64) | **POST** /image/frombase64 | 通过Base64编码上传图片
+*ImageApi* | [**postImageMatting**](docs/ImageApi.md#postimagematting) | **POST** /image/matting | 图片抠图（背景移除）
 *ImageApi* | [**postImageMotou**](docs/ImageApi.md#postimagemotou) | **POST** /image/motou | 生成摸摸头GIF
 *ImageApi* | [**postImageNsfw**](docs/ImageApi.md#postimagensfw) | **POST** /image/nsfw | 图片敏感检测
 *ImageApi* | [**postImageOcr**](docs/ImageApi.md#postimageocr) | **POST** /image/ocr | 通用 OCR 文字识别
@@ -120,7 +130,12 @@ Class | Method | HTTP request | Description
 *NetworkApi* | [**getNetworkWhois**](docs/NetworkApi.md#getnetworkwhois) | **GET** /network/whois | 查询域名的WHOIS注册信息
 *NetworkApi* | [**getNetworkWxdomain**](docs/NetworkApi.md#getnetworkwxdomain) | **GET** /network/wxdomain | 检查域名在微信中的访问状态
 *PoemApi* | [**getSaying**](docs/PoemApi.md#getsaying) | **GET** /saying | 一言
+*PoemApi* | [**getSayingDaily**](docs/PoemApi.md#getsayingdaily) | **GET** /saying/daily | 每日一言
+*PoemApi* | [**getSayingList**](docs/PoemApi.md#getsayinglist) | **GET** /saying/list | 一言语料库目录
+*PoemApi* | [**getSayingMoment**](docs/PoemApi.md#getsayingmoment) | **GET** /saying/moment | 按当前时段推荐一言
 *PoemApi* | [**getSayingRandom**](docs/PoemApi.md#getsayingrandom) | **GET** /saying/random | 一言（随机/每日/场景/此刻）
+*PoemApi* | [**getSayingRecommend**](docs/PoemApi.md#getsayingrecommend) | **GET** /saying/recommend | 按场景推荐一言
+*PoemApi* | [**postSayingMatch**](docs/PoemApi.md#postsayingmatch) | **POST** /saying/match | 按文本关键词匹配一言
 *RandomApi* | [**getAnswerbookAsk**](docs/RandomApi.md#getanswerbookask) | **GET** /answerbook/ask | 答案之书
 *RandomApi* | [**getRandomImage**](docs/RandomApi.md#getrandomimage) | **GET** /random/image | 随机图片
 *RandomApi* | [**getRandomString**](docs/RandomApi.md#getrandomstring) | **GET** /random/string | 随机字符串
@@ -134,6 +149,8 @@ Class | Method | HTTP request | Description
 *SocialApi* | [**getSocialBilibiliVideoinfo**](docs/SocialApi.md#getsocialbilibilivideoinfo) | **GET** /social/bilibili/videoinfo | 查询 B站视频
 *SocialApi* | [**getSocialQqGroupinfo**](docs/SocialApi.md#getsocialqqgroupinfo) | **GET** /social/qq/groupinfo | 查询 QQ 群信息
 *SocialApi* | [**getSocialQqUserinfo**](docs/SocialApi.md#getsocialqquserinfo) | **GET** /social/qq/userinfo | 查询 QQ 信息
+*StatusApi* | [**getStatusInfo**](docs/StatusApi.md#getstatusinfo) | **GET** /status/info | 获取应用版本信息
+*StatusApi* | [**getStatusOverview**](docs/StatusApi.md#getstatusoverview) | **GET** /status/overview | 获取公开状态概览
 *StatusApi* | [**getStatusRatelimit**](docs/StatusApi.md#getstatusratelimit) | **GET** /status/ratelimit | 限流状态
 *StatusApi* | [**getStatusUsage**](docs/StatusApi.md#getstatususage) | **GET** /status/usage | 获取API端点使用统计
 *TextApi* | [**getTextMd5**](docs/TextApi.md#gettextmd5) | **GET** /text/md5 | MD5 哈希
@@ -161,13 +178,15 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
- - [Base64](docs/Base64.md)
- - [DailyRecommendMoment](docs/DailyRecommendMoment.md)
- - [DailyRecommendMomentItem](docs/DailyRecommendMomentItem.md)
- - [DailyRecommendMomentScene](docs/DailyRecommendMomentScene.md)
  - [FormatJson](docs/FormatJson.md)
  - [FormatJsonTrivia](docs/FormatJsonTrivia.md)
  - [FormatJsonTriviaOptionsInner](docs/FormatJsonTriviaOptionsInner.md)
+ - [GetAiModels200Response](docs/GetAiModels200Response.md)
+ - [GetAiModels200ResponseDataInner](docs/GetAiModels200ResponseDataInner.md)
+ - [GetAiModels200ResponseMeta](docs/GetAiModels200ResponseMeta.md)
+ - [GetAiModels400Response](docs/GetAiModels400Response.md)
+ - [GetAiModels502Response](docs/GetAiModels502Response.md)
+ - [GetAiModels504Response](docs/GetAiModels504Response.md)
  - [GetAiTranslateLanguages200Response](docs/GetAiTranslateLanguages200Response.md)
  - [GetAiTranslateLanguages200ResponseData](docs/GetAiTranslateLanguages200ResponseData.md)
  - [GetAiTranslateLanguages200ResponseDataContextsInner](docs/GetAiTranslateLanguages200ResponseDataContextsInner.md)
@@ -179,6 +198,9 @@ Class | Method | HTTP request | Description
  - [GetAnswerbookAsk500Response](docs/GetAnswerbookAsk500Response.md)
  - [GetAvatarGravatar400Response](docs/GetAvatarGravatar400Response.md)
  - [GetAvatarGravatar404Response](docs/GetAvatarGravatar404Response.md)
+ - [GetBillingBalance200Response](docs/GetBillingBalance200Response.md)
+ - [GetBillingBalance200ResponseLimitsInner](docs/GetBillingBalance200ResponseLimitsInner.md)
+ - [GetBillingBalance200ResponseQuotaBucketsInner](docs/GetBillingBalance200ResponseQuotaBucketsInner.md)
  - [GetClipzyGet200Response](docs/GetClipzyGet200Response.md)
  - [GetClipzyGet400Response](docs/GetClipzyGet400Response.md)
  - [GetClipzyGet404Response](docs/GetClipzyGet404Response.md)
@@ -206,9 +228,27 @@ Class | Method | HTTP request | Description
  - [GetDictionaryLookup200ResponseEntryWordFormsInner](docs/GetDictionaryLookup200ResponseEntryWordFormsInner.md)
  - [GetDictionaryLookup404Response](docs/GetDictionaryLookup404Response.md)
  - [GetDictionaryLookup502Response](docs/GetDictionaryLookup502Response.md)
+ - [GetDictionarySuggest200Response](docs/GetDictionarySuggest200Response.md)
+ - [GetDictionarySuggest200ResponseSuggestionsInner](docs/GetDictionarySuggest200ResponseSuggestionsInner.md)
+ - [GetDictionarySuggest502Response](docs/GetDictionarySuggest502Response.md)
+ - [GetFoodIngredient200Response](docs/GetFoodIngredient200Response.md)
+ - [GetFoodIngredient200ResponseItemsInner](docs/GetFoodIngredient200ResponseItemsInner.md)
+ - [GetFoodIngredient400Response](docs/GetFoodIngredient400Response.md)
+ - [GetFoodIngredient404Response](docs/GetFoodIngredient404Response.md)
+ - [GetFoodIngredientDetail200Response](docs/GetFoodIngredientDetail200Response.md)
+ - [GetFoodIngredientDetail200ResponseUnitsInner](docs/GetFoodIngredientDetail200ResponseUnitsInner.md)
+ - [GetFoodIngredientDetail400Response](docs/GetFoodIngredientDetail400Response.md)
+ - [GetFoodRecipe200Response](docs/GetFoodRecipe200Response.md)
+ - [GetFoodRecipe200ResponseItemsInner](docs/GetFoodRecipe200ResponseItemsInner.md)
+ - [GetFoodRecipeDetail200Response](docs/GetFoodRecipeDetail200Response.md)
+ - [GetFoodRecipeDetail200ResponseStepsInner](docs/GetFoodRecipeDetail200ResponseStepsInner.md)
+ - [GetFoodRecipeDetail400Response](docs/GetFoodRecipeDetail400Response.md)
  - [GetGameEpicFree200Response](docs/GetGameEpicFree200Response.md)
  - [GetGameEpicFree200ResponseDataInner](docs/GetGameEpicFree200ResponseDataInner.md)
  - [GetGameEpicFree500Response](docs/GetGameEpicFree500Response.md)
+ - [GetGameMinecraftBedrockstatus200Response](docs/GetGameMinecraftBedrockstatus200Response.md)
+ - [GetGameMinecraftBedrockstatus400Response](docs/GetGameMinecraftBedrockstatus400Response.md)
+ - [GetGameMinecraftBedrockstatus500Response](docs/GetGameMinecraftBedrockstatus500Response.md)
  - [GetGameMinecraftHistoryid200Response](docs/GetGameMinecraftHistoryid200Response.md)
  - [GetGameMinecraftHistoryid200ResponseHistoryInner](docs/GetGameMinecraftHistoryid200ResponseHistoryInner.md)
  - [GetGameMinecraftHistoryid200ResponseResultsInner](docs/GetGameMinecraftHistoryid200ResponseResultsInner.md)
@@ -398,9 +438,20 @@ Class | Method | HTTP request | Description
  - [GetRandomString500Response](docs/GetRandomString500Response.md)
  - [GetSaying200Response](docs/GetSaying200Response.md)
  - [GetSaying500Response](docs/GetSaying500Response.md)
+ - [GetSayingDaily200Response](docs/GetSayingDaily200Response.md)
+ - [GetSayingDaily200ResponseItem](docs/GetSayingDaily200ResponseItem.md)
+ - [GetSayingList200Response](docs/GetSayingList200Response.md)
+ - [GetSayingMoment200Response](docs/GetSayingMoment200Response.md)
  - [GetSayingRandom200Response](docs/GetSayingRandom200Response.md)
+ - [GetSayingRandom200ResponseOneOf](docs/GetSayingRandom200ResponseOneOf.md)
+ - [GetSayingRandom200ResponseOneOf1](docs/GetSayingRandom200ResponseOneOf1.md)
+ - [GetSayingRandom200ResponseOneOf1Item](docs/GetSayingRandom200ResponseOneOf1Item.md)
+ - [GetSayingRandom200ResponseOneOf1Scene](docs/GetSayingRandom200ResponseOneOf1Scene.md)
+ - [GetSayingRandom200ResponseOneOfAuthorinfo](docs/GetSayingRandom200ResponseOneOfAuthorinfo.md)
  - [GetSayingRandom400Response](docs/GetSayingRandom400Response.md)
  - [GetSayingRandom404Response](docs/GetSayingRandom404Response.md)
+ - [GetSayingRecommend200Response](docs/GetSayingRecommend200Response.md)
+ - [GetSayingRecommend200ResponseScene](docs/GetSayingRecommend200ResponseScene.md)
  - [GetSearchEngines200Response](docs/GetSearchEngines200Response.md)
  - [GetSearchEngines200ResponseEngine](docs/GetSearchEngines200ResponseEngine.md)
  - [GetSearchEngines200ResponseLimits](docs/GetSearchEngines200ResponseLimits.md)
@@ -446,6 +497,8 @@ Class | Method | HTTP request | Description
  - [GetSocialQqUserinfo200ResponsePrivilegeIcons](docs/GetSocialQqUserinfo200ResponsePrivilegeIcons.md)
  - [GetSocialQqUserinfo400Response](docs/GetSocialQqUserinfo400Response.md)
  - [GetSocialQqUserinfo404Response](docs/GetSocialQqUserinfo404Response.md)
+ - [GetStatusInfo200Response](docs/GetStatusInfo200Response.md)
+ - [GetStatusOverview200Response](docs/GetStatusOverview200Response.md)
  - [GetStatusRatelimit200Response](docs/GetStatusRatelimit200Response.md)
  - [GetStatusRatelimit401Response](docs/GetStatusRatelimit401Response.md)
  - [GetStatusUsage200Response](docs/GetStatusUsage200Response.md)
@@ -467,13 +520,12 @@ Class | Method | HTTP request | Description
  - [GetWebparseExtractimages500Response](docs/GetWebparseExtractimages500Response.md)
  - [GetWebparseMetadata200Response](docs/GetWebparseMetadata200Response.md)
  - [GetWebparseMetadata500Response](docs/GetWebparseMetadata500Response.md)
- - [HTML](docs/HTML.md)
- - [Markdown](docs/Markdown.md)
  - [PostAiTranslate200Response](docs/PostAiTranslate200Response.md)
  - [PostAiTranslate200ResponseData](docs/PostAiTranslate200ResponseData.md)
  - [PostAiTranslate200ResponsePerformance](docs/PostAiTranslate200ResponsePerformance.md)
  - [PostAiTranslate400Response](docs/PostAiTranslate400Response.md)
  - [PostAiTranslate401Response](docs/PostAiTranslate401Response.md)
+ - [PostAiTranslate422Response](docs/PostAiTranslate422Response.md)
  - [PostAiTranslate429Response](docs/PostAiTranslate429Response.md)
  - [PostAiTranslate500Response](docs/PostAiTranslate500Response.md)
  - [PostAiTranslateRequest](docs/PostAiTranslateRequest.md)
@@ -486,6 +538,13 @@ Class | Method | HTTP request | Description
  - [PostConvertJson200Response](docs/PostConvertJson200Response.md)
  - [PostConvertJson400Response](docs/PostConvertJson400Response.md)
  - [PostConvertJsonRequest](docs/PostConvertJsonRequest.md)
+ - [PostExecutionRun200Response](docs/PostExecutionRun200Response.md)
+ - [PostExecutionRun400Response](docs/PostExecutionRun400Response.md)
+ - [PostExecutionRun413Response](docs/PostExecutionRun413Response.md)
+ - [PostExecutionRun503Response](docs/PostExecutionRun503Response.md)
+ - [PostExecutionRun504Response](docs/PostExecutionRun504Response.md)
+ - [PostExecutionRunRequest](docs/PostExecutionRunRequest.md)
+ - [PostExecutionRunRequestNetwork](docs/PostExecutionRunRequestNetwork.md)
  - [PostImageCompress400Response](docs/PostImageCompress400Response.md)
  - [PostImageCompress500Response](docs/PostImageCompress500Response.md)
  - [PostImageDecode400Response](docs/PostImageDecode400Response.md)
@@ -498,6 +557,15 @@ Class | Method | HTTP request | Description
  - [PostImageFrombase64400Response](docs/PostImageFrombase64400Response.md)
  - [PostImageFrombase64500Response](docs/PostImageFrombase64500Response.md)
  - [PostImageFrombase64Request](docs/PostImageFrombase64Request.md)
+ - [PostImageMatting200Response](docs/PostImageMatting200Response.md)
+ - [PostImageMatting400Response](docs/PostImageMatting400Response.md)
+ - [PostImageMatting400ResponseOneOf](docs/PostImageMatting400ResponseOneOf.md)
+ - [PostImageMatting400ResponseOneOf1](docs/PostImageMatting400ResponseOneOf1.md)
+ - [PostImageMatting400ResponseOneOf2](docs/PostImageMatting400ResponseOneOf2.md)
+ - [PostImageMatting413Response](docs/PostImageMatting413Response.md)
+ - [PostImageMatting415Response](docs/PostImageMatting415Response.md)
+ - [PostImageMatting502Response](docs/PostImageMatting502Response.md)
+ - [PostImageMatting503Response](docs/PostImageMatting503Response.md)
  - [PostImageMotou400Response](docs/PostImageMotou400Response.md)
  - [PostImageMotou500Response](docs/PostImageMotou500Response.md)
  - [PostImageNsfw200Response](docs/PostImageNsfw200Response.md)
@@ -511,6 +579,7 @@ Class | Method | HTTP request | Description
  - [PostImageOcr400Response](docs/PostImageOcr400Response.md)
  - [PostImageOcr400ResponseOneOf](docs/PostImageOcr400ResponseOneOf.md)
  - [PostImageOcr400ResponseOneOf1](docs/PostImageOcr400ResponseOneOf1.md)
+ - [PostImageOcr400ResponseOneOf2](docs/PostImageOcr400ResponseOneOf2.md)
  - [PostImageOcr413Response](docs/PostImageOcr413Response.md)
  - [PostImageOcr415Response](docs/PostImageOcr415Response.md)
  - [PostImageOcr502Response](docs/PostImageOcr502Response.md)
@@ -523,6 +592,9 @@ Class | Method | HTTP request | Description
  - [PostMiscDateDiff200Response](docs/PostMiscDateDiff200Response.md)
  - [PostMiscDateDiff400Response](docs/PostMiscDateDiff400Response.md)
  - [PostMiscDateDiffRequest](docs/PostMiscDateDiffRequest.md)
+ - [PostSayingMatch200Response](docs/PostSayingMatch200Response.md)
+ - [PostSayingMatch200ResponseResultsInner](docs/PostSayingMatch200ResponseResultsInner.md)
+ - [PostSayingMatchRequest](docs/PostSayingMatchRequest.md)
  - [PostSearchAggregate200Response](docs/PostSearchAggregate200Response.md)
  - [PostSearchAggregate200ResponseMetadata](docs/PostSearchAggregate200ResponseMetadata.md)
  - [PostSearchAggregate200ResponseMetadataRequestParams](docs/PostSearchAggregate200ResponseMetadataRequestParams.md)
@@ -540,6 +612,7 @@ Class | Method | HTTP request | Description
  - [PostSensitiveWordAnalyze429Response](docs/PostSensitiveWordAnalyze429Response.md)
  - [PostSensitiveWordAnalyzeRequest](docs/PostSensitiveWordAnalyzeRequest.md)
  - [PostSensitiveWordQuickCheck200Response](docs/PostSensitiveWordQuickCheck200Response.md)
+ - [PostSensitiveWordQuickCheck413Response](docs/PostSensitiveWordQuickCheck413Response.md)
  - [PostSensitiveWordQuickCheckRequest](docs/PostSensitiveWordQuickCheckRequest.md)
  - [PostTextAesDecrypt200Response](docs/PostTextAesDecrypt200Response.md)
  - [PostTextAesDecrypt400Response](docs/PostTextAesDecrypt400Response.md)
@@ -572,6 +645,7 @@ Class | Method | HTTP request | Description
  - [PostTextMarkdownToHtml400Response](docs/PostTextMarkdownToHtml400Response.md)
  - [PostTextMarkdownToHtml400ResponseOneOf](docs/PostTextMarkdownToHtml400ResponseOneOf.md)
  - [PostTextMarkdownToHtml400ResponseOneOf1](docs/PostTextMarkdownToHtml400ResponseOneOf1.md)
+ - [PostTextMarkdownToHtml400ResponseOneOf2](docs/PostTextMarkdownToHtml400ResponseOneOf2.md)
  - [PostTextMarkdownToHtml413Response](docs/PostTextMarkdownToHtml413Response.md)
  - [PostTextMarkdownToHtml500Response](docs/PostTextMarkdownToHtml500Response.md)
  - [PostTextMarkdownToHtml503Response](docs/PostTextMarkdownToHtml503Response.md)
@@ -581,8 +655,10 @@ Class | Method | HTTP request | Description
  - [PostTextMarkdownToPdf400ResponseOneOf1](docs/PostTextMarkdownToPdf400ResponseOneOf1.md)
  - [PostTextMarkdownToPdf400ResponseOneOf2](docs/PostTextMarkdownToPdf400ResponseOneOf2.md)
  - [PostTextMarkdownToPdf400ResponseOneOf3](docs/PostTextMarkdownToPdf400ResponseOneOf3.md)
+ - [PostTextMarkdownToPdf400ResponseOneOf4](docs/PostTextMarkdownToPdf400ResponseOneOf4.md)
  - [PostTextMarkdownToPdf413Response](docs/PostTextMarkdownToPdf413Response.md)
  - [PostTextMarkdownToPdf413ResponseOneOf](docs/PostTextMarkdownToPdf413ResponseOneOf.md)
+ - [PostTextMarkdownToPdf413ResponseOneOf1](docs/PostTextMarkdownToPdf413ResponseOneOf1.md)
  - [PostTextMarkdownToPdf500Response](docs/PostTextMarkdownToPdf500Response.md)
  - [PostTextMarkdownToPdf502Response](docs/PostTextMarkdownToPdf502Response.md)
  - [PostTextMarkdownToPdf503Response](docs/PostTextMarkdownToPdf503Response.md)
@@ -614,8 +690,6 @@ Class | Method | HTTP request | Description
  - [PostWatermarkProducerCodeRequest](docs/PostWatermarkProducerCodeRequest.md)
  - [PostWebTomarkdownAsync202Response](docs/PostWebTomarkdownAsync202Response.md)
  - [PostWebTomarkdownAsync400Response](docs/PostWebTomarkdownAsync400Response.md)
- - [Random](docs/Random.md)
- - [RandomAuthorinfo](docs/RandomAuthorinfo.md)
 
 
 <a id="documentation-for-authorization"></a>

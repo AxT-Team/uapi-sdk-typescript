@@ -1,5 +1,6 @@
 # PostImageOcr400ResponseOneOf
 
+缺少图片来源
 
 ## Properties
 

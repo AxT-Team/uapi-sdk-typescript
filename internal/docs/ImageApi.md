@@ -13,6 +13,7 @@ All URIs are relative to *https://uapis.cn*
 |[**postImageCompress**](#postimagecompress) | **POST** /image/compress | 无损压缩图片|
 |[**postImageDecode**](#postimagedecode) | **POST** /image/decode | 解码并缩放图片|
 |[**postImageFrombase64**](#postimagefrombase64) | **POST** /image/frombase64 | 通过Base64编码上传图片|
+|[**postImageMatting**](#postimagematting) | **POST** /image/matting | 图片抠图（背景移除）|
 |[**postImageMotou**](#postimagemotou) | **POST** /image/motou | 生成摸摸头GIF|
 |[**postImageNsfw**](#postimagensfw) | **POST** /image/nsfw | 图片敏感检测|
 |[**postImageOcr**](#postimageocr) | **POST** /image/ocr | 通用 OCR 文字识别|
@@ -72,7 +73,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: image/png, application/json
+ - **Accept**: image/*, application/json
 
 
 ### HTTP response details
@@ -87,7 +88,7 @@ No authorization required
 # **getImageBingDaily**
 > File getImageBingDaily()
 
-这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
 ### Example
 
@@ -103,12 +104,14 @@ const apiInstance = new ImageApi(configuration);
 let date: string; //壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。 (optional) (default to undefined)
 let random: boolean; //是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。 (optional) (default to false)
 let resolution: '4k' | '1080'; //返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。 (optional) (default to '4k')
+let market: 'zh-CN' | 'en-US' | 'ja-JP' | 'en-GB' | 'de-DE' | 'en-CA' | 'en-IN' | 'fr-FR' | 'fr-CA' | 'it-IT' | 'es-ES' | 'pt-BR'; //壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。 (optional) (default to 'zh-CN')
 let format: 'image' | 'json' | 'redirect'; //响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。 (optional) (default to 'image')
 
 const { status, data } = await apiInstance.getImageBingDaily(
     date,
     random,
     resolution,
+    market,
     format
 );
 ```
@@ -120,6 +123,7 @@ const { status, data } = await apiInstance.getImageBingDaily(
 | **date** | [**string**] | 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 | (optional) defaults to undefined|
 | **random** | [**boolean**] | 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 | (optional) defaults to false|
 | **resolution** | [**&#39;4k&#39; | &#39;1080&#39;**]**Array<&#39;4k&#39; &#124; &#39;1080&#39;>** | 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 | (optional) defaults to '4k'|
+| **market** | [**&#39;zh-CN&#39; | &#39;en-US&#39; | &#39;ja-JP&#39; | &#39;en-GB&#39; | &#39;de-DE&#39; | &#39;en-CA&#39; | &#39;en-IN&#39; | &#39;fr-FR&#39; | &#39;fr-CA&#39; | &#39;it-IT&#39; | &#39;es-ES&#39; | &#39;pt-BR&#39;**]**Array<&#39;zh-CN&#39; &#124; &#39;en-US&#39; &#124; &#39;ja-JP&#39; &#124; &#39;en-GB&#39; &#124; &#39;de-DE&#39; &#124; &#39;en-CA&#39; &#124; &#39;en-IN&#39; &#124; &#39;fr-FR&#39; &#124; &#39;fr-CA&#39; &#124; &#39;it-IT&#39; &#124; &#39;es-ES&#39; &#124; &#39;pt-BR&#39;>** | 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 | (optional) defaults to 'zh-CN'|
 | **format** | [**&#39;image&#39; | &#39;json&#39; | &#39;redirect&#39;**]**Array<&#39;image&#39; &#124; &#39;json&#39; &#124; &#39;redirect&#39;>** | 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 | (optional) defaults to 'image'|
 
 
@@ -134,7 +138,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: image/jpeg, application/json
+ - **Accept**: image/webp, application/json
 
 
 ### HTTP response details
@@ -151,7 +155,7 @@ No authorization required
 # **getImageBingDailyHistory**
 > GetImageBingDailyHistory200Response getImageBingDailyHistory()
 
-这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
 ### Example
 
@@ -435,7 +439,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: multipart/form-data
- - **Accept**: image/png, application/json
+ - **Accept**: image/*, application/json
 
 
 ### HTTP response details
@@ -582,6 +586,92 @@ No authorization required
 |**200** | 上传成功！返回图片的访问地址。 |  -  |
 |**400** | 请求失败。可能的原因有：请求体不是有效的JSON，缺少 &#x60;imageData&#x60; 字段，或者 &#x60;imageData&#x60; 的内容不是有效的Base64 Data URI。 |  -  |
 |**500** | 服务器内部错误。在解码或保存图片文件时发生了未知错误。请稍后重试。 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postImageMatting**
+> PostImageMatting200Response postImageMatting()
+
+还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+
+### Example
+
+```typescript
+import {
+    ImageApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new ImageApi(configuration);
+
+let backgroundColor: string; //合成的底色。仅在 output=background 时生效。 (optional) (default to undefined)
+let featherPx: number; //对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional) (default to undefined)
+let file: File; //待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional) (default to undefined)
+let imageBase64: string; //图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional) (default to undefined)
+let imageName: string; //自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional) (default to undefined)
+let jpegQuality: number; //JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。 (optional) (default to undefined)
+let model: string; //选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional) (default to 'general')
+let outFormat: string; //期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional) (default to 'png')
+let output: string; //输出内容的形态。不传时默认输出 cutout。 (optional) (default to 'cutout')
+let threshold: number; //alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional) (default to undefined)
+let url: string; //公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional) (default to undefined)
+
+const { status, data } = await apiInstance.postImageMatting(
+    backgroundColor,
+    featherPx,
+    file,
+    imageBase64,
+    imageName,
+    jpegQuality,
+    model,
+    outFormat,
+    output,
+    threshold,
+    url
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **backgroundColor** | [**string**] | 合成的底色。仅在 output&#x3D;background 时生效。 | (optional) defaults to undefined|
+| **featherPx** | [**number**] | 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 | (optional) defaults to undefined|
+| **file** | [**File**] | 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 | (optional) defaults to undefined|
+| **imageBase64** | [**string**] | 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 | (optional) defaults to undefined|
+| **imageName** | [**string**] | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 | (optional) defaults to undefined|
+| **jpegQuality** | [**number**] | JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 | (optional) defaults to undefined|
+| **model** | [**string**]**Array<&#39;general&#39; &#124; &#39;fast&#39; &#124; &#39;portrait&#39; &#124; &#39;sharp&#39;>** | 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 | (optional) defaults to 'general'|
+| **outFormat** | [**string**]**Array<&#39;png&#39; &#124; &#39;webp&#39; &#124; &#39;jpeg&#39;>** | 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 | (optional) defaults to 'png'|
+| **output** | [**string**]**Array<&#39;cutout&#39; &#124; &#39;mask&#39; &#124; &#39;background&#39;>** | 输出内容的形态。不传时默认输出 cutout。 | (optional) defaults to 'cutout'|
+| **threshold** | [**number**] | alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 | (optional) defaults to undefined|
+| **url** | [**string**] | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 | (optional) defaults to undefined|
+
+
+### Return type
+
+**PostImageMatting200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 抠图成功，返回结果图片的 Base64 数据与基础图像信息。 |  -  |
+|**400** | 请求参数有误。常见原因包括：缺少图片来源、同时提交了多个来源、格式互相冲突等。 |  -  |
+|**413** | 提交的图片大小超出了云端限制（最大 16MB）。 |  -  |
+|**415** | 不支持的文件格式。请确保提交的是常见的静态图片（PNG、JPEG、WebP）。 |  -  |
+|**502** | 图像抓取失败或处理过程中发生网络波动，请稍后再试。 |  -  |
+|**503** | 抠图服务暂时不可用或排队队列已满。 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -882,7 +972,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: multipart/form-data
- - **Accept**: image/png, application/json
+ - **Accept**: image/*, application/json
 
 
 ### HTTP response details

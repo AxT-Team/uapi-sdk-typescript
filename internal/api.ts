@@ -23,87 +23,6 @@ import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
-export interface Base64 {
-    'code'?: string;
-    'message'?: string;
-}
-/**
- * 包装对象。外层字段随 mode 不同而不同，语录本体统一放在 item 中。
- */
-export interface DailyRecommendMoment {
-    /**
-     * 仅 moment 模式返回，服务器当前时间，ISO 8601 格式。
-     */
-    'currentTime'?: string;
-    /**
-     * 仅 daily 模式返回，对应日期，格式 YYYY-MM-DD。
-     */
-    'date'?: string;
-    'item'?: DailyRecommendMomentItem;
-    /**
-     * 当前运行模式。
-     */
-    'mode'?: string;
-    'scene'?: DailyRecommendMomentScene;
-    /**
-     * 当次结果的确定性种子。
-     */
-    'seed'?: string;
-    /**
-     * 仅 moment 模式返回，命中的时段标识。
-     */
-    'timeSegment'?: string;
-}
-/**
- * 语录本体。
- */
-export interface DailyRecommendMomentItem {
-    /**
-     * 作者或说话者。
-     */
-    'author'?: string;
-    'authorinfo'?: RandomAuthorinfo;
-    /**
-     * 语录分类。
-     */
-    'category'?: string;
-    /**
-     * 语录正文。
-     */
-    'content'?: string;
-    /**
-     * 正文字数。
-     */
-    'contentLength'?: number;
-    /**
-     * 所属语料库标识。
-     */
-    'corpus'?: string;
-    /**
-     * 语料入库时间戳（秒），部分语料返回。
-     */
-    'createdAt'?: string;
-    /**
-     * 命中的标签，部分模式返回。
-     */
-    'matchedTags'?: Array<string>;
-    /**
-     * 语录出处或来源。
-     */
-    'source'?: string;
-    /**
-     * 语录唯一标识。
-     */
-    'uuid'?: string;
-}
-/**
- * 仅 recommend 模式返回，命中的场景画像。
- */
-export interface DailyRecommendMomentScene {
-    'description'?: string;
-    'key'?: string;
-    'name'?: string;
-}
 export interface FormatJson {
     'copyright'?: string;
     'copyright_link'?: string;
@@ -130,6 +49,88 @@ export interface FormatJsonTriviaOptionsInner {
     'bullet'?: string;
     'text'?: string;
     'url'?: string;
+}
+export interface GetAiModels200Response {
+    /**
+     * 模型数据列表。
+     */
+    'data'?: Array<GetAiModels200ResponseDataInner>;
+    'meta'?: GetAiModels200ResponseMeta;
+}
+export interface GetAiModels200ResponseDataInner {
+    /**
+     * 模型支持的进阶能力标签。
+     */
+    'capabilities'?: Array<string>;
+    /**
+     * 模型唯一标识符。
+     */
+    'id'?: string;
+    /**
+     * 支持的输入模态列表。
+     */
+    'input_modalities'?: Array<string>;
+    /**
+     * 模型展示名称。
+     */
+    'name'?: string;
+    /**
+     * 支持的输出模态列表。
+     */
+    'output_modalities'?: Array<string>;
+    /**
+     * 所属厂商。
+     */
+    'provider'?: string;
+    /**
+     * 模型类型。
+     */
+    'type'?: string;
+}
+/**
+ * 列表分页与状态元数据。
+ */
+export interface GetAiModels200ResponseMeta {
+    /**
+     * 目录快照的生成时间。
+     */
+    'generated_at'?: string;
+    /**
+     * 是否还有下一页。
+     */
+    'has_more'?: boolean;
+    /**
+     * 单次请求数量上限。
+     */
+    'limit'?: number;
+    /**
+     * 当前页码。
+     */
+    'page'?: number;
+    /**
+     * 本次实际返回的数量。
+     */
+    'returned'?: number;
+    /**
+     * 当前目录数据是否陈旧（长时间未更新）。
+     */
+    'stale'?: boolean;
+    /**
+     * 符合条件的总模型数。
+     */
+    'total'?: number;
+}
+export interface GetAiModels400Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetAiModels502Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetAiModels504Response {
+    'code'?: string;
+    'message'?: string;
 }
 export interface GetAiTranslateLanguages200Response {
     'data'?: GetAiTranslateLanguages200ResponseData;
@@ -180,6 +181,53 @@ export interface GetAvatarGravatar400Response {
 export interface GetAvatarGravatar404Response {
     'code'?: string;
     'message'?: string;
+}
+export interface GetBillingBalance200Response {
+    'accountId'?: number;
+    'activeQuotaBuckets'?: number;
+    'authenticated'?: boolean;
+    'balance'?: number;
+    'balanceFallback'?: boolean;
+    'balanceLimit'?: number;
+    'balanceRemaining'?: number;
+    'creditsLimit'?: number;
+    'creditsRemaining'?: number;
+    'creditsUsed'?: number;
+    'currency'?: string;
+    'defaultStopOnEmpty'?: boolean;
+    'limits'?: Array<GetBillingBalance200ResponseLimitsInner>;
+    'quotaBuckets'?: Array<GetBillingBalance200ResponseQuotaBucketsInner>;
+    'quotaLimit'?: number;
+    'quotaRemaining'?: number;
+    'quotaResetAt'?: string;
+    'quotaUsed'?: number;
+    'quotaWindowSeconds'?: number;
+    'source'?: string;
+    'unit'?: string;
+    'visitorQuotaLimit'?: number;
+    'visitorQuotaRemaining'?: number;
+    'visitorQuotaResetAt'?: string;
+    'visitorQuotaUsed'?: number;
+}
+export interface GetBillingBalance200ResponseLimitsInner {
+    'limit'?: number;
+    'name'?: string;
+    'remaining'?: number;
+    'resetAfterSeconds'?: number;
+    'resetAt'?: string;
+    'unit'?: string;
+    'used'?: number;
+    'windowSeconds'?: number;
+}
+export interface GetBillingBalance200ResponseQuotaBucketsInner {
+    'bucketId'?: number;
+    'consumedUnits'?: number;
+    'expired'?: boolean;
+    'expiresAt'?: string;
+    'initialUnits'?: number;
+    'remainingUnits'?: number;
+    'resourceCode'?: string;
+    'resourceName'?: string;
 }
 export interface GetClipzyGet200Response {
     /**
@@ -329,6 +377,167 @@ export interface GetDictionaryLookup502Response {
     'code'?: string;
     'message'?: string;
 }
+export interface GetDictionarySuggest200Response {
+    'count'?: number;
+    'query'?: string;
+    'suggestions'?: Array<GetDictionarySuggest200ResponseSuggestionsInner>;
+}
+export interface GetDictionarySuggest200ResponseSuggestionsInner {
+    /**
+     * 简短释义（部分词汇可能没有释义）
+     */
+    'meaning'?: string;
+    /**
+     * 推荐的候选单词
+     */
+    'word'?: string;
+}
+export interface GetDictionarySuggest502Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetFoodIngredient200Response {
+    'count'?: number;
+    'items'?: Array<GetFoodIngredient200ResponseItemsInner>;
+    'keyword'?: string;
+    'total_pages'?: number;
+}
+export interface GetFoodIngredient200ResponseItemsInner {
+    /**
+     * 每 100 克热量（大卡）
+     */
+    'calory'?: string;
+    /**
+     * 每 100 克碳水化合物（克）
+     */
+    'carbohydrate'?: number;
+    /**
+     * 食材编码，用于详情接口
+     */
+    'code'?: string;
+    /**
+     * 1 绿灯 / 2 黄灯 / 3 红灯
+     */
+    'health_light'?: number;
+    'name'?: string;
+    'thumb_image_url'?: string;
+    /**
+     * 热量对应的克重基准
+     */
+    'weight'?: string;
+}
+export interface GetFoodIngredient400Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetFoodIngredient404Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetFoodIngredientDetail200Response {
+    'appraise'?: string;
+    /**
+     * 每 100 克热量（大卡）
+     */
+    'calory'?: string;
+    /**
+     * 每 100 克热量（千焦）
+     */
+    'calory_kj'?: string;
+    /**
+     * 碳水化合物（克/100克）
+     */
+    'carbohydrate'?: string;
+    'code'?: string;
+    /**
+     * 脂肪（克/100克）
+     */
+    'fat'?: string;
+    /**
+     * 膳食纤维（克/100克）
+     */
+    'fiber_dietary'?: string;
+    /**
+     * 升糖指数
+     */
+    'gi'?: string;
+    /**
+     * 血糖负荷
+     */
+    'gl'?: string;
+    'health_light'?: number;
+    'is_liquid'?: boolean;
+    'large_image_url'?: string;
+    'name'?: string;
+    /**
+     * 钠含量（毫克/100克）
+     */
+    'natrium'?: string;
+    /**
+     * 蛋白质（克/100克）
+     */
+    'protein'?: string;
+    'thumb_image_url'?: string;
+    'units'?: Array<GetFoodIngredientDetail200ResponseUnitsInner>;
+    'weight'?: string;
+}
+export interface GetFoodIngredientDetail200ResponseUnitsInner {
+    'amount'?: string;
+    /**
+     * 该单位对应热量
+     */
+    'calory'?: string;
+    'unit'?: string;
+    /**
+     * 该单位对应克重
+     */
+    'weight'?: string;
+}
+export interface GetFoodIngredientDetail400Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetFoodRecipe200Response {
+    'count'?: number;
+    'items'?: Array<GetFoodRecipe200ResponseItemsInner>;
+    'keyword'?: string;
+}
+export interface GetFoodRecipe200ResponseItemsInner {
+    /**
+     * 封面图
+     */
+    'cover'?: string;
+    /**
+     * 菜谱唯一 ID，请原样传给详情接口
+     */
+    'id'?: string;
+    'title'?: string;
+}
+export interface GetFoodRecipeDetail200Response {
+    'category'?: string;
+    'cover'?: string;
+    'description'?: string;
+    'id'?: string;
+    'ingredients'?: Array<string>;
+    /**
+     * 综合评分（满分 10 分）
+     */
+    'rating'?: string;
+    'steps'?: Array<GetFoodRecipeDetail200ResponseStepsInner>;
+    'title'?: string;
+}
+export interface GetFoodRecipeDetail200ResponseStepsInner {
+    /**
+     * 步骤配图（部分步骤可能无配图）
+     */
+    'image'?: string;
+    'step'?: number;
+    'text'?: string;
+}
+export interface GetFoodRecipeDetail400Response {
+    'code'?: string;
+    'message'?: string;
+}
 export interface GetGameEpicFree200Response {
     /**
      * 免费游戏列表数组。
@@ -394,6 +603,84 @@ export interface GetGameEpicFree200ResponseDataInner {
     'title'?: string;
 }
 export interface GetGameEpicFree500Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetGameMinecraftBedrockstatus200Response {
+    /**
+     * 服务端类型标识，MCPE 代表基岩版，MCEE 代表教育版。
+     */
+    'edition'?: string;
+    /**
+     * 服务器的默认游戏模式。
+     */
+    'gamemode'?: string;
+    /**
+     * 服务器域名解析后的 IP 地址。
+     */
+    'ip'?: string;
+    /**
+     * 云端接口服务器到目标服务器的网络测速耗时（毫秒）。
+     */
+    'latency_ms'?: number;
+    /**
+     * 服务器配置的最大玩家容量（大型服务器常伪造此数值以显示热度）。
+     */
+    'max_players'?: number;
+    /**
+     * 第一行 MOTD 的纯文本格式。
+     */
+    'motd_clean'?: string;
+    /**
+     * 第一行 MOTD 的 HTML 渲染格式，内置的颜色码已被转为内联样式，可直接在前端渲染展示。
+     */
+    'motd_html'?: string;
+    /**
+     * 服务器当前是否在线。为 false 时其余字段均不会被返回。
+     */
+    'online'?: boolean;
+    /**
+     * 当前在线的玩家数量。
+     */
+    'players'?: number;
+    /**
+     * 实际查询的基岩版端口。
+     */
+    'port'?: number;
+    /**
+     * 服务端广播的 IPv4 端口（部分服务器可能不返回此字段）。
+     */
+    'port_v4'?: number;
+    /**
+     * 服务端广播的 IPv6 端口（部分服务器可能不返回此字段）。
+     */
+    'port_v6'?: number;
+    /**
+     * 基岩版底层的网络协议版本号。
+     */
+    'protocol'?: number;
+    /**
+     * 服务端唯一的 GUID（以字符串格式返回，防止 JavaScript 大整数精度丢失）。
+     */
+    'server_guid'?: string;
+    /**
+     * 第二行 MOTD 的纯文本格式。
+     */
+    'sub_motd_clean'?: string;
+    /**
+     * 基岩版特有的第二行 MOTD 的 HTML 渲染格式（部分服务器此字段可能为空）。
+     */
+    'sub_motd_html'?: string;
+    /**
+     * 服务端上报的版本字符串。注意：部分服务器可能会将此字段修改为任意的广告文本。
+     */
+    'version'?: string;
+}
+export interface GetGameMinecraftBedrockstatus400Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface GetGameMinecraftBedrockstatus500Response {
     'code'?: string;
     'message'?: string;
 }
@@ -700,7 +987,7 @@ export interface GetGithubRepo200Response {
     /**
      * 协作者列表。受权限限制时可能为 null 或空数组。
      */
-    'collaborators'?: Array<GetGithubRepo200ResponseCollaboratorsInner> | null;
+    'collaborators'?: Array<GetGithubRepo200ResponseCollaboratorsInner>;
     /**
      * 创建时间（ISO 8601）。
      */
@@ -745,7 +1032,7 @@ export interface GetGithubRepo200Response {
      * 语言统计（键为语言名，值为代码字节数）。
      */
     'languages'?: { [key: string]: number; };
-    'latest_release'?: GetGithubRepo200ResponseLatestRelease | null;
+    'latest_release'?: GetGithubRepo200ResponseLatestRelease;
     /**
      * 开源许可证名称。
      */
@@ -1161,6 +1448,9 @@ export interface GetGithubUser200ResponseRepositoriesInner {
  */
 export type GetGithubUser400Response = GetGithubUser400ResponseOneOf | GetGithubUser400ResponseOneOf1;
 
+/**
+ * 参数组合冲突
+ */
 export interface GetGithubUser400ResponseOneOf {
     /**
      * 错误码。
@@ -1171,6 +1461,9 @@ export interface GetGithubUser400ResponseOneOf {
      */
     'error'?: string;
 }
+/**
+ * 非法的作用域
+ */
 export interface GetGithubUser400ResponseOneOf1 {
     /**
      * 错误码。
@@ -1625,6 +1918,10 @@ export interface GetMiscHolidayCalendar200ResponseQuery {
      */
     'nearby_limit'?: number;
     /**
+     * 节假日地区：CN（中国大陆）或 HK（香港）。
+     */
+    'region'?: string;
+    /**
      * 实际生效的时区。
      */
     'timezone'?: string;
@@ -1681,6 +1978,9 @@ export interface GetMiscHolidayCalendar400Response {
  */
 export type GetMiscHotboard200Response = GetMiscHotboard200ResponseOneOf | GetMiscHotboard200ResponseOneOf1;
 
+/**
+ * 默认模式 / 时光机模式
+ */
 export interface GetMiscHotboard200ResponseOneOf {
     /**
      * 热榜条目列表。
@@ -1692,10 +1992,13 @@ export interface GetMiscHotboard200ResponseOneOf {
     'snapshot_time'?: number;
     'type'?: string;
     /**
-     * 热榜更新时间。时光机模式下对应返回快照的更新时间。
+     * 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
      */
     'update_time'?: string;
 }
+/**
+ * 搜索模式
+ */
 export interface GetMiscHotboard200ResponseOneOf1 {
     /**
      * 匹配到的结果数量。
@@ -1974,6 +2277,10 @@ export interface GetMiscMovieRatingRank200ResponseChannelsInnerItemsInner {
     'title'?: string;
 }
 export interface GetMiscPhoneinfo200Response {
+    /**
+     * 归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。
+     */
+    'area_code'?: string;
     'city'?: string;
     'province'?: string;
     /**
@@ -3027,13 +3334,17 @@ export interface GetMiscWeather200ResponseLifeIndicesUv {
     'level'?: string;
 }
 /**
- * 分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+ * 分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
  */
 export interface GetMiscWeather200ResponseMinutelyPrecip {
     /**
-     * 精确到2分钟的数据点
+     * 分钟级降水数据点，相邻点间隔见 granularity_minutes
      */
     'data'?: Array<GetMiscWeather200ResponseMinutelyPrecipDataInner>;
+    /**
+     * 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+     */
+    'granularity_minutes'?: number;
     /**
      * 降水描述
      */
@@ -3366,6 +3677,10 @@ export type GetNetworkWhois200Response = GetNetworkWhois200ResponseOneOf | GetNe
  */
 export interface GetNetworkWhois200ResponseOneOf {
     /**
+     * 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+     */
+    'registered'?: boolean;
+    /**
      * WHOIS 原始文本，返回未经处理的原始 WHOIS 查询结果文本。
      */
     'whois'?: string;
@@ -3374,6 +3689,10 @@ export interface GetNetworkWhois200ResponseOneOf {
  * ### JSON格式响应 当 `format=json` 时，`whois` 字段返回结构化的JSON对象。  > [!NOTE] > **注意**：返回的具体字段可能因域名注册局和隐私保护设置而异。某些敏感信息可能会被部分隐藏或标记为 `REDACTED FOR PRIVACY`。
  */
 export interface GetNetworkWhois200ResponseOneOf1 {
+    /**
+     * 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+     */
+    'registered'?: boolean;
     /**
      * 结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。
      */
@@ -3432,11 +3751,196 @@ export interface GetSaying500Response {
     'details'?: object;
     'message'?: string;
 }
+export interface GetSayingDaily200Response {
+    'date'?: string;
+    'item'?: GetSayingDaily200ResponseItem;
+    'mode'?: string;
+    'seed'?: string;
+}
+export interface GetSayingDaily200ResponseItem {
+    /**
+     * 作者
+     */
+    'author'?: string;
+    /**
+     * 所属分类
+     */
+    'category'?: string;
+    /**
+     * 语料正文
+     */
+    'content'?: string;
+    /**
+     * 正文长度
+     */
+    'contentLength'?: number;
+    /**
+     * 所属语料库
+     */
+    'corpus'?: string;
+    /**
+     * 创建时间
+     */
+    'createdAt'?: string;
+    /**
+     * 命中的标签列表
+     */
+    'matchedTags'?: Array<string>;
+    /**
+     * 出处/来源
+     */
+    'source'?: string;
+    /**
+     * 语料唯一标识
+     */
+    'uuid'?: string;
+}
+export interface GetSayingList200Response {
+    'categories'?: Array<string>;
+    'corpora'?: Array<string>;
+    'tags'?: Array<string>;
+}
+export interface GetSayingMoment200Response {
+    'currentTime'?: string;
+    'item'?: GetSayingDaily200ResponseItem;
+    'mode'?: string;
+    'seed'?: string;
+    'timeSegment'?: string;
+}
 /**
  * @type GetSayingRandom200Response
  */
-export type GetSayingRandom200Response = DailyRecommendMoment | Random;
+export type GetSayingRandom200Response = GetSayingRandom200ResponseOneOf | GetSayingRandom200ResponseOneOf1;
 
+/**
+ * 随机模式 (random)
+ */
+export interface GetSayingRandom200ResponseOneOf {
+    /**
+     * 作者或说话者。
+     */
+    'author'?: string;
+    'authorinfo'?: GetSayingRandom200ResponseOneOfAuthorinfo;
+    /**
+     * 语录分类。
+     */
+    'category'?: string;
+    /**
+     * 语录正文。
+     */
+    'content'?: string;
+    /**
+     * 正文字数。
+     */
+    'contentLength'?: number;
+    /**
+     * 所属语料库标识。
+     */
+    'corpus'?: string;
+    /**
+     * 语料入库时间戳（秒），部分语料返回。
+     */
+    'createdAt'?: string;
+    /**
+     * 命中的标签，部分模式返回。
+     */
+    'matchedTags'?: Array<string>;
+    /**
+     * 语录出处或来源。
+     */
+    'source'?: string;
+    /**
+     * 语录唯一标识。
+     */
+    'uuid'?: string;
+}
+/**
+ * 包装对象。外层字段随 mode 不同而不同，语录本体统一放在 item 中。
+ */
+export interface GetSayingRandom200ResponseOneOf1 {
+    /**
+     * 仅 moment 模式返回，服务器当前时间，ISO 8601 格式。
+     */
+    'currentTime'?: string;
+    /**
+     * 仅 daily 模式返回，对应日期，格式 YYYY-MM-DD。
+     */
+    'date'?: string;
+    'item'?: GetSayingRandom200ResponseOneOf1Item;
+    /**
+     * 当前运行模式。
+     */
+    'mode'?: string;
+    'scene'?: GetSayingRandom200ResponseOneOf1Scene;
+    /**
+     * 当次结果的确定性种子。
+     */
+    'seed'?: string;
+    /**
+     * 仅 moment 模式返回，命中的时段标识。
+     */
+    'timeSegment'?: string;
+}
+/**
+ * 语录本体。
+ */
+export interface GetSayingRandom200ResponseOneOf1Item {
+    /**
+     * 作者或说话者。
+     */
+    'author'?: string;
+    'authorinfo'?: GetSayingRandom200ResponseOneOfAuthorinfo;
+    /**
+     * 语录分类。
+     */
+    'category'?: string;
+    /**
+     * 语录正文。
+     */
+    'content'?: string;
+    /**
+     * 正文字数。
+     */
+    'contentLength'?: number;
+    /**
+     * 所属语料库标识。
+     */
+    'corpus'?: string;
+    /**
+     * 语料入库时间戳（秒），部分语料返回。
+     */
+    'createdAt'?: string;
+    /**
+     * 命中的标签，部分模式返回。
+     */
+    'matchedTags'?: Array<string>;
+    /**
+     * 语录出处或来源。
+     */
+    'source'?: string;
+    /**
+     * 语录唯一标识。
+     */
+    'uuid'?: string;
+}
+/**
+ * 仅 recommend 模式返回，命中的场景画像。
+ */
+export interface GetSayingRandom200ResponseOneOf1Scene {
+    'description'?: string;
+    'key'?: string;
+    'name'?: string;
+}
+/**
+ * 作者扩展信息，部分语料返回。
+ */
+export interface GetSayingRandom200ResponseOneOfAuthorinfo {
+    'bio'?: string;
+    'description'?: string;
+    'id'?: string;
+    'link'?: string;
+    'name'?: string;
+}
 export interface GetSayingRandom400Response {
     'code'?: string;
     'message'?: string;
@@ -3444,6 +3948,17 @@ export interface GetSayingRandom400Response {
 export interface GetSayingRandom404Response {
     'code'?: string;
     'message'?: string;
+}
+export interface GetSayingRecommend200Response {
+    'item'?: GetSayingDaily200ResponseItem;
+    'mode'?: string;
+    'scene'?: GetSayingRecommend200ResponseScene;
+    'seed'?: string;
+}
+export interface GetSayingRecommend200ResponseScene {
+    'description'?: string;
+    'key'?: string;
+    'name'?: string;
 }
 export interface GetSearchEngines200Response {
     'engine'?: GetSearchEngines200ResponseEngine;
@@ -3619,7 +4134,7 @@ export interface GetSocialBilibiliLiveroom200Response {
      * 本次直播开始的时间，格式为 `YYYY-MM-DD HH:mm:ss`。如果未开播，则为空字符串。
      */
     'live_time'?: string;
-    'new_pendants'?: GetSocialBilibiliLiveroom200ResponseNewPendants | null;
+    'new_pendants'?: GetSocialBilibiliLiveroom200ResponseNewPendants;
     /**
      * 直播间当前的人气值（对应你文档里的 PopularValue，不代表真实在线人数）。
      */
@@ -3661,8 +4176,8 @@ export interface GetSocialBilibiliLiveroom200Response {
  * 主播佩戴信息。
  */
 export interface GetSocialBilibiliLiveroom200ResponseNewPendants {
-    'badge'?: GetSocialBilibiliLiveroom200ResponseNewPendantsBadge | null;
-    'frame'?: GetSocialBilibiliLiveroom200ResponseNewPendantsFrame | null;
+    'badge'?: GetSocialBilibiliLiveroom200ResponseNewPendantsBadge;
+    'frame'?: GetSocialBilibiliLiveroom200ResponseNewPendantsFrame;
 }
 /**
  * 徽章信息。
@@ -3698,27 +4213,27 @@ export interface GetSocialBilibiliReplies200Response {
     /**
      * 评论区配置。不同视频或不同权限下可能为 null。
      */
-    'config'?: object | null;
+    'config'?: any;
     /**
      * 评论区控制信息。没有数据时为 null。
      */
-    'control'?: object | null;
+    'control'?: any;
     /**
      * 游标翻页信息。部分场景下为 null。
      */
-    'cursor'?: object | null;
+    'cursor'?: any;
     /**
      * 评论折叠相关信息。没有数据时为 null。
      */
-    'folder'?: object | null;
+    'folder'?: any;
     /**
      * 热门评论列表。结构与 `replies` 中的对象一致。如果当前页是第一页，且有热门评论，则此数组非空。
      */
-    'hots'?: Array<object> | null;
+    'hots'?: Array<object>;
     /**
      * 评论区公告信息。没有公告时为 null。
      */
-    'notice'?: object | null;
+    'notice'?: any;
     'page'?: GetSocialBilibiliReplies200ResponsePage;
     /**
      * 当前页的评论列表。
@@ -3727,11 +4242,11 @@ export interface GetSocialBilibiliReplies200Response {
     /**
      * 置顶评论信息。没有置顶评论时为 null。
      */
-    'top'?: object | null;
+    'top'?: any;
     /**
      * UP 主相关信息。无数据时为 null。
      */
-    'upper'?: object | null;
+    'upper'?: any;
     /**
      * 评论区投票相关状态值。没有投票时通常为 0。
      */
@@ -3968,7 +4483,7 @@ export interface GetSocialBilibiliVideoinfo200Response {
      * 视频所属的子分区名称。
      */
     'tname'?: string;
-    'ugc_season'?: GetSocialBilibiliVideoinfo200ResponseUgcSeason | null;
+    'ugc_season'?: GetSocialBilibiliVideoinfo200ResponseUgcSeason;
     /**
      * 稿件分P总数。如果是单P视频，则为1。
      */
@@ -4385,7 +4900,11 @@ export interface GetSocialQqGroupinfo200Response {
      */
     'group_name'?: string;
     /**
-     * 加群链接（QR码URL）
+     * 加群二维码图片 URL（内容同 `join_url`）
+     */
+    'join_qrcode'?: string;
+    /**
+     * 加群链接
      */
     'join_url'?: string;
     /**
@@ -4490,9 +5009,9 @@ export interface GetSocialQqUserinfo200Response {
     /**
      * QQ等级。用户隐藏时返回 null
      */
-    'qq_level'?: number | null;
+    'qq_level'?: any;
     /**
-     * 注册时间（ISO 8601格式）
+     * QQ 注册时间（ISO 8601 格式）
      */
     'reg_time'?: string;
     /**
@@ -4500,7 +5019,7 @@ export interface GetSocialQqUserinfo200Response {
      */
     'sex'?: string;
     /**
-     * 腾讯影视会员等级（可选）
+     * 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
      */
     'video_vip_level'?: number;
     /**
@@ -4550,6 +5069,34 @@ export interface GetSocialQqUserinfo404Response {
     'code'?: string;
     'details'?: object;
     'message'?: string;
+}
+export interface GetStatusInfo200Response {
+    /**
+     * Go 运行时版本
+     */
+    'go_version'?: string;
+    /**
+     * 运行平台
+     */
+    'platform'?: string;
+    /**
+     * 应用版本号
+     */
+    'version'?: string;
+}
+export interface GetStatusOverview200Response {
+    'api_categories'?: Array<object>;
+    'history'?: Array<object>;
+    /**
+     * 最近更新时间
+     */
+    'last_update'?: string;
+    'services'?: Array<object>;
+    /**
+     * 整体健康状态
+     */
+    'status'?: string;
+    'uptime'?: object;
 }
 export interface GetStatusRatelimit200Response {
     /**
@@ -4648,6 +5195,9 @@ export interface GetWebTomarkdownAsyncStatus200Response {
     'result'?: GetWebTomarkdownAsyncStatus200ResponseAnyOf2Result;
     'error'?: string;
 }
+/**
+ * 任务等待中
+ */
 export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf {
     'created_at'?: string;
     'message'?: string;
@@ -4656,6 +5206,9 @@ export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf {
     'task_id'?: string;
     'url'?: string;
 }
+/**
+ * 任务处理中
+ */
 export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
     'created_at'?: string;
     'elapsed'?: number;
@@ -4666,6 +5219,9 @@ export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
     'task_id'?: string;
     'url'?: string;
 }
+/**
+ * 任务完成
+ */
 export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf2 {
     'completed_at'?: string;
     'created_at'?: string;
@@ -4681,6 +5237,9 @@ export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf2Result {
     'markdown'?: string;
     'size'?: number;
 }
+/**
+ * 任务失败
+ */
 export interface GetWebTomarkdownAsyncStatus200ResponseAnyOf3 {
     'completed_at'?: string;
     'created_at'?: string;
@@ -4730,14 +5289,6 @@ export interface GetWebparseMetadata500Response {
     'details'?: object;
     'message'?: string;
 }
-export interface HTML {
-    'code'?: string;
-    'message'?: string;
-}
-export interface Markdown {
-    'code'?: string;
-    'message'?: string;
-}
 export interface PostAiTranslate200Response {
     'data'?: PostAiTranslate200ResponseData;
     /**
@@ -4764,6 +5315,14 @@ export interface PostAiTranslate400Response {
 export interface PostAiTranslate401Response {
     'code'?: number;
     'error'?: string;
+    'message'?: string;
+}
+export interface PostAiTranslate422Response {
+    'error'?: string;
+    /**
+     * 是否为批量翻译请求。
+     */
+    'is_batch'?: boolean;
     'message'?: string;
 }
 export interface PostAiTranslate429Response {
@@ -4881,6 +5440,155 @@ export interface PostConvertJsonRequest {
      */
     'content': string;
 }
+export interface PostExecutionRun200Response {
+    /**
+     * 是否命中执行缓存（当前总是为 false）。
+     */
+    'cached'?: boolean;
+    /**
+     * 编译耗时（毫秒）。解释型语言通常为 0。
+     */
+    'compile_ms'?: number;
+    /**
+     * 环境层面的简短错误原因。无额外错误时为 null。
+     */
+    'error'?: string;
+    /**
+     * 进程退出码。若进程未正常产生退出码则返回 null。
+     */
+    'exit_code'?: number;
+    /**
+     * 执行环境实际使用的语言名称。
+     */
+    'language'?: string;
+    /**
+     * 用户程序实际运行的耗时（毫秒）。
+     */
+    'run_ms'?: number;
+    /**
+     * 执行环境的安全策略说明，主要用于诊断回溯。
+     */
+    'security_mode'?: string;
+    /**
+     * 导致进程终止的信号编号（非信号终止时为 null）。
+     */
+    'signal'?: number;
+    /**
+     * 用户程序的最终状态。
+     */
+    'status'?: PostExecutionRun200ResponseStatusEnum;
+    /**
+     * 程序的标准错误或编译器诊断信息。
+     */
+    'stderr'?: string;
+    /**
+     * 标准错误是否因为超出限制被截断。
+     */
+    'stderr_truncated'?: boolean;
+    /**
+     * 程序的标准输出。
+     */
+    'stdout'?: string;
+    /**
+     * 标准输出是否因为超出限制被截断。
+     */
+    'stdout_truncated'?: boolean;
+    /**
+     * 是否因超过 timeout_ms 限制被终止。
+     */
+    'timed_out'?: boolean;
+    /**
+     * 执行环境内部调度的总耗时（毫秒）。
+     */
+    'total_ms'?: number;
+}
+
+export const PostExecutionRun200ResponseStatusEnum = {
+    Success: 'success',
+    CompileError: 'compile_error',
+    RuntimeError: 'runtime_error',
+    Timeout: 'timeout'
+} as const;
+
+export type PostExecutionRun200ResponseStatusEnum = typeof PostExecutionRun200ResponseStatusEnum[keyof typeof PostExecutionRun200ResponseStatusEnum];
+
+export interface PostExecutionRun400Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostExecutionRun413Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostExecutionRun503Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostExecutionRun504Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostExecutionRunRequest {
+    /**
+     * 完整的源代码内容。最大 65536 字节。
+     */
+    'code': string;
+    /**
+     * 编程语言及其推荐标识符。
+     */
+    'language': PostExecutionRunRequestLanguageEnum;
+    'network'?: PostExecutionRunRequestNetwork;
+    /**
+     * 请求加载的第三方库运行包。可选值：python-libs、node-libs（JavaScript/TypeScript 共用）、go-libs、c-libs、cpp-libs。各包包含的库请见[支持的库列表](#enum-list)。不需要时传空数组 [] 或不传。
+     */
+    'packs'?: Array<string>;
+    /**
+     * 传递给程序的标准输入流内容。最大 65536 字节。
+     */
+    'stdin'?: string;
+    /**
+     * 用户程序的执行超时时间（毫秒）。范围 1 - 30000。
+     */
+    'timeout_ms'?: number;
+}
+
+export const PostExecutionRunRequestLanguageEnum = {
+    Python: 'python',
+    Javascript: 'javascript',
+    Typescript: 'typescript',
+    Go: 'go',
+    C: 'c',
+    Cpp: 'cpp'
+} as const;
+
+export type PostExecutionRunRequestLanguageEnum = typeof PostExecutionRunRequestLanguageEnum[keyof typeof PostExecutionRunRequestLanguageEnum];
+
+/**
+ * 沙盒的网络访问策略。未提供时默认采用 offline 断网模式。
+ */
+export interface PostExecutionRunRequestNetwork {
+    /**
+     * public 模式下允许访问的主机列表（限纯域名或IP）。最多 16 项。
+     */
+    'allow_hosts'?: Array<string>;
+    /**
+     * public 模式下允许访问的目标端口。未提供时默认为 80 和 443。
+     */
+    'allow_ports'?: Array<number>;
+    /**
+     * offline: 完全断网；public: 受控公网访问；internal: 自由访问网络。
+     */
+    'mode'?: PostExecutionRunRequestNetworkModeEnum;
+}
+
+export const PostExecutionRunRequestNetworkModeEnum = {
+    Offline: 'offline',
+    Public: 'public',
+    Internal: 'internal'
+} as const;
+
+export type PostExecutionRunRequestNetworkModeEnum = typeof PostExecutionRunRequestNetworkModeEnum[keyof typeof PostExecutionRunRequestNetworkModeEnum];
+
 export interface PostImageCompress400Response {
     /**
      * 机器可读的错误代码。
@@ -4944,6 +5652,82 @@ export interface PostImageFrombase64Request {
      * 图片的Base64 Data URI，必须包含MIME类型头。例如：`data:image/png;base64,...`
      */
     'imageData': string;
+}
+export interface PostImageMatting200Response {
+    /**
+     * 实际响应的图片格式。
+     */
+    'format'?: string;
+    /**
+     * 结果图片的实际高度（像素）。
+     */
+    'height'?: number;
+    /**
+     * 处理后的结果图片 Base64 字符串（不含 Data URI 前缀，可直接渲染或保存）。
+     */
+    'image_base64'?: string;
+    /**
+     * 结果图片文件名。仅当请求中传入了 image_name 或上传了 file 时才会返回。
+     */
+    'image_name'?: string;
+    /**
+     * 图像抠图推理的耗时，单位毫秒。
+     */
+    'matting_ms'?: number;
+    /**
+     * 本次推理实际命中的分割模型。
+     */
+    'model'?: string;
+    /**
+     * 实际使用的输出模式。
+     */
+    'output'?: string;
+    /**
+     * 结果图片的实际宽度（像素）。
+     */
+    'width'?: number;
+}
+/**
+ * @type PostImageMatting400Response
+ */
+export type PostImageMatting400Response = PostImageMatting400ResponseOneOf | PostImageMatting400ResponseOneOf1 | PostImageMatting400ResponseOneOf2;
+
+/**
+ * 缺少或冲突的输入来源
+ */
+export interface PostImageMatting400ResponseOneOf {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * 格式选项冲突
+ */
+export interface PostImageMatting400ResponseOneOf1 {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * 外部链接不可达
+ */
+export interface PostImageMatting400ResponseOneOf2 {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostImageMatting413Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostImageMatting415Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostImageMatting502Response {
+    'code'?: string;
+    'message'?: string;
+}
+export interface PostImageMatting503Response {
+    'code'?: string;
+    'message'?: string;
 }
 export interface PostImageMotou400Response {
     'error'?: string;
@@ -5082,13 +5866,26 @@ export interface PostImageOcr200ResponseWordsResultInnerVertexesLocationInner {
 /**
  * @type PostImageOcr400Response
  */
-export type PostImageOcr400Response = Base64 | PostImageOcr400ResponseOneOf | PostImageOcr400ResponseOneOf1;
+export type PostImageOcr400Response = PostImageOcr400ResponseOneOf | PostImageOcr400ResponseOneOf1 | PostImageOcr400ResponseOneOf2;
 
+/**
+ * 缺少图片来源
+ */
 export interface PostImageOcr400ResponseOneOf {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 输入源冲突
+ */
 export interface PostImageOcr400ResponseOneOf1 {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * Base64 格式错误
+ */
+export interface PostImageOcr400ResponseOneOf2 {
     'code'?: string;
     'message'?: string;
 }
@@ -5176,6 +5973,40 @@ export interface PostMiscDateDiffRequest {
      * 开始日期，支持多种格式自动识别
      */
     'start_date': string;
+}
+export interface PostSayingMatch200Response {
+    'limit'?: number;
+    'mode'?: string;
+    'query'?: string;
+    'results'?: Array<PostSayingMatch200ResponseResultsInner>;
+    'total'?: number;
+}
+export interface PostSayingMatch200ResponseResultsInner {
+    'item'?: GetSayingDaily200ResponseItem;
+    'matchedTerms'?: Array<string>;
+    'score'?: number;
+}
+export interface PostSayingMatchRequest {
+    /**
+     * 分类过滤（逗号分隔）
+     */
+    'category'?: string;
+    /**
+     * 返回条数上限
+     */
+    'limit'?: number;
+    /**
+     * 语料库过滤（逗号分隔）
+     */
+    'source'?: string;
+    /**
+     * 标签过滤（逗号分隔）
+     */
+    'tag'?: string;
+    /**
+     * 待匹配的输入文本
+     */
+    'text': string;
 }
 export interface PostSearchAggregate200Response {
     'metadata'?: PostSearchAggregate200ResponseMetadata;
@@ -5373,7 +6204,8 @@ export const PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum = {
     Threat: 'threat',
     Porn: 'porn',
     Fraud: 'fraud',
-    Insult: 'insult'
+    Insult: 'insult',
+    Political: 'political'
 } as const;
 
 export type PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum = typeof PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum[keyof typeof PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum];
@@ -5398,9 +6230,13 @@ export interface PostSensitiveWordAnalyze429Response {
 }
 export interface PostSensitiveWordAnalyzeRequest {
     /**
-     * 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+     * 要分析的单个关键词。最长 1,000 字符。
      */
-    'keywords': Array<string>;
+    'keyword'?: string;
+    /**
+     * 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
+     */
+    'keywords'?: Array<string>;
 }
 export interface PostSensitiveWordQuickCheck200Response {
     'forbidden_words'?: Array<string>;
@@ -5408,9 +6244,12 @@ export interface PostSensitiveWordQuickCheck200Response {
     'original_text'?: string;
     'status'?: string;
 }
+export interface PostSensitiveWordQuickCheck413Response {
+    'error'?: string;
+}
 export interface PostSensitiveWordQuickCheckRequest {
     /**
-     * 需要检测的文本内容。支持简体和繁体中文。
+     * 需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。
      */
     'text': string;
 }
@@ -5712,13 +6551,26 @@ export interface PostTextMarkdownToHtml200ResponseData {
 /**
  * @type PostTextMarkdownToHtml400Response
  */
-export type PostTextMarkdownToHtml400Response = Markdown | PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1;
+export type PostTextMarkdownToHtml400Response = PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1 | PostTextMarkdownToHtml400ResponseOneOf2;
 
+/**
+ * 请求体格式错误
+ */
 export interface PostTextMarkdownToHtml400ResponseOneOf {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 缺少 Markdown 文本
+ */
 export interface PostTextMarkdownToHtml400ResponseOneOf1 {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * 响应格式错误
+ */
+export interface PostTextMarkdownToHtml400ResponseOneOf2 {
     'code'?: string;
     'message'?: string;
 }
@@ -5759,30 +6611,59 @@ export type PostTextMarkdownToHtmlRequestFormatEnum = typeof PostTextMarkdownToH
 /**
  * @type PostTextMarkdownToPdf400Response
  */
-export type PostTextMarkdownToPdf400Response = HTML | Markdown | PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf2 | PostTextMarkdownToPdf400ResponseOneOf3;
+export type PostTextMarkdownToPdf400Response = PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf2 | PostTextMarkdownToPdf400ResponseOneOf3 | PostTextMarkdownToPdf400ResponseOneOf4;
 
+/**
+ * 主题参数错误
+ */
 export interface PostTextMarkdownToPdf400ResponseOneOf {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 纸张参数错误
+ */
 export interface PostTextMarkdownToPdf400ResponseOneOf1 {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 包含原始 HTML
+ */
 export interface PostTextMarkdownToPdf400ResponseOneOf2 {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 图片地址不支持
+ */
 export interface PostTextMarkdownToPdf400ResponseOneOf3 {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * 包含不安全链接协议
+ */
+export interface PostTextMarkdownToPdf400ResponseOneOf4 {
     'code'?: string;
     'message'?: string;
 }
 /**
  * @type PostTextMarkdownToPdf413Response
  */
-export type PostTextMarkdownToPdf413Response = Markdown | PostTextMarkdownToPdf413ResponseOneOf;
+export type PostTextMarkdownToPdf413Response = PostTextMarkdownToPdf413ResponseOneOf | PostTextMarkdownToPdf413ResponseOneOf1;
 
+/**
+ * Markdown 文本过大
+ */
 export interface PostTextMarkdownToPdf413ResponseOneOf {
+    'code'?: string;
+    'message'?: string;
+}
+/**
+ * 图片资源过大
+ */
+export interface PostTextMarkdownToPdf413ResponseOneOf1 {
     'code'?: string;
     'message'?: string;
 }
@@ -5799,10 +6680,16 @@ export interface PostTextMarkdownToPdf502Response {
  */
 export type PostTextMarkdownToPdf503Response = PostTextMarkdownToPdf503ResponseOneOf | PostTextMarkdownToPdf503ResponseOneOf1;
 
+/**
+ * 服务未就绪
+ */
 export interface PostTextMarkdownToPdf503ResponseOneOf {
     'code'?: string;
     'message'?: string;
 }
+/**
+ * 渲染器暂时不可用
+ */
 export interface PostTextMarkdownToPdf503ResponseOneOf1 {
     'code'?: string;
     'message'?: string;
@@ -6148,55 +7035,6 @@ export interface PostWebTomarkdownAsync400Response {
     'error'?: string;
     'message'?: string;
 }
-export interface Random {
-    /**
-     * 作者或说话者。
-     */
-    'author'?: string;
-    'authorinfo'?: RandomAuthorinfo;
-    /**
-     * 语录分类。
-     */
-    'category'?: string;
-    /**
-     * 语录正文。
-     */
-    'content'?: string;
-    /**
-     * 正文字数。
-     */
-    'contentLength'?: number;
-    /**
-     * 所属语料库标识。
-     */
-    'corpus'?: string;
-    /**
-     * 语料入库时间戳（秒），部分语料返回。
-     */
-    'createdAt'?: string;
-    /**
-     * 命中的标签，部分模式返回。
-     */
-    'matchedTags'?: Array<string>;
-    /**
-     * 语录出处或来源。
-     */
-    'source'?: string;
-    /**
-     * 语录唯一标识。
-     */
-    'uuid'?: string;
-}
-/**
- * 作者扩展信息，部分语料返回。
- */
-export interface RandomAuthorinfo {
-    'bio'?: string;
-    'description'?: string;
-    'id'?: string;
-    'link'?: string;
-    'name'?: string;
-}
 
 /**
  * DefaultApi - axios parameter creator
@@ -6271,6 +7109,46 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+         * @summary 在线运行代码
+         * @param {PostExecutionRunRequest} postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExecutionRun: async (postExecutionRunRequest: PostExecutionRunRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'postExecutionRunRequest' is not null or undefined
+            assertParamExists('postExecutionRun', 'postExecutionRunRequest', postExecutionRunRequest)
+            const localVarPath = `/execution/run`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(postExecutionRunRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
          * @summary 智能搜索
          * @param {PostSearchAggregateRequest} postSearchAggregateRequest 
@@ -6307,9 +7185,9 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
          * @summary 分析敏感词
-         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -6413,6 +7291,19 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+         * @summary 在线运行代码
+         * @param {PostExecutionRunRequest} postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postExecutionRun(postExecutionRunRequest: PostExecutionRunRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostExecutionRun200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postExecutionRun(postExecutionRunRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.postExecutionRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
          * @summary 智能搜索
          * @param {PostSearchAggregateRequest} postSearchAggregateRequest 
@@ -6426,9 +7317,9 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
          * @summary 分析敏感词
-         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -6480,6 +7371,16 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getSensitiveWordAnalyzeQuery(keyword, options).then((request) => request(axios, basePath));
         },
         /**
+         * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+         * @summary 在线运行代码
+         * @param {PostExecutionRunRequest} postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExecutionRun(postExecutionRunRequest: PostExecutionRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostExecutionRun200Response> {
+            return localVarFp.postExecutionRun(postExecutionRunRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
          * @summary 智能搜索
          * @param {PostSearchAggregateRequest} postSearchAggregateRequest 
@@ -6490,9 +7391,9 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postSearchAggregate(postSearchAggregateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+         * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
          * @summary 分析敏感词
-         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+         * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -6538,6 +7439,17 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * @summary 在线运行代码
+     * @param {PostExecutionRunRequest} postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postExecutionRun(postExecutionRunRequest: PostExecutionRunRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).postExecutionRun(postExecutionRunRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * 想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
      * @summary 智能搜索
      * @param {PostSearchAggregateRequest} postSearchAggregateRequest 
@@ -6549,9 +7461,9 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
      * @summary 分析敏感词
-     * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+     * @param {PostSensitiveWordAnalyzeRequest} postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -6727,7 +7639,7 @@ export const AIGCApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的 `/watermark/producer-code` 接口快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
+         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的[服务提供者编码生成接口](/docs/api-reference/post-watermark-producer-code)快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
          * @summary 添加 AI 生成内容标识
          * @param {string} contentProducer 必需：生成此图片的服务提供者编码（27 位）。
          * @param {string} [contentPropagator] 负责内容传播的服务提供者编码（27 位，可选）。
@@ -6939,7 +7851,7 @@ export const AIGCApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的 `/watermark/producer-code` 接口快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
+         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的[服务提供者编码生成接口](/docs/api-reference/post-watermark-producer-code)快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
          * @summary 添加 AI 生成内容标识
          * @param {string} contentProducer 必需：生成此图片的服务提供者编码（27 位）。
          * @param {string} [contentPropagator] 负责内容传播的服务提供者编码（27 位，可选）。
@@ -7022,7 +7934,7 @@ export const AIGCApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postWatermarkEmbed(payload, ecc, file, imageBase64, jpegQuality, modelType, outFormat, strength, url, options).then((request) => request(axios, basePath));
         },
         /**
-         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的 `/watermark/producer-code` 接口快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
+         * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的[服务提供者编码生成接口](/docs/api-reference/post-watermark-producer-code)快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
          * @summary 添加 AI 生成内容标识
          * @param {string} contentProducer 必需：生成此图片的服务提供者编码（27 位）。
          * @param {string} [contentPropagator] 负责内容传播的服务提供者编码（27 位，可选）。
@@ -7099,7 +8011,7 @@ export class AIGCApi extends BaseAPI {
     }
 
     /**
-     * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的 `/watermark/producer-code` 接口快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
+     * AI 生成的图片上线前需要满足国标合规要求？别头疼，调用一次这个接口，就能自动给图片打上符合《GB 45438-2025》标准的三层标识。  ## 三层标识说明 此接口一次性支持注入以下三种符合国标规范的标识： - **元数据隐式标识**（默认开启）：在图片文件的 EXIF/XMP 元数据中记录此内容的“AI 生成”属性及服务提供者信息，不影响视觉呈现。 - **可见角标标识**（可选）：在图片指定角落叠加醒目的“AI 生成”文字，字号会自动计算以符合国标关于“字符高度不小于画面短边 5%”的规定。 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。  ## 使用须知 **必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的[服务提供者编码生成接口](/docs/api-reference/post-watermark-producer-code)快速生成规范的 27 位服务提供者编码。  **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
      * @summary 添加 AI 生成内容标识
      * @param {string} contentProducer 必需：生成此图片的服务提供者编码（27 位）。
      * @param {string} [contentPropagator] 负责内容传播的服务提供者编码（27 位，可选）。
@@ -7184,6 +8096,323 @@ export const PostWatermarkLabelOutFormatEnum = {
     Jpeg: 'jpeg'
 } as const;
 export type PostWatermarkLabelOutFormatEnum = typeof PostWatermarkLabelOutFormatEnum[keyof typeof PostWatermarkLabelOutFormatEnum];
+
+
+/**
+ * AIModelsApi - axios parameter creator
+ */
+export const AIModelsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 想要在你的 AI 应用里做一个动态的“模型选择器”？或者想对比一下市面上各类大模型的参数和计费价格？这个接口帮你一网打尽全网主流的 AI 模型信息。  ## 功能概述 调用此接口，即可获取全网主流 AI 模型的详细名录。不仅包含模型的 ID、名称和所属厂商，还详细标注了该模型支持的输入/输出模态（文本、图像、文件等）以及进阶能力（如深度推理 Reasoning、工具调用 Tools）。  **多维度的筛选与排序** 你可以通过参数对庞大的模型库进行精准过滤。例如，只筛选 `deepseek` 厂商的模型，或者只看支持 `image` 视觉模态的模型；同时还支持按模型发布时间或上下文窗口大小进行排序。  **分页与数量控制** 如果需要完整拉取，可以直接将 `limit` 设为 `0`（默认值）。若仅作展示测试，推荐设定合理的 `limit` 数值。
+         * @summary 查询 AI 模型列表
+         * @param {string} [q] 全局模糊搜索关键词，支持匹配模型 ID、名称、厂商或模型描述。
+         * @param {GetAiModelsProviderEnum} [provider] 按模型所属厂商过滤。支持逗号分隔多选，例如 &#x60;deepseek,openai&#x60;。查看[全部支持厂商](#enum-list)。
+         * @param {GetAiModelsTypeEnum} [type] 按模型的基础用途类型过滤。
+         * @param {GetAiModelsModalityEnum} [modality] 按模型支持的模态过滤。只要模型的输入或输出支持该模态即算命中。
+         * @param {GetAiModelsCapabilityEnum} [capability] 按模型支持的进阶功能能力过滤。
+         * @param {GetAiModelsSortEnum} [sort] 排序字段。不传则使用系统默认排序。
+         * @param {GetAiModelsOrderEnum} [order] 排序方向。
+         * @param {number} [page] 当前请求的页码。默认为 1。
+         * @param {number} [limit] 单次返回的最大数量。范围 0 - 5000。默认值为 0，表示不做分页限制，直接返回全部。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiModels: async (q?: string, provider?: GetAiModelsProviderEnum, type?: GetAiModelsTypeEnum, modality?: GetAiModelsModalityEnum, capability?: GetAiModelsCapabilityEnum, sort?: GetAiModelsSortEnum, order?: GetAiModelsOrderEnum, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/ai/models`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (modality !== undefined) {
+                localVarQueryParameter['modality'] = modality;
+            }
+
+            if (capability !== undefined) {
+                localVarQueryParameter['capability'] = capability;
+            }
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+            if (order !== undefined) {
+                localVarQueryParameter['order'] = order;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * AIModelsApi - functional programming interface
+ */
+export const AIModelsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = AIModelsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 想要在你的 AI 应用里做一个动态的“模型选择器”？或者想对比一下市面上各类大模型的参数和计费价格？这个接口帮你一网打尽全网主流的 AI 模型信息。  ## 功能概述 调用此接口，即可获取全网主流 AI 模型的详细名录。不仅包含模型的 ID、名称和所属厂商，还详细标注了该模型支持的输入/输出模态（文本、图像、文件等）以及进阶能力（如深度推理 Reasoning、工具调用 Tools）。  **多维度的筛选与排序** 你可以通过参数对庞大的模型库进行精准过滤。例如，只筛选 `deepseek` 厂商的模型，或者只看支持 `image` 视觉模态的模型；同时还支持按模型发布时间或上下文窗口大小进行排序。  **分页与数量控制** 如果需要完整拉取，可以直接将 `limit` 设为 `0`（默认值）。若仅作展示测试，推荐设定合理的 `limit` 数值。
+         * @summary 查询 AI 模型列表
+         * @param {string} [q] 全局模糊搜索关键词，支持匹配模型 ID、名称、厂商或模型描述。
+         * @param {GetAiModelsProviderEnum} [provider] 按模型所属厂商过滤。支持逗号分隔多选，例如 &#x60;deepseek,openai&#x60;。查看[全部支持厂商](#enum-list)。
+         * @param {GetAiModelsTypeEnum} [type] 按模型的基础用途类型过滤。
+         * @param {GetAiModelsModalityEnum} [modality] 按模型支持的模态过滤。只要模型的输入或输出支持该模态即算命中。
+         * @param {GetAiModelsCapabilityEnum} [capability] 按模型支持的进阶功能能力过滤。
+         * @param {GetAiModelsSortEnum} [sort] 排序字段。不传则使用系统默认排序。
+         * @param {GetAiModelsOrderEnum} [order] 排序方向。
+         * @param {number} [page] 当前请求的页码。默认为 1。
+         * @param {number} [limit] 单次返回的最大数量。范围 0 - 5000。默认值为 0，表示不做分页限制，直接返回全部。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAiModels(q?: string, provider?: GetAiModelsProviderEnum, type?: GetAiModelsTypeEnum, modality?: GetAiModelsModalityEnum, capability?: GetAiModelsCapabilityEnum, sort?: GetAiModelsSortEnum, order?: GetAiModelsOrderEnum, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAiModels200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiModels(q, provider, type, modality, capability, sort, order, page, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AIModelsApi.getAiModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * AIModelsApi - factory interface
+ */
+export const AIModelsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = AIModelsApiFp(configuration)
+    return {
+        /**
+         * 想要在你的 AI 应用里做一个动态的“模型选择器”？或者想对比一下市面上各类大模型的参数和计费价格？这个接口帮你一网打尽全网主流的 AI 模型信息。  ## 功能概述 调用此接口，即可获取全网主流 AI 模型的详细名录。不仅包含模型的 ID、名称和所属厂商，还详细标注了该模型支持的输入/输出模态（文本、图像、文件等）以及进阶能力（如深度推理 Reasoning、工具调用 Tools）。  **多维度的筛选与排序** 你可以通过参数对庞大的模型库进行精准过滤。例如，只筛选 `deepseek` 厂商的模型，或者只看支持 `image` 视觉模态的模型；同时还支持按模型发布时间或上下文窗口大小进行排序。  **分页与数量控制** 如果需要完整拉取，可以直接将 `limit` 设为 `0`（默认值）。若仅作展示测试，推荐设定合理的 `limit` 数值。
+         * @summary 查询 AI 模型列表
+         * @param {string} [q] 全局模糊搜索关键词，支持匹配模型 ID、名称、厂商或模型描述。
+         * @param {GetAiModelsProviderEnum} [provider] 按模型所属厂商过滤。支持逗号分隔多选，例如 &#x60;deepseek,openai&#x60;。查看[全部支持厂商](#enum-list)。
+         * @param {GetAiModelsTypeEnum} [type] 按模型的基础用途类型过滤。
+         * @param {GetAiModelsModalityEnum} [modality] 按模型支持的模态过滤。只要模型的输入或输出支持该模态即算命中。
+         * @param {GetAiModelsCapabilityEnum} [capability] 按模型支持的进阶功能能力过滤。
+         * @param {GetAiModelsSortEnum} [sort] 排序字段。不传则使用系统默认排序。
+         * @param {GetAiModelsOrderEnum} [order] 排序方向。
+         * @param {number} [page] 当前请求的页码。默认为 1。
+         * @param {number} [limit] 单次返回的最大数量。范围 0 - 5000。默认值为 0，表示不做分页限制，直接返回全部。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiModels(q?: string, provider?: GetAiModelsProviderEnum, type?: GetAiModelsTypeEnum, modality?: GetAiModelsModalityEnum, capability?: GetAiModelsCapabilityEnum, sort?: GetAiModelsSortEnum, order?: GetAiModelsOrderEnum, page?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<GetAiModels200Response> {
+            return localVarFp.getAiModels(q, provider, type, modality, capability, sort, order, page, limit, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * AIModelsApi - object-oriented interface
+ */
+export class AIModelsApi extends BaseAPI {
+    /**
+     * 想要在你的 AI 应用里做一个动态的“模型选择器”？或者想对比一下市面上各类大模型的参数和计费价格？这个接口帮你一网打尽全网主流的 AI 模型信息。  ## 功能概述 调用此接口，即可获取全网主流 AI 模型的详细名录。不仅包含模型的 ID、名称和所属厂商，还详细标注了该模型支持的输入/输出模态（文本、图像、文件等）以及进阶能力（如深度推理 Reasoning、工具调用 Tools）。  **多维度的筛选与排序** 你可以通过参数对庞大的模型库进行精准过滤。例如，只筛选 `deepseek` 厂商的模型，或者只看支持 `image` 视觉模态的模型；同时还支持按模型发布时间或上下文窗口大小进行排序。  **分页与数量控制** 如果需要完整拉取，可以直接将 `limit` 设为 `0`（默认值）。若仅作展示测试，推荐设定合理的 `limit` 数值。
+     * @summary 查询 AI 模型列表
+     * @param {string} [q] 全局模糊搜索关键词，支持匹配模型 ID、名称、厂商或模型描述。
+     * @param {GetAiModelsProviderEnum} [provider] 按模型所属厂商过滤。支持逗号分隔多选，例如 &#x60;deepseek,openai&#x60;。查看[全部支持厂商](#enum-list)。
+     * @param {GetAiModelsTypeEnum} [type] 按模型的基础用途类型过滤。
+     * @param {GetAiModelsModalityEnum} [modality] 按模型支持的模态过滤。只要模型的输入或输出支持该模态即算命中。
+     * @param {GetAiModelsCapabilityEnum} [capability] 按模型支持的进阶功能能力过滤。
+     * @param {GetAiModelsSortEnum} [sort] 排序字段。不传则使用系统默认排序。
+     * @param {GetAiModelsOrderEnum} [order] 排序方向。
+     * @param {number} [page] 当前请求的页码。默认为 1。
+     * @param {number} [limit] 单次返回的最大数量。范围 0 - 5000。默认值为 0，表示不做分页限制，直接返回全部。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getAiModels(q?: string, provider?: GetAiModelsProviderEnum, type?: GetAiModelsTypeEnum, modality?: GetAiModelsModalityEnum, capability?: GetAiModelsCapabilityEnum, sort?: GetAiModelsSortEnum, order?: GetAiModelsOrderEnum, page?: number, limit?: number, options?: RawAxiosRequestConfig) {
+        return AIModelsApiFp(this.configuration).getAiModels(q, provider, type, modality, capability, sort, order, page, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+export const GetAiModelsProviderEnum = {
+    Openai: 'openai',
+    Anthropic: 'anthropic',
+    Google: 'google',
+    Deepseek: 'deepseek',
+    Meta: 'meta',
+    Mistral: 'mistral',
+    Xai: 'xai',
+    Alibaba: 'alibaba',
+    Tencent: 'tencent',
+    Baidu: 'baidu',
+    Bytedance: 'bytedance',
+    Zhipu: 'zhipu',
+    Minimax: 'minimax',
+    Moonshot: 'moonshot'
+} as const;
+export type GetAiModelsProviderEnum = typeof GetAiModelsProviderEnum[keyof typeof GetAiModelsProviderEnum];
+export const GetAiModelsTypeEnum = {
+    Language: 'language',
+    Embedding: 'embedding',
+    Reranking: 'reranking',
+    Image: 'image',
+    Video: 'video',
+    Speech: 'speech',
+    Transcription: 'transcription',
+    Ocr: 'ocr'
+} as const;
+export type GetAiModelsTypeEnum = typeof GetAiModelsTypeEnum[keyof typeof GetAiModelsTypeEnum];
+export const GetAiModelsModalityEnum = {
+    Text: 'text',
+    Image: 'image',
+    Audio: 'audio',
+    Video: 'video',
+    File: 'file',
+    Pdf: 'pdf'
+} as const;
+export type GetAiModelsModalityEnum = typeof GetAiModelsModalityEnum[keyof typeof GetAiModelsModalityEnum];
+export const GetAiModelsCapabilityEnum = {
+    Reasoning: 'reasoning',
+    Tools: 'tools',
+    StructuredOutput: 'structured_output',
+    WebSearch: 'web_search',
+    LongContext: 'long_context'
+} as const;
+export type GetAiModelsCapabilityEnum = typeof GetAiModelsCapabilityEnum[keyof typeof GetAiModelsCapabilityEnum];
+export const GetAiModelsSortEnum = {
+    ReleasedAt: 'released_at',
+    Name: 'name',
+    Provider: 'provider',
+    ContextWindow: 'context_window'
+} as const;
+export type GetAiModelsSortEnum = typeof GetAiModelsSortEnum[keyof typeof GetAiModelsSortEnum];
+export const GetAiModelsOrderEnum = {
+    Asc: 'asc',
+    Desc: 'desc'
+} as const;
+export type GetAiModelsOrderEnum = typeof GetAiModelsOrderEnum[keyof typeof GetAiModelsOrderEnum];
+
+
+/**
+ * BillingApi - axios parameter creator
+ */
+export const BillingApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 使用 API Key 查询当前账户余额、积分与配额桶快照；匿名请求时返回当前访客 IP 的免费月度配额快照。
+         * @summary 查询账户余额与配额快照
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBillingBalance: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/billing/balance`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * BillingApi - functional programming interface
+ */
+export const BillingApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = BillingApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 使用 API Key 查询当前账户余额、积分与配额桶快照；匿名请求时返回当前访客 IP 的免费月度配额快照。
+         * @summary 查询账户余额与配额快照
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBillingBalance(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetBillingBalance200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBillingBalance(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.getBillingBalance']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * BillingApi - factory interface
+ */
+export const BillingApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = BillingApiFp(configuration)
+    return {
+        /**
+         * 使用 API Key 查询当前账户余额、积分与配额桶快照；匿名请求时返回当前访客 IP 的免费月度配额快照。
+         * @summary 查询账户余额与配额快照
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBillingBalance(options?: RawAxiosRequestConfig): AxiosPromise<GetBillingBalance200Response> {
+            return localVarFp.getBillingBalance(options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * BillingApi - object-oriented interface
+ */
+export class BillingApi extends BaseAPI {
+    /**
+     * 使用 API Key 查询当前账户余额、积分与配额桶快照；匿名请求时返回当前访客 IP 的免费月度配额快照。
+     * @summary 查询账户余额与配额快照
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getBillingBalance(options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).getBillingBalance(options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
 
 
 /**
@@ -7896,10 +9125,11 @@ export const DictionaryApiAxiosParamCreator = function (configuration?: Configur
          * @summary 单词查询
          * @param {string} word 要查询的英文单词，长度不超过 64 个字符。
          * @param {GetDictionaryLookupLangEnum} [lang] 目标语种。目前仅支持 en（默认）。
+         * @param {GetDictionaryLookupEngineEnum} [engine] 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDictionaryLookup: async (word: string, lang?: GetDictionaryLookupLangEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getDictionaryLookup: async (word: string, lang?: GetDictionaryLookupLangEnum, engine?: GetDictionaryLookupEngineEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'word' is not null or undefined
             assertParamExists('getDictionaryLookup', 'word', word)
             const localVarPath = `/dictionary/lookup`;
@@ -7920,6 +9150,52 @@ export const DictionaryApiAxiosParamCreator = function (configuration?: Configur
 
             if (lang !== undefined) {
                 localVarQueryParameter['lang'] = lang;
+            }
+
+            if (engine !== undefined) {
+                localVarQueryParameter['engine'] = engine;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+         * @summary 词典推荐语
+         * @param {string} q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+         * @param {number} [limit] 最多返回多少条候选词。默认 10，最大 30。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDictionarySuggest: async (q: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'q' is not null or undefined
+            assertParamExists('getDictionarySuggest', 'q', q)
+            const localVarPath = `/dictionary/suggest`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -7961,13 +9237,28 @@ export const DictionaryApiFp = function(configuration?: Configuration) {
          * @summary 单词查询
          * @param {string} word 要查询的英文单词，长度不超过 64 个字符。
          * @param {GetDictionaryLookupLangEnum} [lang] 目标语种。目前仅支持 en（默认）。
+         * @param {GetDictionaryLookupEngineEnum} [engine] 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetDictionaryLookup200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDictionaryLookup(word, lang, options);
+        async getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, engine?: GetDictionaryLookupEngineEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetDictionaryLookup200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDictionaryLookup(word, lang, engine, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DictionaryApi.getDictionaryLookup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+         * @summary 词典推荐语
+         * @param {string} q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+         * @param {number} [limit] 最多返回多少条候选词。默认 10，最大 30。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDictionarySuggest(q: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetDictionarySuggest200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDictionarySuggest(q, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DictionaryApi.getDictionarySuggest']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -7995,11 +9286,23 @@ export const DictionaryApiFactory = function (configuration?: Configuration, bas
          * @summary 单词查询
          * @param {string} word 要查询的英文单词，长度不超过 64 个字符。
          * @param {GetDictionaryLookupLangEnum} [lang] 目标语种。目前仅支持 en（默认）。
+         * @param {GetDictionaryLookupEngineEnum} [engine] 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, options?: RawAxiosRequestConfig): AxiosPromise<GetDictionaryLookup200Response> {
-            return localVarFp.getDictionaryLookup(word, lang, options).then((request) => request(axios, basePath));
+        getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, engine?: GetDictionaryLookupEngineEnum, options?: RawAxiosRequestConfig): AxiosPromise<GetDictionaryLookup200Response> {
+            return localVarFp.getDictionaryLookup(word, lang, engine, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+         * @summary 词典推荐语
+         * @param {string} q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+         * @param {number} [limit] 最多返回多少条候选词。默认 10，最大 30。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDictionarySuggest(q: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<GetDictionarySuggest200Response> {
+            return localVarFp.getDictionarySuggest(q, limit, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -8025,11 +9328,24 @@ export class DictionaryApi extends BaseAPI {
      * @summary 单词查询
      * @param {string} word 要查询的英文单词，长度不超过 64 个字符。
      * @param {GetDictionaryLookupLangEnum} [lang] 目标语种。目前仅支持 en（默认）。
+     * @param {GetDictionaryLookupEngineEnum} [engine] 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, options?: RawAxiosRequestConfig) {
-        return DictionaryApiFp(this.configuration).getDictionaryLookup(word, lang, options).then((request) => request(this.axios, this.basePath));
+    public getDictionaryLookup(word: string, lang?: GetDictionaryLookupLangEnum, engine?: GetDictionaryLookupEngineEnum, options?: RawAxiosRequestConfig) {
+        return DictionaryApiFp(this.configuration).getDictionaryLookup(word, lang, engine, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * @summary 词典推荐语
+     * @param {string} q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+     * @param {number} [limit] 最多返回多少条候选词。默认 10，最大 30。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getDictionarySuggest(q: string, limit?: number, options?: RawAxiosRequestConfig) {
+        return DictionaryApiFp(this.configuration).getDictionarySuggest(q, limit, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -8042,6 +9358,341 @@ export const GetDictionaryLookupLangEnum = {
     En: 'en'
 } as const;
 export type GetDictionaryLookupLangEnum = typeof GetDictionaryLookupLangEnum[keyof typeof GetDictionaryLookupLangEnum];
+export const GetDictionaryLookupEngineEnum = {
+    Local: 'local'
+} as const;
+export type GetDictionaryLookupEngineEnum = typeof GetDictionaryLookupEngineEnum[keyof typeof GetDictionaryLookupEngineEnum];
+
+
+/**
+ * FoodApi - axios parameter creator
+ */
+export const FoodApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 正在开发减脂打卡 App 或是健康饮食工具？只需输入如“白菜”、“鸡胸肉”等日常食材，立刻返回它的热量和健康评级。  ## 功能概述 调用此接口，你将获得一组按相关度排序的食材列表，通常第一页的第一条就是你要找的最佳匹配项。每条结果包含： - **食材编码 (`code`)**：食材的唯一标识，用于请求其完整的营养详情。 - **热量 (`calory`)**：食材每 100 克的基础热量（大卡）。 - **健康红绿灯 (`health_light`)**：直观的食用建议（1 为绿灯推荐食用，2 为黄灯适量食用，3 为红灯少量食用）。
+         * @summary 食材搜索
+         * @param {string} keyword 食材关键词，长度不超过 64 个字符。
+         * @param {number} [page] 分页页码。范围 1-100。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodIngredient: async (keyword: string, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'keyword' is not null or undefined
+            assertParamExists('getFoodIngredient', 'keyword', keyword)
+            const localVarPath = `/food/ingredient`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 想要精确计算一顿健身餐的碳水和蛋白质？或者为用户提供 GI/GL 升糖指数参考？这个接口能为你提供最详尽的食材营养档案。  ## 返回内容涵盖 - **核心营养素**：热量（大卡/千焦）、蛋白质、脂肪、碳水化合物、膳食纤维、钠含量。 - **血糖指标**：升糖指数 (`gi`) 与血糖负荷 (`gl`)，非常适合糖尿病饮食管理或低 GI 饮食场景。 - **饮食评价**：具体的食用健康建议（如“推荐食用”）。 - **度量单位换算 (`units`)**：提供类似“1 颗 ≈ 89 克 ≈ 12 大卡”的日常单位换算，解决用户“没带厨房秤”的痛点。  ## 查询方式二选一 接口支持传入 `name` (食材名称) 或 `code` (食材编码)。如果直接传入 `name`，系统会自动获取搜索匹配度最高的第一条数据；如果想确保 100% 精确，建议先调用「食材搜索」接口拿到 `code` 后再传入。
+         * @summary 食材营养详情
+         * @param {string} [name] 食材名称，如：小白菜。与 code 参数二选一。
+         * @param {string} [code] 食材独有编码。与 name 参数二选一。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodIngredientDetail: async (name?: string, code?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/food/ingredient/detail`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+
+            if (code !== undefined) {
+                localVarQueryParameter['code'] = code;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 不知道今晚吃什么？或者想做一个“冰箱里剩什么就查什么”的智能助手？只需输入菜名或任意几样食材，接口就能返回海量的匹配菜谱。  ## 功能概述 搜索结果会返回菜谱的标题、精美封面图以及一个十分重要的 `id` 字段。这个 `id` 是一串特殊的标识符，你不需要关心它的组成规则，只需将它原封不动地传给「菜谱详情」接口，就能调出对应菜谱的详细图文教程。
+         * @summary 菜谱搜索
+         * @param {string} keyword 菜名或食材关键词，长度不超过 64 个字符。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodRecipe: async (keyword: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'keyword' is not null or undefined
+            assertParamExists('getFoodRecipe', 'keyword', keyword)
+            const localVarPath = `/food/recipe`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 拿到菜谱 ID 后，如何展示一份保姆级的做菜教程？这个接口直接为你返回完整的图文步骤。  ## 返回内容涵盖 - **食材用量清单 (`ingredients`)**：精确到具体用量（如“鸡蛋 4个”、“生抽 1勺”），方便用户准备备菜。 - **分步图文教程 (`steps`)**：将每一步的文字说明与配图按操作顺序排好，便于前端做滑动播放或列表渲染。 - **附加属性**：菜谱分类、综合评分（满分10分）等周边信息。  ## 参数说明 务必直接复用「菜谱搜索」接口返回的完整 `id` 字符串。不要对其进行截取或修改，否则可能导致无法识别。
+         * @summary 菜谱详情
+         * @param {string} id 菜谱的唯一标识 ID。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodRecipeDetail: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getFoodRecipeDetail', 'id', id)
+            const localVarPath = `/food/recipe/detail`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (id !== undefined) {
+                localVarQueryParameter['id'] = id;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * FoodApi - functional programming interface
+ */
+export const FoodApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = FoodApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 正在开发减脂打卡 App 或是健康饮食工具？只需输入如“白菜”、“鸡胸肉”等日常食材，立刻返回它的热量和健康评级。  ## 功能概述 调用此接口，你将获得一组按相关度排序的食材列表，通常第一页的第一条就是你要找的最佳匹配项。每条结果包含： - **食材编码 (`code`)**：食材的唯一标识，用于请求其完整的营养详情。 - **热量 (`calory`)**：食材每 100 克的基础热量（大卡）。 - **健康红绿灯 (`health_light`)**：直观的食用建议（1 为绿灯推荐食用，2 为黄灯适量食用，3 为红灯少量食用）。
+         * @summary 食材搜索
+         * @param {string} keyword 食材关键词，长度不超过 64 个字符。
+         * @param {number} [page] 分页页码。范围 1-100。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFoodIngredient(keyword: string, page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetFoodIngredient200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFoodIngredient(keyword, page, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FoodApi.getFoodIngredient']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 想要精确计算一顿健身餐的碳水和蛋白质？或者为用户提供 GI/GL 升糖指数参考？这个接口能为你提供最详尽的食材营养档案。  ## 返回内容涵盖 - **核心营养素**：热量（大卡/千焦）、蛋白质、脂肪、碳水化合物、膳食纤维、钠含量。 - **血糖指标**：升糖指数 (`gi`) 与血糖负荷 (`gl`)，非常适合糖尿病饮食管理或低 GI 饮食场景。 - **饮食评价**：具体的食用健康建议（如“推荐食用”）。 - **度量单位换算 (`units`)**：提供类似“1 颗 ≈ 89 克 ≈ 12 大卡”的日常单位换算，解决用户“没带厨房秤”的痛点。  ## 查询方式二选一 接口支持传入 `name` (食材名称) 或 `code` (食材编码)。如果直接传入 `name`，系统会自动获取搜索匹配度最高的第一条数据；如果想确保 100% 精确，建议先调用「食材搜索」接口拿到 `code` 后再传入。
+         * @summary 食材营养详情
+         * @param {string} [name] 食材名称，如：小白菜。与 code 参数二选一。
+         * @param {string} [code] 食材独有编码。与 name 参数二选一。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFoodIngredientDetail(name?: string, code?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetFoodIngredientDetail200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFoodIngredientDetail(name, code, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FoodApi.getFoodIngredientDetail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 不知道今晚吃什么？或者想做一个“冰箱里剩什么就查什么”的智能助手？只需输入菜名或任意几样食材，接口就能返回海量的匹配菜谱。  ## 功能概述 搜索结果会返回菜谱的标题、精美封面图以及一个十分重要的 `id` 字段。这个 `id` 是一串特殊的标识符，你不需要关心它的组成规则，只需将它原封不动地传给「菜谱详情」接口，就能调出对应菜谱的详细图文教程。
+         * @summary 菜谱搜索
+         * @param {string} keyword 菜名或食材关键词，长度不超过 64 个字符。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFoodRecipe(keyword: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetFoodRecipe200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFoodRecipe(keyword, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FoodApi.getFoodRecipe']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 拿到菜谱 ID 后，如何展示一份保姆级的做菜教程？这个接口直接为你返回完整的图文步骤。  ## 返回内容涵盖 - **食材用量清单 (`ingredients`)**：精确到具体用量（如“鸡蛋 4个”、“生抽 1勺”），方便用户准备备菜。 - **分步图文教程 (`steps`)**：将每一步的文字说明与配图按操作顺序排好，便于前端做滑动播放或列表渲染。 - **附加属性**：菜谱分类、综合评分（满分10分）等周边信息。  ## 参数说明 务必直接复用「菜谱搜索」接口返回的完整 `id` 字符串。不要对其进行截取或修改，否则可能导致无法识别。
+         * @summary 菜谱详情
+         * @param {string} id 菜谱的唯一标识 ID。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFoodRecipeDetail(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetFoodRecipeDetail200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFoodRecipeDetail(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FoodApi.getFoodRecipeDetail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * FoodApi - factory interface
+ */
+export const FoodApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = FoodApiFp(configuration)
+    return {
+        /**
+         * 正在开发减脂打卡 App 或是健康饮食工具？只需输入如“白菜”、“鸡胸肉”等日常食材，立刻返回它的热量和健康评级。  ## 功能概述 调用此接口，你将获得一组按相关度排序的食材列表，通常第一页的第一条就是你要找的最佳匹配项。每条结果包含： - **食材编码 (`code`)**：食材的唯一标识，用于请求其完整的营养详情。 - **热量 (`calory`)**：食材每 100 克的基础热量（大卡）。 - **健康红绿灯 (`health_light`)**：直观的食用建议（1 为绿灯推荐食用，2 为黄灯适量食用，3 为红灯少量食用）。
+         * @summary 食材搜索
+         * @param {string} keyword 食材关键词，长度不超过 64 个字符。
+         * @param {number} [page] 分页页码。范围 1-100。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodIngredient(keyword: string, page?: number, options?: RawAxiosRequestConfig): AxiosPromise<GetFoodIngredient200Response> {
+            return localVarFp.getFoodIngredient(keyword, page, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 想要精确计算一顿健身餐的碳水和蛋白质？或者为用户提供 GI/GL 升糖指数参考？这个接口能为你提供最详尽的食材营养档案。  ## 返回内容涵盖 - **核心营养素**：热量（大卡/千焦）、蛋白质、脂肪、碳水化合物、膳食纤维、钠含量。 - **血糖指标**：升糖指数 (`gi`) 与血糖负荷 (`gl`)，非常适合糖尿病饮食管理或低 GI 饮食场景。 - **饮食评价**：具体的食用健康建议（如“推荐食用”）。 - **度量单位换算 (`units`)**：提供类似“1 颗 ≈ 89 克 ≈ 12 大卡”的日常单位换算，解决用户“没带厨房秤”的痛点。  ## 查询方式二选一 接口支持传入 `name` (食材名称) 或 `code` (食材编码)。如果直接传入 `name`，系统会自动获取搜索匹配度最高的第一条数据；如果想确保 100% 精确，建议先调用「食材搜索」接口拿到 `code` 后再传入。
+         * @summary 食材营养详情
+         * @param {string} [name] 食材名称，如：小白菜。与 code 参数二选一。
+         * @param {string} [code] 食材独有编码。与 name 参数二选一。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodIngredientDetail(name?: string, code?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetFoodIngredientDetail200Response> {
+            return localVarFp.getFoodIngredientDetail(name, code, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 不知道今晚吃什么？或者想做一个“冰箱里剩什么就查什么”的智能助手？只需输入菜名或任意几样食材，接口就能返回海量的匹配菜谱。  ## 功能概述 搜索结果会返回菜谱的标题、精美封面图以及一个十分重要的 `id` 字段。这个 `id` 是一串特殊的标识符，你不需要关心它的组成规则，只需将它原封不动地传给「菜谱详情」接口，就能调出对应菜谱的详细图文教程。
+         * @summary 菜谱搜索
+         * @param {string} keyword 菜名或食材关键词，长度不超过 64 个字符。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodRecipe(keyword: string, options?: RawAxiosRequestConfig): AxiosPromise<GetFoodRecipe200Response> {
+            return localVarFp.getFoodRecipe(keyword, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 拿到菜谱 ID 后，如何展示一份保姆级的做菜教程？这个接口直接为你返回完整的图文步骤。  ## 返回内容涵盖 - **食材用量清单 (`ingredients`)**：精确到具体用量（如“鸡蛋 4个”、“生抽 1勺”），方便用户准备备菜。 - **分步图文教程 (`steps`)**：将每一步的文字说明与配图按操作顺序排好，便于前端做滑动播放或列表渲染。 - **附加属性**：菜谱分类、综合评分（满分10分）等周边信息。  ## 参数说明 务必直接复用「菜谱搜索」接口返回的完整 `id` 字符串。不要对其进行截取或修改，否则可能导致无法识别。
+         * @summary 菜谱详情
+         * @param {string} id 菜谱的唯一标识 ID。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFoodRecipeDetail(id: string, options?: RawAxiosRequestConfig): AxiosPromise<GetFoodRecipeDetail200Response> {
+            return localVarFp.getFoodRecipeDetail(id, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * FoodApi - object-oriented interface
+ */
+export class FoodApi extends BaseAPI {
+    /**
+     * 正在开发减脂打卡 App 或是健康饮食工具？只需输入如“白菜”、“鸡胸肉”等日常食材，立刻返回它的热量和健康评级。  ## 功能概述 调用此接口，你将获得一组按相关度排序的食材列表，通常第一页的第一条就是你要找的最佳匹配项。每条结果包含： - **食材编码 (`code`)**：食材的唯一标识，用于请求其完整的营养详情。 - **热量 (`calory`)**：食材每 100 克的基础热量（大卡）。 - **健康红绿灯 (`health_light`)**：直观的食用建议（1 为绿灯推荐食用，2 为黄灯适量食用，3 为红灯少量食用）。
+     * @summary 食材搜索
+     * @param {string} keyword 食材关键词，长度不超过 64 个字符。
+     * @param {number} [page] 分页页码。范围 1-100。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getFoodIngredient(keyword: string, page?: number, options?: RawAxiosRequestConfig) {
+        return FoodApiFp(this.configuration).getFoodIngredient(keyword, page, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 想要精确计算一顿健身餐的碳水和蛋白质？或者为用户提供 GI/GL 升糖指数参考？这个接口能为你提供最详尽的食材营养档案。  ## 返回内容涵盖 - **核心营养素**：热量（大卡/千焦）、蛋白质、脂肪、碳水化合物、膳食纤维、钠含量。 - **血糖指标**：升糖指数 (`gi`) 与血糖负荷 (`gl`)，非常适合糖尿病饮食管理或低 GI 饮食场景。 - **饮食评价**：具体的食用健康建议（如“推荐食用”）。 - **度量单位换算 (`units`)**：提供类似“1 颗 ≈ 89 克 ≈ 12 大卡”的日常单位换算，解决用户“没带厨房秤”的痛点。  ## 查询方式二选一 接口支持传入 `name` (食材名称) 或 `code` (食材编码)。如果直接传入 `name`，系统会自动获取搜索匹配度最高的第一条数据；如果想确保 100% 精确，建议先调用「食材搜索」接口拿到 `code` 后再传入。
+     * @summary 食材营养详情
+     * @param {string} [name] 食材名称，如：小白菜。与 code 参数二选一。
+     * @param {string} [code] 食材独有编码。与 name 参数二选一。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getFoodIngredientDetail(name?: string, code?: string, options?: RawAxiosRequestConfig) {
+        return FoodApiFp(this.configuration).getFoodIngredientDetail(name, code, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 不知道今晚吃什么？或者想做一个“冰箱里剩什么就查什么”的智能助手？只需输入菜名或任意几样食材，接口就能返回海量的匹配菜谱。  ## 功能概述 搜索结果会返回菜谱的标题、精美封面图以及一个十分重要的 `id` 字段。这个 `id` 是一串特殊的标识符，你不需要关心它的组成规则，只需将它原封不动地传给「菜谱详情」接口，就能调出对应菜谱的详细图文教程。
+     * @summary 菜谱搜索
+     * @param {string} keyword 菜名或食材关键词，长度不超过 64 个字符。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getFoodRecipe(keyword: string, options?: RawAxiosRequestConfig) {
+        return FoodApiFp(this.configuration).getFoodRecipe(keyword, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 拿到菜谱 ID 后，如何展示一份保姆级的做菜教程？这个接口直接为你返回完整的图文步骤。  ## 返回内容涵盖 - **食材用量清单 (`ingredients`)**：精确到具体用量（如“鸡蛋 4个”、“生抽 1勺”），方便用户准备备菜。 - **分步图文教程 (`steps`)**：将每一步的文字说明与配图按操作顺序排好，便于前端做滑动播放或列表渲染。 - **附加属性**：菜谱分类、综合评分（满分10分）等周边信息。  ## 参数说明 务必直接复用「菜谱搜索」接口返回的完整 `id` 字符串。不要对其进行截取或修改，否则可能导致无法识别。
+     * @summary 菜谱详情
+     * @param {string} id 菜谱的唯一标识 ID。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getFoodRecipeDetail(id: string, options?: RawAxiosRequestConfig) {
+        return FoodApiFp(this.configuration).getFoodRecipeDetail(id, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
 
 
 /**
@@ -8067,6 +9718,43 @@ export const GameApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+         * @summary 查询 MC 基岩版服务器
+         * @param {string} server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGameMinecraftBedrockstatus: async (server: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'server' is not null or undefined
+            assertParamExists('getGameMinecraftBedrockstatus', 'server', server)
+            const localVarPath = `/game/minecraft/bedrockstatus`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (server !== undefined) {
+                localVarQueryParameter['server'] = server;
+            }
 
 
     
@@ -8399,6 +10087,19 @@ export const GameApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+         * @summary 查询 MC 基岩版服务器
+         * @param {string} server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGameMinecraftBedrockstatus(server: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetGameMinecraftBedrockstatus200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGameMinecraftBedrockstatus(server, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GameApi.getGameMinecraftBedrockstatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 想知道某个大佬以前叫什么名字吗？这个接口可以帮你追溯一个 Minecraft 玩家的“黑历史”！  ## 功能概述 通过提供玩家的用户名或 UUID，你可以获取到该玩家所有曾用名及其变更时间的列表。这对于识别回归的老玩家或者社区管理非常有用。  ## 使用须知 > [!NOTE] > **参数说明** > - `name` 和 `uuid` 二选一 > - UUID 支持带连字符（如 `ee9b4ed1-aac1-491e-b761-1471be374b80`）或不带连字符格式  > [!IMPORTANT] > **响应结构差异** > - 使用 `uuid` 查询：返回单个用户的历史记录 > - 使用 `name` 查询：返回所有匹配用户的列表（包括当前用户名或曾用名匹配的玩家），需判断响应中是否有 `results` 字段来区分两种模式
          * @summary 查询 MC 曾用名
          * @param {string} [name] 玩家的 Minecraft 用户名。使用此参数查询时，会返回所有匹配用户的列表（包括当前用户名或曾用名匹配的玩家）。
@@ -8517,6 +10218,16 @@ export const GameApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getGameEpicFree(options).then((request) => request(axios, basePath));
         },
         /**
+         * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+         * @summary 查询 MC 基岩版服务器
+         * @param {string} server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGameMinecraftBedrockstatus(server: string, options?: RawAxiosRequestConfig): AxiosPromise<GetGameMinecraftBedrockstatus200Response> {
+            return localVarFp.getGameMinecraftBedrockstatus(server, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 想知道某个大佬以前叫什么名字吗？这个接口可以帮你追溯一个 Minecraft 玩家的“黑历史”！  ## 功能概述 通过提供玩家的用户名或 UUID，你可以获取到该玩家所有曾用名及其变更时间的列表。这对于识别回归的老玩家或者社区管理非常有用。  ## 使用须知 > [!NOTE] > **参数说明** > - `name` 和 `uuid` 二选一 > - UUID 支持带连字符（如 `ee9b4ed1-aac1-491e-b761-1471be374b80`）或不带连字符格式  > [!IMPORTANT] > **响应结构差异** > - 使用 `uuid` 查询：返回单个用户的历史记录 > - 使用 `name` 查询：返回所有匹配用户的列表（包括当前用户名或曾用名匹配的玩家），需判断响应中是否有 `results` 字段来区分两种模式
          * @summary 查询 MC 曾用名
          * @param {string} [name] 玩家的 Minecraft 用户名。使用此参数查询时，会返回所有匹配用户的列表（包括当前用户名或曾用名匹配的玩家）。
@@ -8610,6 +10321,17 @@ export class GameApi extends BaseAPI {
      */
     public getGameEpicFree(options?: RawAxiosRequestConfig) {
         return GameApiFp(this.configuration).getGameEpicFree(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * @summary 查询 MC 基岩版服务器
+     * @param {string} server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getGameMinecraftBedrockstatus(server: string, options?: RawAxiosRequestConfig) {
+        return GameApiFp(this.configuration).getGameMinecraftBedrockstatus(server, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8768,16 +10490,17 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 获取必应每日壁纸
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。
          * @param {boolean} [random] 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。
          * @param {GetImageBingDailyResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
+         * @param {GetImageBingDailyMarketEnum} [market] 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。
          * @param {GetImageBingDailyFormatEnum} [format] 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getImageBingDaily: async (date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, format?: GetImageBingDailyFormatEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getImageBingDaily: async (date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, market?: GetImageBingDailyMarketEnum, format?: GetImageBingDailyFormatEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/image/bing-daily`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8802,6 +10525,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
                 localVarQueryParameter['resolution'] = resolution;
             }
 
+            if (market !== undefined) {
+                localVarQueryParameter['market'] = market;
+            }
+
             if (format !== undefined) {
                 localVarQueryParameter['format'] = format;
             }
@@ -8818,7 +10545,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 查询必应壁纸历史
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。
          * @param {GetImageBingDailyHistoryResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
@@ -9180,6 +10907,95 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
+         * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+         * @summary 图片抠图（背景移除）
+         * @param {string} [backgroundColor] 合成的底色。仅在 output&#x3D;background 时生效。
+         * @param {number} [featherPx] 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+         * @param {File} [file] 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+         * @param {string} [imageBase64] 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+         * @param {string} [imageName] 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+         * @param {number} [jpegQuality] JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。
+         * @param {PostImageMattingModelEnum} [model] 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+         * @param {PostImageMattingOutFormatEnum} [outFormat] 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+         * @param {PostImageMattingOutputEnum} [output] 输出内容的形态。不传时默认输出 cutout。
+         * @param {number} [threshold] alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+         * @param {string} [url] 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postImageMatting: async (backgroundColor?: string, featherPx?: number, file?: File, imageBase64?: string, imageName?: string, jpegQuality?: number, model?: PostImageMattingModelEnum, outFormat?: PostImageMattingOutFormatEnum, output?: PostImageMattingOutputEnum, threshold?: number, url?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/image/matting`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+
+
+            if (backgroundColor !== undefined) { 
+                localVarFormParams.append('background_color', backgroundColor as any);
+            }
+    
+            if (featherPx !== undefined) { 
+                localVarFormParams.append('feather_px', featherPx as any);
+            }
+    
+            if (file !== undefined) { 
+                localVarFormParams.append('file', file as any);
+            }
+    
+            if (imageBase64 !== undefined) { 
+                localVarFormParams.append('image_base64', imageBase64 as any);
+            }
+    
+            if (imageName !== undefined) { 
+                localVarFormParams.append('image_name', imageName as any);
+            }
+    
+            if (jpegQuality !== undefined) { 
+                localVarFormParams.append('jpeg_quality', jpegQuality as any);
+            }
+    
+            if (model !== undefined) { 
+                localVarFormParams.append('model', model as any);
+            }
+    
+            if (outFormat !== undefined) { 
+                localVarFormParams.append('out_format', outFormat as any);
+            }
+    
+            if (output !== undefined) { 
+                localVarFormParams.append('output', output as any);
+            }
+    
+            if (threshold !== undefined) { 
+                localVarFormParams.append('threshold', threshold as any);
+            }
+    
+            if (url !== undefined) { 
+                localVarFormParams.append('url', url as any);
+            }
+    
+    
+            localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = localVarFormParams;
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
          * @summary 生成摸摸头GIF
          * @param {PostImageMotouBgColorEnum} [bgColor] GIF的背景颜色。可选值为 \\\&#39;white\\\&#39;, \\\&#39;black\\\&#39;, \\\&#39;transparent\\\&#39;。
@@ -9467,23 +11283,24 @@ export const ImageApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 获取必应每日壁纸
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。
          * @param {boolean} [random] 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。
          * @param {GetImageBingDailyResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
+         * @param {GetImageBingDailyMarketEnum} [market] 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。
          * @param {GetImageBingDailyFormatEnum} [format] 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getImageBingDaily(date, random, resolution, format, options);
+        async getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, market?: GetImageBingDailyMarketEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getImageBingDaily(date, random, resolution, market, format, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getImageBingDaily']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 查询必应壁纸历史
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。
          * @param {GetImageBingDailyHistoryResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
@@ -9594,6 +11411,29 @@ export const ImageApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+         * @summary 图片抠图（背景移除）
+         * @param {string} [backgroundColor] 合成的底色。仅在 output&#x3D;background 时生效。
+         * @param {number} [featherPx] 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+         * @param {File} [file] 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+         * @param {string} [imageBase64] 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+         * @param {string} [imageName] 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+         * @param {number} [jpegQuality] JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。
+         * @param {PostImageMattingModelEnum} [model] 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+         * @param {PostImageMattingOutFormatEnum} [outFormat] 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+         * @param {PostImageMattingOutputEnum} [output] 输出内容的形态。不传时默认输出 cutout。
+         * @param {number} [threshold] alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+         * @param {string} [url] 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postImageMatting(backgroundColor?: string, featherPx?: number, file?: File, imageBase64?: string, imageName?: string, jpegQuality?: number, model?: PostImageMattingModelEnum, outFormat?: PostImageMattingOutFormatEnum, output?: PostImageMattingOutputEnum, threshold?: number, url?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostImageMatting200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postImageMatting(backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ImageApi.postImageMatting']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
          * @summary 生成摸摸头GIF
          * @param {PostImageMotouBgColorEnum} [bgColor] GIF的背景颜色。可选值为 \\\&#39;white\\\&#39;, \\\&#39;black\\\&#39;, \\\&#39;transparent\\\&#39;。
@@ -9695,20 +11535,21 @@ export const ImageApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getAvatarGravatar(email, hash, s, d, r, options).then((request) => request(axios, basePath));
         },
         /**
-         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+         * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 获取必应每日壁纸
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。
          * @param {boolean} [random] 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。
          * @param {GetImageBingDailyResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
+         * @param {GetImageBingDailyMarketEnum} [market] 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。
          * @param {GetImageBingDailyFormatEnum} [format] 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getImageBingDaily(date, random, resolution, format, options).then((request) => request(axios, basePath));
+        getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, market?: GetImageBingDailyMarketEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getImageBingDaily(date, random, resolution, market, format, options).then((request) => request(axios, basePath));
         },
         /**
-         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+         * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
          * @summary 查询必应壁纸历史
          * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。
          * @param {GetImageBingDailyHistoryResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
@@ -9798,6 +11639,26 @@ export const ImageApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postImageFrombase64(postImageFrombase64Request, options).then((request) => request(axios, basePath));
         },
         /**
+         * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+         * @summary 图片抠图（背景移除）
+         * @param {string} [backgroundColor] 合成的底色。仅在 output&#x3D;background 时生效。
+         * @param {number} [featherPx] 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+         * @param {File} [file] 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+         * @param {string} [imageBase64] 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+         * @param {string} [imageName] 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+         * @param {number} [jpegQuality] JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。
+         * @param {PostImageMattingModelEnum} [model] 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+         * @param {PostImageMattingOutFormatEnum} [outFormat] 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+         * @param {PostImageMattingOutputEnum} [output] 输出内容的形态。不传时默认输出 cutout。
+         * @param {number} [threshold] alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+         * @param {string} [url] 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postImageMatting(backgroundColor?: string, featherPx?: number, file?: File, imageBase64?: string, imageName?: string, jpegQuality?: number, model?: PostImageMattingModelEnum, outFormat?: PostImageMattingOutFormatEnum, output?: PostImageMattingOutputEnum, threshold?: number, url?: string, options?: RawAxiosRequestConfig): AxiosPromise<PostImageMatting200Response> {
+            return localVarFp.postImageMatting(backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
          * @summary 生成摸摸头GIF
          * @param {PostImageMotouBgColorEnum} [bgColor] GIF的背景颜色。可选值为 \\\&#39;white\\\&#39;, \\\&#39;black\\\&#39;, \\\&#39;transparent\\\&#39;。
@@ -9883,21 +11744,22 @@ export class ImageApi extends BaseAPI {
     }
 
     /**
-     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * @summary 获取必应每日壁纸
      * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。
      * @param {boolean} [random] 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。
      * @param {GetImageBingDailyResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
+     * @param {GetImageBingDailyMarketEnum} [market] 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。
      * @param {GetImageBingDailyFormatEnum} [format] 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig) {
-        return ImageApiFp(this.configuration).getImageBingDaily(date, random, resolution, format, options).then((request) => request(this.axios, this.basePath));
+    public getImageBingDaily(date?: string, random?: boolean, resolution?: GetImageBingDailyResolutionEnum, market?: GetImageBingDailyMarketEnum, format?: GetImageBingDailyFormatEnum, options?: RawAxiosRequestConfig) {
+        return ImageApiFp(this.configuration).getImageBingDaily(date, random, resolution, market, format, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * @summary 查询必应壁纸历史
      * @param {string} [date] 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。
      * @param {GetImageBingDailyHistoryResolutionEnum} [resolution] 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
@@ -9994,6 +11856,27 @@ export class ImageApi extends BaseAPI {
     }
 
     /**
+     * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+     * @summary 图片抠图（背景移除）
+     * @param {string} [backgroundColor] 合成的底色。仅在 output&#x3D;background 时生效。
+     * @param {number} [featherPx] 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+     * @param {File} [file] 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+     * @param {string} [imageBase64] 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+     * @param {string} [imageName] 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+     * @param {number} [jpegQuality] JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。
+     * @param {PostImageMattingModelEnum} [model] 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+     * @param {PostImageMattingOutFormatEnum} [outFormat] 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+     * @param {PostImageMattingOutputEnum} [output] 输出内容的形态。不传时默认输出 cutout。
+     * @param {number} [threshold] alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+     * @param {string} [url] 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postImageMatting(backgroundColor?: string, featherPx?: number, file?: File, imageBase64?: string, imageName?: string, jpegQuality?: number, model?: PostImageMattingModelEnum, outFormat?: PostImageMattingOutFormatEnum, output?: PostImageMattingOutputEnum, threshold?: number, url?: string, options?: RawAxiosRequestConfig) {
+        return ImageApiFp(this.configuration).postImageMatting(backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
      * @summary 生成摸摸头GIF
      * @param {PostImageMotouBgColorEnum} [bgColor] GIF的背景颜色。可选值为 \\\&#39;white\\\&#39;, \\\&#39;black\\\&#39;, \\\&#39;transparent\\\&#39;。
@@ -10067,6 +11950,21 @@ export const GetImageBingDailyResolutionEnum = {
     _1080: '1080'
 } as const;
 export type GetImageBingDailyResolutionEnum = typeof GetImageBingDailyResolutionEnum[keyof typeof GetImageBingDailyResolutionEnum];
+export const GetImageBingDailyMarketEnum = {
+    ZhCn: 'zh-CN',
+    EnUs: 'en-US',
+    JaJp: 'ja-JP',
+    EnGb: 'en-GB',
+    DeDe: 'de-DE',
+    EnCa: 'en-CA',
+    EnIn: 'en-IN',
+    FrFr: 'fr-FR',
+    FrCa: 'fr-CA',
+    ItIt: 'it-IT',
+    EsEs: 'es-ES',
+    PtBr: 'pt-BR'
+} as const;
+export type GetImageBingDailyMarketEnum = typeof GetImageBingDailyMarketEnum[keyof typeof GetImageBingDailyMarketEnum];
 export const GetImageBingDailyFormatEnum = {
     Image: 'image',
     Json: 'json',
@@ -10120,6 +12018,25 @@ export const PostImageDecodeFitEnum = {
     Fill: 'fill'
 } as const;
 export type PostImageDecodeFitEnum = typeof PostImageDecodeFitEnum[keyof typeof PostImageDecodeFitEnum];
+export const PostImageMattingModelEnum = {
+    General: 'general',
+    Fast: 'fast',
+    Portrait: 'portrait',
+    Sharp: 'sharp'
+} as const;
+export type PostImageMattingModelEnum = typeof PostImageMattingModelEnum[keyof typeof PostImageMattingModelEnum];
+export const PostImageMattingOutFormatEnum = {
+    Png: 'png',
+    Webp: 'webp',
+    Jpeg: 'jpeg'
+} as const;
+export type PostImageMattingOutFormatEnum = typeof PostImageMattingOutFormatEnum[keyof typeof PostImageMattingOutFormatEnum];
+export const PostImageMattingOutputEnum = {
+    Cutout: 'cutout',
+    Mask: 'mask',
+    Background: 'background'
+} as const;
+export type PostImageMattingOutputEnum = typeof PostImageMattingOutputEnum[keyof typeof PostImageMattingOutputEnum];
 export const PostImageMotouBgColorEnum = {
     White: 'white',
     Black: 'black',
@@ -10158,7 +12075,7 @@ export type PostImageSvgFormatEnum = typeof PostImageSvgFormatEnum[keyof typeof 
 export const MiscApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史事件
          * @param {number} month 月份，1-12之间的整数。
          * @param {number} day 日期，1-31之间的整数。
@@ -10202,7 +12119,7 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史上的今天
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -10304,13 +12221,14 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [year] 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。
          * @param {string} [timezone] 时区名称，默认 Asia/Shanghai。
          * @param {GetMiscHolidayCalendarHolidayTypeEnum} [holidayType] 节日筛选类型，默认 all。
+         * @param {GetMiscHolidayCalendarRegionEnum} [region] 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。
          * @param {boolean} [includeNearby] 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。
          * @param {number} [nearbyLimit] 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。
          * @param {boolean} [excludePast] 传 true 时，会过滤今天之前已经过去的节日。默认 false。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMiscHolidayCalendar: async (date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMiscHolidayCalendar: async (date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, region?: GetMiscHolidayCalendarRegionEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/misc/holiday-calendar`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -10343,6 +12261,10 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['holiday_type'] = holidayType;
             }
 
+            if (region !== undefined) {
+                localVarQueryParameter['region'] = region;
+            }
+
             if (includeNearby !== undefined) {
                 localVarQueryParameter['include_nearby'] = includeNearby;
             }
@@ -10367,7 +12289,7 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
          * @summary 查询热榜
          * @param {GetMiscHotboardTypeEnum} type 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。
          * @param {number} [time] 时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。
@@ -10554,7 +12476,7 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
          * @summary 查询手机归属地
          * @param {string} phone 需要查询的11位中国大陆手机号码。
          * @param {*} [options] Override http request option.
@@ -10760,10 +12682,11 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} trackingNumber 快递单号，通常是一串10-20位的数字或字母数字组合。
          * @param {string} [carrierCode] 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。
          * @param {string} [phone] 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。
+         * @param {boolean} [refresh] 是否重新获取最新物流信息。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMiscTrackingQuery: async (trackingNumber: string, carrierCode?: string, phone?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMiscTrackingQuery: async (trackingNumber: string, carrierCode?: string, phone?: string, refresh?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'trackingNumber' is not null or undefined
             assertParamExists('getMiscTrackingQuery', 'trackingNumber', trackingNumber)
             const localVarPath = `/misc/tracking/query`;
@@ -10790,6 +12713,10 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['phone'] = phone;
             }
 
+            if (refresh !== undefined) {
+                localVarQueryParameter['refresh'] = refresh;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -10802,14 +12729,14 @@ export const MiscApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
          * @summary 查询天气
          * @param {string} [city] 城市名称，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;）。可选参数，不传时会尝试 IP 自动定位。
          * @param {string} [adcode] 城市行政区划代码（如 &#x60;110000&#x60;），优先级高于 city。可选参数，不传时会尝试 IP 自动定位。
          * @param {boolean} [extended] 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。
          * @param {boolean} [forecast] 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。
          * @param {boolean} [hourly] 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。
-         * @param {boolean} [minutely] 返回分钟级降水预报（仅国内城市），精确到2分钟。
+         * @param {boolean} [minutely] 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。
          * @param {boolean} [indices] 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。
          * @param {GetMiscWeatherLangEnum} [lang] 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。
          * @param {*} [options] Override http request option.
@@ -11014,7 +12941,7 @@ export const MiscApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = MiscApiAxiosParamCreator(configuration)
     return {
         /**
-         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史事件
          * @param {number} month 月份，1-12之间的整数。
          * @param {number} day 日期，1-31之间的整数。
@@ -11028,7 +12955,7 @@ export const MiscApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史上的今天
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -11066,20 +12993,21 @@ export const MiscApiFp = function(configuration?: Configuration) {
          * @param {string} [year] 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。
          * @param {string} [timezone] 时区名称，默认 Asia/Shanghai。
          * @param {GetMiscHolidayCalendarHolidayTypeEnum} [holidayType] 节日筛选类型，默认 all。
+         * @param {GetMiscHolidayCalendarRegionEnum} [region] 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。
          * @param {boolean} [includeNearby] 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。
          * @param {number} [nearbyLimit] 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。
          * @param {boolean} [excludePast] 传 true 时，会过滤今天之前已经过去的节日。默认 false。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetMiscHolidayCalendar200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getMiscHolidayCalendar(date, month, year, timezone, holidayType, includeNearby, nearbyLimit, excludePast, options);
+        async getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, region?: GetMiscHolidayCalendarRegionEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetMiscHolidayCalendar200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMiscHolidayCalendar(date, month, year, timezone, holidayType, region, includeNearby, nearbyLimit, excludePast, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MiscApi.getMiscHolidayCalendar']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
          * @summary 查询热榜
          * @param {GetMiscHotboardTypeEnum} type 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。
          * @param {number} [time] 时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。
@@ -11140,7 +13068,7 @@ export const MiscApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
          * @summary 查询手机归属地
          * @param {string} phone 需要查询的11位中国大陆手机号码。
          * @param {*} [options] Override http request option.
@@ -11214,24 +13142,25 @@ export const MiscApiFp = function(configuration?: Configuration) {
          * @param {string} trackingNumber 快递单号，通常是一串10-20位的数字或字母数字组合。
          * @param {string} [carrierCode] 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。
          * @param {string} [phone] 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。
+         * @param {boolean} [refresh] 是否重新获取最新物流信息。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetMiscTrackingQuery200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getMiscTrackingQuery(trackingNumber, carrierCode, phone, options);
+        async getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, refresh?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetMiscTrackingQuery200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMiscTrackingQuery(trackingNumber, carrierCode, phone, refresh, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MiscApi.getMiscTrackingQuery']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
          * @summary 查询天气
          * @param {string} [city] 城市名称，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;）。可选参数，不传时会尝试 IP 自动定位。
          * @param {string} [adcode] 城市行政区划代码（如 &#x60;110000&#x60;），优先级高于 city。可选参数，不传时会尝试 IP 自动定位。
          * @param {boolean} [extended] 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。
          * @param {boolean} [forecast] 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。
          * @param {boolean} [hourly] 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。
-         * @param {boolean} [minutely] 返回分钟级降水预报（仅国内城市），精确到2分钟。
+         * @param {boolean} [minutely] 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。
          * @param {boolean} [indices] 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。
          * @param {GetMiscWeatherLangEnum} [lang] 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。
          * @param {*} [options] Override http request option.
@@ -11297,7 +13226,7 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
     const localVarFp = MiscApiFp(configuration)
     return {
         /**
-         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+         * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史事件
          * @param {number} month 月份，1-12之间的整数。
          * @param {number} day 日期，1-31之间的整数。
@@ -11308,7 +13237,7 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getHistoryProgrammer(month, day, options).then((request) => request(axios, basePath));
         },
         /**
-         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+         * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
          * @summary 程序员历史上的今天
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -11340,17 +13269,18 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
          * @param {string} [year] 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。
          * @param {string} [timezone] 时区名称，默认 Asia/Shanghai。
          * @param {GetMiscHolidayCalendarHolidayTypeEnum} [holidayType] 节日筛选类型，默认 all。
+         * @param {GetMiscHolidayCalendarRegionEnum} [region] 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。
          * @param {boolean} [includeNearby] 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。
          * @param {number} [nearbyLimit] 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。
          * @param {boolean} [excludePast] 传 true 时，会过滤今天之前已经过去的节日。默认 false。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<GetMiscHolidayCalendar200Response> {
-            return localVarFp.getMiscHolidayCalendar(date, month, year, timezone, holidayType, includeNearby, nearbyLimit, excludePast, options).then((request) => request(axios, basePath));
+        getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, region?: GetMiscHolidayCalendarRegionEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<GetMiscHolidayCalendar200Response> {
+            return localVarFp.getMiscHolidayCalendar(date, month, year, timezone, holidayType, region, includeNearby, nearbyLimit, excludePast, options).then((request) => request(axios, basePath));
         },
         /**
-         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+         * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
          * @summary 查询热榜
          * @param {GetMiscHotboardTypeEnum} type 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。
          * @param {number} [time] 时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。
@@ -11399,7 +13329,7 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getMiscMovieRatingRank(channel, platform, limit, period, date, options).then((request) => request(axios, basePath));
         },
         /**
-         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+         * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
          * @summary 查询手机归属地
          * @param {string} phone 需要查询的11位中国大陆手机号码。
          * @param {*} [options] Override http request option.
@@ -11458,21 +13388,22 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
          * @param {string} trackingNumber 快递单号，通常是一串10-20位的数字或字母数字组合。
          * @param {string} [carrierCode] 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。
          * @param {string} [phone] 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。
+         * @param {boolean} [refresh] 是否重新获取最新物流信息。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetMiscTrackingQuery200Response> {
-            return localVarFp.getMiscTrackingQuery(trackingNumber, carrierCode, phone, options).then((request) => request(axios, basePath));
+        getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, refresh?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<GetMiscTrackingQuery200Response> {
+            return localVarFp.getMiscTrackingQuery(trackingNumber, carrierCode, phone, refresh, options).then((request) => request(axios, basePath));
         },
         /**
-         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+         * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
          * @summary 查询天气
          * @param {string} [city] 城市名称，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;）。可选参数，不传时会尝试 IP 自动定位。
          * @param {string} [adcode] 城市行政区划代码（如 &#x60;110000&#x60;），优先级高于 city。可选参数，不传时会尝试 IP 自动定位。
          * @param {boolean} [extended] 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。
          * @param {boolean} [forecast] 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。
          * @param {boolean} [hourly] 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。
-         * @param {boolean} [minutely] 返回分钟级降水预报（仅国内城市），精确到2分钟。
+         * @param {boolean} [minutely] 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。
          * @param {boolean} [indices] 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。
          * @param {GetMiscWeatherLangEnum} [lang] 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。
          * @param {*} [options] Override http request option.
@@ -11524,7 +13455,7 @@ export const MiscApiFactory = function (configuration?: Configuration, basePath?
  */
 export class MiscApi extends BaseAPI {
     /**
-     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * @summary 程序员历史事件
      * @param {number} month 月份，1-12之间的整数。
      * @param {number} day 日期，1-31之间的整数。
@@ -11536,7 +13467,7 @@ export class MiscApi extends BaseAPI {
     }
 
     /**
-     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * @summary 程序员历史上的今天
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -11570,18 +13501,19 @@ export class MiscApi extends BaseAPI {
      * @param {string} [year] 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。
      * @param {string} [timezone] 时区名称，默认 Asia/Shanghai。
      * @param {GetMiscHolidayCalendarHolidayTypeEnum} [holidayType] 节日筛选类型，默认 all。
+     * @param {GetMiscHolidayCalendarRegionEnum} [region] 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。
      * @param {boolean} [includeNearby] 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。
      * @param {number} [nearbyLimit] 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。
      * @param {boolean} [excludePast] 传 true 时，会过滤今天之前已经过去的节日。默认 false。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig) {
-        return MiscApiFp(this.configuration).getMiscHolidayCalendar(date, month, year, timezone, holidayType, includeNearby, nearbyLimit, excludePast, options).then((request) => request(this.axios, this.basePath));
+    public getMiscHolidayCalendar(date?: string, month?: string, year?: string, timezone?: string, holidayType?: GetMiscHolidayCalendarHolidayTypeEnum, region?: GetMiscHolidayCalendarRegionEnum, includeNearby?: boolean, nearbyLimit?: number, excludePast?: boolean, options?: RawAxiosRequestConfig) {
+        return MiscApiFp(this.configuration).getMiscHolidayCalendar(date, month, year, timezone, holidayType, region, includeNearby, nearbyLimit, excludePast, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
      * @summary 查询热榜
      * @param {GetMiscHotboardTypeEnum} type 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。
      * @param {number} [time] 时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。
@@ -11634,7 +13566,7 @@ export class MiscApi extends BaseAPI {
     }
 
     /**
-     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
      * @summary 查询手机归属地
      * @param {string} phone 需要查询的11位中国大陆手机号码。
      * @param {*} [options] Override http request option.
@@ -11698,22 +13630,23 @@ export class MiscApi extends BaseAPI {
      * @param {string} trackingNumber 快递单号，通常是一串10-20位的数字或字母数字组合。
      * @param {string} [carrierCode] 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。
      * @param {string} [phone] 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。
+     * @param {boolean} [refresh] 是否重新获取最新物流信息。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, options?: RawAxiosRequestConfig) {
-        return MiscApiFp(this.configuration).getMiscTrackingQuery(trackingNumber, carrierCode, phone, options).then((request) => request(this.axios, this.basePath));
+    public getMiscTrackingQuery(trackingNumber: string, carrierCode?: string, phone?: string, refresh?: boolean, options?: RawAxiosRequestConfig) {
+        return MiscApiFp(this.configuration).getMiscTrackingQuery(trackingNumber, carrierCode, phone, refresh, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
      * @summary 查询天气
      * @param {string} [city] 城市名称，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;）。可选参数，不传时会尝试 IP 自动定位。
      * @param {string} [adcode] 城市行政区划代码（如 &#x60;110000&#x60;），优先级高于 city。可选参数，不传时会尝试 IP 自动定位。
      * @param {boolean} [extended] 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。
      * @param {boolean} [forecast] 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。
      * @param {boolean} [hourly] 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。
-     * @param {boolean} [minutely] 返回分钟级降水预报（仅国内城市），精确到2分钟。
+     * @param {boolean} [minutely] 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。
      * @param {boolean} [indices] 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。
      * @param {GetMiscWeatherLangEnum} [lang] 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。
      * @param {*} [options] Override http request option.
@@ -11779,54 +13712,73 @@ export const GetMiscHolidayCalendarHolidayTypeEnum = {
     Term: 'term'
 } as const;
 export type GetMiscHolidayCalendarHolidayTypeEnum = typeof GetMiscHolidayCalendarHolidayTypeEnum[keyof typeof GetMiscHolidayCalendarHolidayTypeEnum];
+export const GetMiscHolidayCalendarRegionEnum = {
+    Cn: 'CN',
+    Hk: 'HK'
+} as const;
+export type GetMiscHolidayCalendarRegionEnum = typeof GetMiscHolidayCalendarRegionEnum[keyof typeof GetMiscHolidayCalendarRegionEnum];
 export const GetMiscHotboardTypeEnum = {
-    Bilibili: 'bilibili',
-    Acfun: 'acfun',
-    Weibo: 'weibo',
-    Zhihu: 'zhihu',
-    ZhihuDaily: 'zhihu-daily',
-    Douyin: 'douyin',
-    Xiaohongshu: 'xiaohongshu',
-    Kuaishou: 'kuaishou',
-    DoubanMovie: 'douban-movie',
-    DoubanGroup: 'douban-group',
-    Tieba: 'tieba',
-    Hupu: 'hupu',
-    Ngabbs: 'ngabbs',
-    V2ex: 'v2ex',
+    _163Hot: '163-hot',
+    _36kr: '36kr',
+    _51cto: '51cto',
     _52pojie: '52pojie',
-    Hostloc: 'hostloc',
-    Coolapk: 'coolapk',
+    Acfun: 'acfun',
     Baidu: 'baidu',
-    Thepaper: 'thepaper',
-    Toutiao: 'toutiao',
+    BaiduTieba: 'baidu-tieba',
+    Bilibili: 'bilibili',
+    Coolapk: 'coolapk',
+    Csdn: 'csdn',
+    Dgtle: 'dgtle',
+    DoubanCommunity: 'douban-community',
+    DoubanGroup: 'douban-group',
+    DoubanHotGroups: 'douban-hot-groups',
+    DoubanMovie: 'douban-movie',
+    Douyin: 'douyin',
+    Earthquake: 'earthquake',
+    FanqieFinish: 'fanqie-finish',
+    Genshin: 'genshin',
+    Github: 'github',
+    Guokr: 'guokr',
+    Hellogithub: 'hellogithub',
+    History: 'history',
+    Honkai: 'honkai',
+    Hupu: 'hupu',
+    Huxiu: 'huxiu',
+    Ifanr: 'ifanr',
+    Ithome: 'ithome',
+    IthomeXijiayi: 'ithome-xijiayi',
+    Jianshu: 'jianshu',
+    JjwxcFinish: 'jjwxc-finish',
+    Juejin: 'juejin',
+    Kuaishou: 'kuaishou',
+    Lol: 'lol',
+    NeNews: 'ne-news',
+    NeteaseMusic: 'netease-music',
+    NeteaseNews: 'netease-news',
+    Ngabbs: 'ngabbs',
+    Nodeseek: 'nodeseek',
+    NodeseekHot: 'nodeseek-hot',
+    QidianFinish: 'qidian-finish',
+    QqMusic: 'qq-music',
     QqNews: 'qq-news',
     Sina: 'sina',
     SinaNews: 'sina-news',
-    NeteaseNews: 'netease-news',
-    Huxiu: 'huxiu',
-    Ifanr: 'ifanr',
+    Smzdm: 'smzdm',
     Sspai: 'sspai',
-    Ithome: 'ithome',
-    IthomeXijiayi: 'ithome-xijiayi',
-    Juejin: 'juejin',
-    Jianshu: 'jianshu',
-    Guokr: 'guokr',
-    _36kr: '36kr',
-    _51cto: '51cto',
-    Csdn: 'csdn',
-    Nodeseek: 'nodeseek',
-    Hellogithub: 'hellogithub',
-    Lol: 'lol',
-    Genshin: 'genshin',
-    Honkai: 'honkai',
     Starrail: 'starrail',
-    NeteaseMusic: 'netease-music',
-    QqMusic: 'qq-music',
-    Weread: 'weread',
+    TencentNews: 'tencent-news',
+    Thepaper: 'thepaper',
+    Tieba: 'tieba',
+    Toutiao: 'toutiao',
+    V2ex: 'v2ex',
     Weatheralarm: 'weatheralarm',
-    Earthquake: 'earthquake',
-    History: 'history'
+    Weibo: 'weibo',
+    Weread: 'weread',
+    Xiaohongshu: 'xiaohongshu',
+    Xueqiu: 'xueqiu',
+    Yystv: 'yystv',
+    Zhihu: 'zhihu',
+    ZhihuDaily: 'zhihu-daily'
 } as const;
 export type GetMiscHotboardTypeEnum = typeof GetMiscHotboardTypeEnum[keyof typeof GetMiscHotboardTypeEnum];
 export const GetMiscMovieRatingRankChannelEnum = {
@@ -12364,7 +14316,7 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
          * 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询 IP
          * @param {string} ip 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。
-         * @param {GetNetworkIpinfoSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkIpinfoSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12405,7 +14357,7 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询我的 IP
-         * @param {GetNetworkMyipSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkMyipSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12591,7 +14543,7 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
          * @summary 查询域名的WHOIS注册信息
          * @param {string} domain 你需要查询WHOIS信息的域名。
          * @param {GetNetworkWhoisFormatEnum} [format] 返回格式。留空或为 \&#39;text\&#39; 时返回原始WHOIS文本，设为 \&#39;json\&#39; 时返回结构化JSON。
@@ -12709,7 +14661,7 @@ export const NetworkApiFp = function(configuration?: Configuration) {
          * 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询 IP
          * @param {string} ip 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。
-         * @param {GetNetworkIpinfoSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkIpinfoSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12722,7 +14674,7 @@ export const NetworkApiFp = function(configuration?: Configuration) {
         /**
          * 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询我的 IP
-         * @param {GetNetworkMyipSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkMyipSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12786,7 +14738,7 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
          * @summary 查询域名的WHOIS注册信息
          * @param {string} domain 你需要查询WHOIS信息的域名。
          * @param {GetNetworkWhoisFormatEnum} [format] 返回格式。留空或为 \&#39;text\&#39; 时返回原始WHOIS文本，设为 \&#39;json\&#39; 时返回结构化JSON。
@@ -12846,7 +14798,7 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
          * 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询 IP
          * @param {string} ip 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。
-         * @param {GetNetworkIpinfoSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkIpinfoSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12856,7 +14808,7 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
         /**
          * 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
          * @summary 查询我的 IP
-         * @param {GetNetworkMyipSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+         * @param {GetNetworkMyipSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -12905,7 +14857,7 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getNetworkUrlstatus(url, options).then((request) => request(axios, basePath));
         },
         /**
-         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+         * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
          * @summary 查询域名的WHOIS注册信息
          * @param {string} domain 你需要查询WHOIS信息的域名。
          * @param {GetNetworkWhoisFormatEnum} [format] 返回格式。留空或为 \&#39;text\&#39; 时返回原始WHOIS文本，设为 \&#39;json\&#39; 时返回结构化JSON。
@@ -12959,7 +14911,7 @@ export class NetworkApi extends BaseAPI {
      * 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
      * @summary 查询 IP
      * @param {string} ip 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。
-     * @param {GetNetworkIpinfoSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+     * @param {GetNetworkIpinfoSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -12970,7 +14922,7 @@ export class NetworkApi extends BaseAPI {
     /**
      * 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
      * @summary 查询我的 IP
-     * @param {GetNetworkMyipSourceEnum} [source] 查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。
+     * @param {GetNetworkMyipSourceEnum} [source] 查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -13024,7 +14976,7 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
-     * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+     * 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
      * @summary 查询域名的WHOIS注册信息
      * @param {string} domain 你需要查询WHOIS信息的域名。
      * @param {GetNetworkWhoisFormatEnum} [format] 返回格式。留空或为 \&#39;text\&#39; 时返回原始WHOIS文本，设为 \&#39;json\&#39; 时返回结构化JSON。
@@ -13112,6 +15064,131 @@ export const PoemApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * 返回与当前日期及调用凭证绑定的确定性每日语料。
+         * @summary 每日一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingDaily: async (source?: string, category?: string, tag?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/saying/daily`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+            if (category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+
+            if (tag !== undefined) {
+                localVarQueryParameter['tag'] = tag;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 返回可用的语料库、分类与标签目录。
+         * @summary 一言语料库目录
+         * @param {string} [source] 按语料库来源过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingList: async (source?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/saying/list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 根据当前时间段自动推荐贴合心境的语料。
+         * @summary 按当前时段推荐一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingMoment: async (source?: string, category?: string, tag?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/saying/moment`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+            if (category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+
+            if (tag !== undefined) {
+                localVarQueryParameter['tag'] = tag;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 一言接口，返回一条随机语录。通过 `mode` 参数切换四种返回方式，并支持按来源、分类、标签过滤。  ## 四种模式（`mode`） - **`random`（默认）**：每次调用随机返回一条语录。 - **`daily`**：同一天内返回固定的同一条，适合每日打卡、签到等场景。 - **`recommend`**：配合 `scene` 参数，返回指定场景（如 `night`、`morning`）的语录。 - **`moment`**：根据请求时所处时段，自动返回应景语录。  ## 语言控制 语料分中英文两类，可通过 `source` 或 `category` 控制： - 需要中文：`source` 选「综合句子语料库 / 曹星宇句子集」，或 `category` 选中文分类（如 影视、文学、诗词）。 - 需要英文：`source` 选「Quotable / 英文历史名言」。  ## 使用须知 > [!NOTE] > - `source`、`category`、`tag` 支持多值，用英文逗号 `,` 或分号 `;` 分隔。 > - `scene` 仅在 `mode=recommend` 时生效且必填，其他模式下会被忽略。 > - 请求示例： >   - 随机：`GET /api/v1/saying/random` >   - 每日：`GET /api/v1/saying/random?mode=daily` >   - 场景：`GET /api/v1/saying/random?mode=recommend&scene=night` >   - 此刻：`GET /api/v1/saying/random?mode=moment`
          * @summary 一言（随机/每日/场景/此刻）
          * @param {GetSayingRandomModeEnum} [mode] 运行模式。不传或 random 为随机一言；可选 daily、recommend、moment。
@@ -13166,6 +15243,92 @@ export const PoemApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 根据传入的场景参数（scene）推荐匹配的语料。
+         * @summary 按场景推荐一言
+         * @param {string} [scene] 推荐场景标识。
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingRecommend: async (scene?: string, source?: string, category?: string, tag?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/saying/recommend`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (scene !== undefined) {
+                localVarQueryParameter['scene'] = scene;
+            }
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+            if (category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+
+            if (tag !== undefined) {
+                localVarQueryParameter['tag'] = tag;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+         * @summary 按文本关键词匹配一言
+         * @param {PostSayingMatchRequest} postSayingMatchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSayingMatch: async (postSayingMatchRequest: PostSayingMatchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'postSayingMatchRequest' is not null or undefined
+            assertParamExists('postSayingMatch', 'postSayingMatchRequest', postSayingMatchRequest)
+            const localVarPath = `/saying/match`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(postSayingMatchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -13188,6 +15351,49 @@ export const PoemApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 返回与当前日期及调用凭证绑定的确定性每日语料。
+         * @summary 每日一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSayingDaily(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSayingDaily200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSayingDaily(source, category, tag, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoemApi.getSayingDaily']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 返回可用的语料库、分类与标签目录。
+         * @summary 一言语料库目录
+         * @param {string} [source] 按语料库来源过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSayingList(source?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSayingList200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSayingList(source, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoemApi.getSayingList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 根据当前时间段自动推荐贴合心境的语料。
+         * @summary 按当前时段推荐一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSayingMoment(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSayingMoment200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSayingMoment(source, category, tag, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoemApi.getSayingMoment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 一言接口，返回一条随机语录。通过 `mode` 参数切换四种返回方式，并支持按来源、分类、标签过滤。  ## 四种模式（`mode`） - **`random`（默认）**：每次调用随机返回一条语录。 - **`daily`**：同一天内返回固定的同一条，适合每日打卡、签到等场景。 - **`recommend`**：配合 `scene` 参数，返回指定场景（如 `night`、`morning`）的语录。 - **`moment`**：根据请求时所处时段，自动返回应景语录。  ## 语言控制 语料分中英文两类，可通过 `source` 或 `category` 控制： - 需要中文：`source` 选「综合句子语料库 / 曹星宇句子集」，或 `category` 选中文分类（如 影视、文学、诗词）。 - 需要英文：`source` 选「Quotable / 英文历史名言」。  ## 使用须知 > [!NOTE] > - `source`、`category`、`tag` 支持多值，用英文逗号 `,` 或分号 `;` 分隔。 > - `scene` 仅在 `mode=recommend` 时生效且必填，其他模式下会被忽略。 > - 请求示例： >   - 随机：`GET /api/v1/saying/random` >   - 每日：`GET /api/v1/saying/random?mode=daily` >   - 场景：`GET /api/v1/saying/random?mode=recommend&scene=night` >   - 此刻：`GET /api/v1/saying/random?mode=moment`
          * @summary 一言（随机/每日/场景/此刻）
          * @param {GetSayingRandomModeEnum} [mode] 运行模式。不传或 random 为随机一言；可选 daily、recommend、moment。
@@ -13202,6 +15408,35 @@ export const PoemApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSayingRandom(mode, scene, source, category, tag, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PoemApi.getSayingRandom']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 根据传入的场景参数（scene）推荐匹配的语料。
+         * @summary 按场景推荐一言
+         * @param {string} [scene] 推荐场景标识。
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSayingRecommend(scene?: string, source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSayingRecommend200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSayingRecommend(scene, source, category, tag, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoemApi.getSayingRecommend']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+         * @summary 按文本关键词匹配一言
+         * @param {PostSayingMatchRequest} postSayingMatchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSayingMatch(postSayingMatchRequest: PostSayingMatchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostSayingMatch200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSayingMatch(postSayingMatchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoemApi.postSayingMatch']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -13223,6 +15458,40 @@ export const PoemApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getSaying(options).then((request) => request(axios, basePath));
         },
         /**
+         * 返回与当前日期及调用凭证绑定的确定性每日语料。
+         * @summary 每日一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingDaily(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetSayingDaily200Response> {
+            return localVarFp.getSayingDaily(source, category, tag, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 返回可用的语料库、分类与标签目录。
+         * @summary 一言语料库目录
+         * @param {string} [source] 按语料库来源过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingList(source?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetSayingList200Response> {
+            return localVarFp.getSayingList(source, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 根据当前时间段自动推荐贴合心境的语料。
+         * @summary 按当前时段推荐一言
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingMoment(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetSayingMoment200Response> {
+            return localVarFp.getSayingMoment(source, category, tag, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 一言接口，返回一条随机语录。通过 `mode` 参数切换四种返回方式，并支持按来源、分类、标签过滤。  ## 四种模式（`mode`） - **`random`（默认）**：每次调用随机返回一条语录。 - **`daily`**：同一天内返回固定的同一条，适合每日打卡、签到等场景。 - **`recommend`**：配合 `scene` 参数，返回指定场景（如 `night`、`morning`）的语录。 - **`moment`**：根据请求时所处时段，自动返回应景语录。  ## 语言控制 语料分中英文两类，可通过 `source` 或 `category` 控制： - 需要中文：`source` 选「综合句子语料库 / 曹星宇句子集」，或 `category` 选中文分类（如 影视、文学、诗词）。 - 需要英文：`source` 选「Quotable / 英文历史名言」。  ## 使用须知 > [!NOTE] > - `source`、`category`、`tag` 支持多值，用英文逗号 `,` 或分号 `;` 分隔。 > - `scene` 仅在 `mode=recommend` 时生效且必填，其他模式下会被忽略。 > - 请求示例： >   - 随机：`GET /api/v1/saying/random` >   - 每日：`GET /api/v1/saying/random?mode=daily` >   - 场景：`GET /api/v1/saying/random?mode=recommend&scene=night` >   - 此刻：`GET /api/v1/saying/random?mode=moment`
          * @summary 一言（随机/每日/场景/此刻）
          * @param {GetSayingRandomModeEnum} [mode] 运行模式。不传或 random 为随机一言；可选 daily、recommend、moment。
@@ -13235,6 +15504,29 @@ export const PoemApiFactory = function (configuration?: Configuration, basePath?
          */
         getSayingRandom(mode?: GetSayingRandomModeEnum, scene?: GetSayingRandomSceneEnum, source?: GetSayingRandomSourceEnum, category?: string, tag?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetSayingRandom200Response> {
             return localVarFp.getSayingRandom(mode, scene, source, category, tag, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 根据传入的场景参数（scene）推荐匹配的语料。
+         * @summary 按场景推荐一言
+         * @param {string} [scene] 推荐场景标识。
+         * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+         * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+         * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSayingRecommend(scene?: string, source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig): AxiosPromise<GetSayingRecommend200Response> {
+            return localVarFp.getSayingRecommend(scene, source, category, tag, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+         * @summary 按文本关键词匹配一言
+         * @param {PostSayingMatchRequest} postSayingMatchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSayingMatch(postSayingMatchRequest: PostSayingMatchRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostSayingMatch200Response> {
+            return localVarFp.postSayingMatch(postSayingMatchRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -13254,6 +15546,43 @@ export class PoemApi extends BaseAPI {
     }
 
     /**
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * @summary 每日一言
+     * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+     * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+     * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getSayingDaily(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig) {
+        return PoemApiFp(this.configuration).getSayingDaily(source, category, tag, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 返回可用的语料库、分类与标签目录。
+     * @summary 一言语料库目录
+     * @param {string} [source] 按语料库来源过滤，支持逗号分隔多个值。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getSayingList(source?: string, options?: RawAxiosRequestConfig) {
+        return PoemApiFp(this.configuration).getSayingList(source, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * @summary 按当前时段推荐一言
+     * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+     * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+     * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getSayingMoment(source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig) {
+        return PoemApiFp(this.configuration).getSayingMoment(source, category, tag, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * 一言接口，返回一条随机语录。通过 `mode` 参数切换四种返回方式，并支持按来源、分类、标签过滤。  ## 四种模式（`mode`） - **`random`（默认）**：每次调用随机返回一条语录。 - **`daily`**：同一天内返回固定的同一条，适合每日打卡、签到等场景。 - **`recommend`**：配合 `scene` 参数，返回指定场景（如 `night`、`morning`）的语录。 - **`moment`**：根据请求时所处时段，自动返回应景语录。  ## 语言控制 语料分中英文两类，可通过 `source` 或 `category` 控制： - 需要中文：`source` 选「综合句子语料库 / 曹星宇句子集」，或 `category` 选中文分类（如 影视、文学、诗词）。 - 需要英文：`source` 选「Quotable / 英文历史名言」。  ## 使用须知 > [!NOTE] > - `source`、`category`、`tag` 支持多值，用英文逗号 `,` 或分号 `;` 分隔。 > - `scene` 仅在 `mode=recommend` 时生效且必填，其他模式下会被忽略。 > - 请求示例： >   - 随机：`GET /api/v1/saying/random` >   - 每日：`GET /api/v1/saying/random?mode=daily` >   - 场景：`GET /api/v1/saying/random?mode=recommend&scene=night` >   - 此刻：`GET /api/v1/saying/random?mode=moment`
      * @summary 一言（随机/每日/场景/此刻）
      * @param {GetSayingRandomModeEnum} [mode] 运行模式。不传或 random 为随机一言；可选 daily、recommend、moment。
@@ -13266,6 +15595,31 @@ export class PoemApi extends BaseAPI {
      */
     public getSayingRandom(mode?: GetSayingRandomModeEnum, scene?: GetSayingRandomSceneEnum, source?: GetSayingRandomSourceEnum, category?: string, tag?: string, options?: RawAxiosRequestConfig) {
         return PoemApiFp(this.configuration).getSayingRandom(mode, scene, source, category, tag, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * @summary 按场景推荐一言
+     * @param {string} [scene] 推荐场景标识。
+     * @param {string} [source] 语料库来源过滤，支持逗号分隔多个值。
+     * @param {string} [category] 语料分类过滤，支持逗号分隔多个值。
+     * @param {string} [tag] 语料标签过滤，支持逗号分隔多个值。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getSayingRecommend(scene?: string, source?: string, category?: string, tag?: string, options?: RawAxiosRequestConfig) {
+        return PoemApiFp(this.configuration).getSayingRecommend(scene, source, category, tag, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * @summary 按文本关键词匹配一言
+     * @param {PostSayingMatchRequest} postSayingMatchRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postSayingMatch(postSayingMatchRequest: PostSayingMatchRequest, options?: RawAxiosRequestConfig) {
+        return PoemApiFp(this.configuration).postSayingMatch(postSayingMatchRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -14000,7 +16354,7 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  ## 返回数据说明 接口会返回以下QQ群的关键信息：  ### 基础字段（所有群都有） - **群基础信息**: 包括群号、群名称，让你能够准确识别和展示群聊 - **视觉素材**: 提供群头像URL（支持多种尺寸），可直接用于在你的界面中展示群聊图标 - **群介绍资料**: 包含群描述/简介和群标签，帮助用户了解群聊的主题和特色 - **便捷入口**: 返回加群链接（二维码URL），方便用户一键加入感兴趣的群聊 - **成员统计**: 当前成员数和最大成员数，直观了解群规模 - **数据时效**: 提供最后更新时间戳，让你了解数据的新鲜度  ### 扩展字段（部分群有） - **活跃度**: 活跃成员数量（可选） - **群主信息**: 群主QQ号和UID（可选） - **时间信息**: 建群时间戳和格式化时间（可选） - **群等级**: 群等级数值（可选） - **群公告**: 群公告/简介内容（可选） - **认证信息**: 官方认证类型和说明（可选）  所有返回的数据都遵循标准的JSON格式，字段命名清晰，便于解析和使用。扩展字段仅在数据可用时返回，保持响应体精简。
+         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  > [!TIP] > 加群链接与二维码目前仅支持移动端。 > 建议引导用户使用手机 QQ 扫描 `join_qrcode` 加入。
          * @summary 查询 QQ 群信息
          * @param {string} groupId QQ群号，长度5-12位
          * @param {*} [options] Override http request option.
@@ -14037,7 +16391,7 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级和 VIP 信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  ## 数据字段说明 - **基础信息**: 昵称、个性签名、头像、年龄、性别 - **联系信息**: QQ 邮箱、个性域名（QID） - **等级信息**: QQ 等级、VIP 状态和等级 - **时间信息**: 注册时间、最后更新时间
+         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级等公开信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  > [!NOTE] > `reg_time` 为账号的官方原始注册时间。部分早期或特殊 QQ 账号返回的时间戳可能较早（如 1999-01-01 或 2001-01-01），取决于账号自身的历史记录。
          * @summary 查询 QQ 信息
          * @param {string} qq 需要查询的QQ号
          * @param {*} [options] Override http request option.
@@ -14193,7 +16547,7 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  ## 返回数据说明 接口会返回以下QQ群的关键信息：  ### 基础字段（所有群都有） - **群基础信息**: 包括群号、群名称，让你能够准确识别和展示群聊 - **视觉素材**: 提供群头像URL（支持多种尺寸），可直接用于在你的界面中展示群聊图标 - **群介绍资料**: 包含群描述/简介和群标签，帮助用户了解群聊的主题和特色 - **便捷入口**: 返回加群链接（二维码URL），方便用户一键加入感兴趣的群聊 - **成员统计**: 当前成员数和最大成员数，直观了解群规模 - **数据时效**: 提供最后更新时间戳，让你了解数据的新鲜度  ### 扩展字段（部分群有） - **活跃度**: 活跃成员数量（可选） - **群主信息**: 群主QQ号和UID（可选） - **时间信息**: 建群时间戳和格式化时间（可选） - **群等级**: 群等级数值（可选） - **群公告**: 群公告/简介内容（可选） - **认证信息**: 官方认证类型和说明（可选）  所有返回的数据都遵循标准的JSON格式，字段命名清晰，便于解析和使用。扩展字段仅在数据可用时返回，保持响应体精简。
+         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  > [!TIP] > 加群链接与二维码目前仅支持移动端。 > 建议引导用户使用手机 QQ 扫描 `join_qrcode` 加入。
          * @summary 查询 QQ 群信息
          * @param {string} groupId QQ群号，长度5-12位
          * @param {*} [options] Override http request option.
@@ -14206,7 +16560,7 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级和 VIP 信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  ## 数据字段说明 - **基础信息**: 昵称、个性签名、头像、年龄、性别 - **联系信息**: QQ 邮箱、个性域名（QID） - **等级信息**: QQ 等级、VIP 状态和等级 - **时间信息**: 注册时间、最后更新时间
+         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级等公开信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  > [!NOTE] > `reg_time` 为账号的官方原始注册时间。部分早期或特殊 QQ 账号返回的时间戳可能较早（如 1999-01-01 或 2001-01-01），取决于账号自身的历史记录。
          * @summary 查询 QQ 信息
          * @param {string} qq 需要查询的QQ号
          * @param {*} [options] Override http request option.
@@ -14313,7 +16667,7 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getSocialBilibiliVideoinfo(aid, bvid, options).then((request) => request(axios, basePath));
         },
         /**
-         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  ## 返回数据说明 接口会返回以下QQ群的关键信息：  ### 基础字段（所有群都有） - **群基础信息**: 包括群号、群名称，让你能够准确识别和展示群聊 - **视觉素材**: 提供群头像URL（支持多种尺寸），可直接用于在你的界面中展示群聊图标 - **群介绍资料**: 包含群描述/简介和群标签，帮助用户了解群聊的主题和特色 - **便捷入口**: 返回加群链接（二维码URL），方便用户一键加入感兴趣的群聊 - **成员统计**: 当前成员数和最大成员数，直观了解群规模 - **数据时效**: 提供最后更新时间戳，让你了解数据的新鲜度  ### 扩展字段（部分群有） - **活跃度**: 活跃成员数量（可选） - **群主信息**: 群主QQ号和UID（可选） - **时间信息**: 建群时间戳和格式化时间（可选） - **群等级**: 群等级数值（可选） - **群公告**: 群公告/简介内容（可选） - **认证信息**: 官方认证类型和说明（可选）  所有返回的数据都遵循标准的JSON格式，字段命名清晰，便于解析和使用。扩展字段仅在数据可用时返回，保持响应体精简。
+         * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  > [!TIP] > 加群链接与二维码目前仅支持移动端。 > 建议引导用户使用手机 QQ 扫描 `join_qrcode` 加入。
          * @summary 查询 QQ 群信息
          * @param {string} groupId QQ群号，长度5-12位
          * @param {*} [options] Override http request option.
@@ -14323,7 +16677,7 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getSocialQqGroupinfo(groupId, options).then((request) => request(axios, basePath));
         },
         /**
-         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级和 VIP 信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  ## 数据字段说明 - **基础信息**: 昵称、个性签名、头像、年龄、性别 - **联系信息**: QQ 邮箱、个性域名（QID） - **等级信息**: QQ 等级、VIP 状态和等级 - **时间信息**: 注册时间、最后更新时间
+         * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级等公开信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  > [!NOTE] > `reg_time` 为账号的官方原始注册时间。部分早期或特殊 QQ 账号返回的时间戳可能较早（如 1999-01-01 或 2001-01-01），取决于账号自身的历史记录。
          * @summary 查询 QQ 信息
          * @param {string} qq 需要查询的QQ号
          * @param {*} [options] Override http request option.
@@ -14432,7 +16786,7 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  ## 返回数据说明 接口会返回以下QQ群的关键信息：  ### 基础字段（所有群都有） - **群基础信息**: 包括群号、群名称，让你能够准确识别和展示群聊 - **视觉素材**: 提供群头像URL（支持多种尺寸），可直接用于在你的界面中展示群聊图标 - **群介绍资料**: 包含群描述/简介和群标签，帮助用户了解群聊的主题和特色 - **便捷入口**: 返回加群链接（二维码URL），方便用户一键加入感兴趣的群聊 - **成员统计**: 当前成员数和最大成员数，直观了解群规模 - **数据时效**: 提供最后更新时间戳，让你了解数据的新鲜度  ### 扩展字段（部分群有） - **活跃度**: 活跃成员数量（可选） - **群主信息**: 群主QQ号和UID（可选） - **时间信息**: 建群时间戳和格式化时间（可选） - **群等级**: 群等级数值（可选） - **群公告**: 群公告/简介内容（可选） - **认证信息**: 官方认证类型和说明（可选）  所有返回的数据都遵循标准的JSON格式，字段命名清晰，便于解析和使用。扩展字段仅在数据可用时返回，保持响应体精简。
+     * 想在你的应用里展示QQ群信息？这个接口让你轻松获取群名称、群头像、群简介、成员数量等详细公开信息。  ## 功能概述 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。  > [!TIP] > 加群链接与二维码目前仅支持移动端。 > 建议引导用户使用手机 QQ 扫描 `join_qrcode` 加入。
      * @summary 查询 QQ 群信息
      * @param {string} groupId QQ群号，长度5-12位
      * @param {*} [options] Override http request option.
@@ -14443,7 +16797,7 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级和 VIP 信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  ## 数据字段说明 - **基础信息**: 昵称、个性签名、头像、年龄、性别 - **联系信息**: QQ 邮箱、个性域名（QID） - **等级信息**: QQ 等级、VIP 状态和等级 - **时间信息**: 注册时间、最后更新时间
+     * 通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级等公开信息。  ## 功能概述 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。  > [!NOTE] > `reg_time` 为账号的官方原始注册时间。部分早期或特殊 QQ 账号返回的时间戳可能较早（如 1999-01-01 或 2001-01-01），取决于账号自身的历史记录。
      * @summary 查询 QQ 信息
      * @param {string} qq 需要查询的QQ号
      * @param {*} [options] Override http request option.
@@ -14474,7 +16828,72 @@ export type GetSocialBilibiliRepliesSortEnum = typeof GetSocialBilibiliRepliesSo
 export const StatusApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+         * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+         * @summary 获取应用版本信息
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStatusInfo: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/status/info`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+         * @summary 获取公开状态概览
+         * @param {number} [days] 历史天数（1-90，默认 90）。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStatusOverview: async (days?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/status/overview`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (days !== undefined) {
+                localVarQueryParameter['days'] = days;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
          * @summary 限流状态
          * @param {string} authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60;
          * @param {*} [options] Override http request option.
@@ -14494,6 +16913,10 @@ export const StatusApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -14554,7 +16977,32 @@ export const StatusApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = StatusApiAxiosParamCreator(configuration)
     return {
         /**
-         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+         * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+         * @summary 获取应用版本信息
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getStatusInfo(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetStatusInfo200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getStatusInfo(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StatusApi.getStatusInfo']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+         * @summary 获取公开状态概览
+         * @param {number} [days] 历史天数（1-90，默认 90）。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getStatusOverview(days?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetStatusOverview200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getStatusOverview(days, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StatusApi.getStatusOverview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
          * @summary 限流状态
          * @param {string} authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60;
          * @param {*} [options] Override http request option.
@@ -14589,7 +17037,26 @@ export const StatusApiFactory = function (configuration?: Configuration, basePat
     const localVarFp = StatusApiFp(configuration)
     return {
         /**
-         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+         * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+         * @summary 获取应用版本信息
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStatusInfo(options?: RawAxiosRequestConfig): AxiosPromise<GetStatusInfo200Response> {
+            return localVarFp.getStatusInfo(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+         * @summary 获取公开状态概览
+         * @param {number} [days] 历史天数（1-90，默认 90）。
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStatusOverview(days?: number, options?: RawAxiosRequestConfig): AxiosPromise<GetStatusOverview200Response> {
+            return localVarFp.getStatusOverview(days, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
          * @summary 限流状态
          * @param {string} authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60;
          * @param {*} [options] Override http request option.
@@ -14616,7 +17083,28 @@ export const StatusApiFactory = function (configuration?: Configuration, basePat
  */
 export class StatusApi extends BaseAPI {
     /**
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * @summary 获取应用版本信息
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getStatusInfo(options?: RawAxiosRequestConfig) {
+        return StatusApiFp(this.configuration).getStatusInfo(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * @summary 获取公开状态概览
+     * @param {number} [days] 历史天数（1-90，默认 90）。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getStatusOverview(days?: number, options?: RawAxiosRequestConfig) {
+        return StatusApiFp(this.configuration).getStatusOverview(days, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
      * @summary 限流状态
      * @param {string} authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60;
      * @param {*} [options] Override http request option.
@@ -15966,7 +18454,7 @@ export const PostAiTranslateTargetLangEnum = {
     Xh: 'xh',
     Zu: 'zu',
     Ne: 'ne',
-    False: 'false',
+    No: 'no',
     Pa: 'pa',
     Ps: 'ps',
     Pt: 'pt',
@@ -16078,7 +18566,7 @@ export const PostTranslateTextToLangEnum = {
     Xh: 'xh',
     Zu: 'zu',
     Ne: 'ne',
-    False: 'false',
+    No: 'no',
     Pa: 'pa',
     Ps: 'ps',
     Pt: 'pt',

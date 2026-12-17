@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**keywords** | **Array&lt;string&gt;** | 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。 | [default to undefined]
+**keyword** | **string** | 要分析的单个关键词。最长 1,000 字符。 | [optional] [default to undefined]
+**keywords** | **Array&lt;string&gt;** | 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。 | [optional] [default to undefined]
 
 ## Example
 
@@ -13,6 +14,7 @@ Name | Type | Description | Notes
 import { PostSensitiveWordAnalyzeRequest } from 'uapi-sdk-typescript';
 
 const instance: PostSensitiveWordAnalyzeRequest = {
+    keyword,
     keywords,
 };
 ```

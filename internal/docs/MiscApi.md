@@ -26,7 +26,7 @@ All URIs are relative to *https://uapis.cn*
 # **getHistoryProgrammer**
 > GetHistoryProgrammer200Response getHistoryProgrammer()
 
-想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
 ### Example
 
@@ -82,7 +82,7 @@ No authorization required
 # **getHistoryProgrammerToday**
 > GetHistoryProgrammerToday200Response getHistoryProgrammerToday()
 
-想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
 ### Example
 
@@ -215,6 +215,7 @@ let month: string; //按月查询时填写这个参数，例如查某个月。�
 let year: string; //按年查询时填写这个参数，例如查某一年。格式：`YYYY`。和 `date`、`month` 三选一。 (optional) (default to undefined)
 let timezone: string; //时区名称，默认 Asia/Shanghai。 (optional) (default to 'Asia/Shanghai')
 let holidayType: 'all' | 'legal' | 'legal_rest' | 'legal_workday' | 'solar' | 'lunar' | 'term'; //节日筛选类型，默认 all。 (optional) (default to 'all')
+let region: 'CN' | 'HK'; //节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region=HK。 (optional) (default to 'CN')
 let includeNearby: boolean; //是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional) (default to false)
 let nearbyLimit: number; //返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby=true 生效。 (optional) (default to 7)
 let excludePast: boolean; //传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional) (default to false)
@@ -225,6 +226,7 @@ const { status, data } = await apiInstance.getMiscHolidayCalendar(
     year,
     timezone,
     holidayType,
+    region,
     includeNearby,
     nearbyLimit,
     excludePast
@@ -240,6 +242,7 @@ const { status, data } = await apiInstance.getMiscHolidayCalendar(
 | **year** | [**string**] | 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 | (optional) defaults to undefined|
 | **timezone** | [**string**] | 时区名称，默认 Asia/Shanghai。 | (optional) defaults to 'Asia/Shanghai'|
 | **holidayType** | [**&#39;all&#39; | &#39;legal&#39; | &#39;legal_rest&#39; | &#39;legal_workday&#39; | &#39;solar&#39; | &#39;lunar&#39; | &#39;term&#39;**]**Array<&#39;all&#39; &#124; &#39;legal&#39; &#124; &#39;legal_rest&#39; &#124; &#39;legal_workday&#39; &#124; &#39;solar&#39; &#124; &#39;lunar&#39; &#124; &#39;term&#39;>** | 节日筛选类型，默认 all。 | (optional) defaults to 'all'|
+| **region** | [**&#39;CN&#39; | &#39;HK&#39;**]**Array<&#39;CN&#39; &#124; &#39;HK&#39;>** | 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 | (optional) defaults to 'CN'|
 | **includeNearby** | [**boolean**] | 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 | (optional) defaults to false|
 | **nearbyLimit** | [**number**] | 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 | (optional) defaults to 7|
 | **excludePast** | [**boolean**] | 传 true 时，会过滤今天之前已经过去的节日。默认 false。 | (optional) defaults to false|
@@ -270,7 +273,7 @@ No authorization required
 # **getMiscHotboard**
 > GetMiscHotboard200Response getMiscHotboard()
 
-想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
 
 ### Example
 
@@ -283,7 +286,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new MiscApi(configuration);
 
-let type: 'bilibili' | 'acfun' | 'weibo' | 'zhihu' | 'zhihu-daily' | 'douyin' | 'xiaohongshu' | 'kuaishou' | 'douban-movie' | 'douban-group' | 'tieba' | 'hupu' | 'ngabbs' | 'v2ex' | '52pojie' | 'hostloc' | 'coolapk' | 'baidu' | 'thepaper' | 'toutiao' | 'qq-news' | 'sina' | 'sina-news' | 'netease-news' | 'huxiu' | 'ifanr' | 'sspai' | 'ithome' | 'ithome-xijiayi' | 'juejin' | 'jianshu' | 'guokr' | '36kr' | '51cto' | 'csdn' | 'nodeseek' | 'hellogithub' | 'lol' | 'genshin' | 'honkai' | 'starrail' | 'netease-music' | 'qq-music' | 'weread' | 'weatheralarm' | 'earthquake' | 'history'; //你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。 (default to undefined)
+let type: '163-hot' | '36kr' | '51cto' | '52pojie' | 'acfun' | 'baidu' | 'baidu-tieba' | 'bilibili' | 'coolapk' | 'csdn' | 'dgtle' | 'douban-community' | 'douban-group' | 'douban-hot-groups' | 'douban-movie' | 'douyin' | 'earthquake' | 'fanqie-finish' | 'genshin' | 'github' | 'guokr' | 'hellogithub' | 'history' | 'honkai' | 'hupu' | 'huxiu' | 'ifanr' | 'ithome' | 'ithome-xijiayi' | 'jianshu' | 'jjwxc-finish' | 'juejin' | 'kuaishou' | 'lol' | 'ne-news' | 'netease-music' | 'netease-news' | 'ngabbs' | 'nodeseek' | 'nodeseek-hot' | 'qidian-finish' | 'qq-music' | 'qq-news' | 'sina' | 'sina-news' | 'smzdm' | 'sspai' | 'starrail' | 'tencent-news' | 'thepaper' | 'tieba' | 'toutiao' | 'v2ex' | 'weatheralarm' | 'weibo' | 'weread' | 'xiaohongshu' | 'xueqiu' | 'yystv' | 'zhihu' | 'zhihu-daily'; //你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。 (default to undefined)
 let time: number; //时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。 (optional) (default to undefined)
 let keyword: string; //搜索模式：搜索关键词，在指定历史时间范围内搜索包含该关键词的条目。需配合 time_start 和 time_end 使用。 (optional) (default to undefined)
 let timeStart: number; //搜索模式必填：搜索起始时间戳（毫秒），需位于该平台历史数据覆盖范围内。 (optional) (default to undefined)
@@ -304,7 +307,7 @@ const { status, data } = await apiInstance.getMiscHotboard(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **type** | [**&#39;bilibili&#39; | &#39;acfun&#39; | &#39;weibo&#39; | &#39;zhihu&#39; | &#39;zhihu-daily&#39; | &#39;douyin&#39; | &#39;xiaohongshu&#39; | &#39;kuaishou&#39; | &#39;douban-movie&#39; | &#39;douban-group&#39; | &#39;tieba&#39; | &#39;hupu&#39; | &#39;ngabbs&#39; | &#39;v2ex&#39; | &#39;52pojie&#39; | &#39;hostloc&#39; | &#39;coolapk&#39; | &#39;baidu&#39; | &#39;thepaper&#39; | &#39;toutiao&#39; | &#39;qq-news&#39; | &#39;sina&#39; | &#39;sina-news&#39; | &#39;netease-news&#39; | &#39;huxiu&#39; | &#39;ifanr&#39; | &#39;sspai&#39; | &#39;ithome&#39; | &#39;ithome-xijiayi&#39; | &#39;juejin&#39; | &#39;jianshu&#39; | &#39;guokr&#39; | &#39;36kr&#39; | &#39;51cto&#39; | &#39;csdn&#39; | &#39;nodeseek&#39; | &#39;hellogithub&#39; | &#39;lol&#39; | &#39;genshin&#39; | &#39;honkai&#39; | &#39;starrail&#39; | &#39;netease-music&#39; | &#39;qq-music&#39; | &#39;weread&#39; | &#39;weatheralarm&#39; | &#39;earthquake&#39; | &#39;history&#39;**]**Array<&#39;bilibili&#39; &#124; &#39;acfun&#39; &#124; &#39;weibo&#39; &#124; &#39;zhihu&#39; &#124; &#39;zhihu-daily&#39; &#124; &#39;douyin&#39; &#124; &#39;xiaohongshu&#39; &#124; &#39;kuaishou&#39; &#124; &#39;douban-movie&#39; &#124; &#39;douban-group&#39; &#124; &#39;tieba&#39; &#124; &#39;hupu&#39; &#124; &#39;ngabbs&#39; &#124; &#39;v2ex&#39; &#124; &#39;52pojie&#39; &#124; &#39;hostloc&#39; &#124; &#39;coolapk&#39; &#124; &#39;baidu&#39; &#124; &#39;thepaper&#39; &#124; &#39;toutiao&#39; &#124; &#39;qq-news&#39; &#124; &#39;sina&#39; &#124; &#39;sina-news&#39; &#124; &#39;netease-news&#39; &#124; &#39;huxiu&#39; &#124; &#39;ifanr&#39; &#124; &#39;sspai&#39; &#124; &#39;ithome&#39; &#124; &#39;ithome-xijiayi&#39; &#124; &#39;juejin&#39; &#124; &#39;jianshu&#39; &#124; &#39;guokr&#39; &#124; &#39;36kr&#39; &#124; &#39;51cto&#39; &#124; &#39;csdn&#39; &#124; &#39;nodeseek&#39; &#124; &#39;hellogithub&#39; &#124; &#39;lol&#39; &#124; &#39;genshin&#39; &#124; &#39;honkai&#39; &#124; &#39;starrail&#39; &#124; &#39;netease-music&#39; &#124; &#39;qq-music&#39; &#124; &#39;weread&#39; &#124; &#39;weatheralarm&#39; &#124; &#39;earthquake&#39; &#124; &#39;history&#39;>** | 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。 | defaults to undefined|
+| **type** | [**&#39;163-hot&#39; | &#39;36kr&#39; | &#39;51cto&#39; | &#39;52pojie&#39; | &#39;acfun&#39; | &#39;baidu&#39; | &#39;baidu-tieba&#39; | &#39;bilibili&#39; | &#39;coolapk&#39; | &#39;csdn&#39; | &#39;dgtle&#39; | &#39;douban-community&#39; | &#39;douban-group&#39; | &#39;douban-hot-groups&#39; | &#39;douban-movie&#39; | &#39;douyin&#39; | &#39;earthquake&#39; | &#39;fanqie-finish&#39; | &#39;genshin&#39; | &#39;github&#39; | &#39;guokr&#39; | &#39;hellogithub&#39; | &#39;history&#39; | &#39;honkai&#39; | &#39;hupu&#39; | &#39;huxiu&#39; | &#39;ifanr&#39; | &#39;ithome&#39; | &#39;ithome-xijiayi&#39; | &#39;jianshu&#39; | &#39;jjwxc-finish&#39; | &#39;juejin&#39; | &#39;kuaishou&#39; | &#39;lol&#39; | &#39;ne-news&#39; | &#39;netease-music&#39; | &#39;netease-news&#39; | &#39;ngabbs&#39; | &#39;nodeseek&#39; | &#39;nodeseek-hot&#39; | &#39;qidian-finish&#39; | &#39;qq-music&#39; | &#39;qq-news&#39; | &#39;sina&#39; | &#39;sina-news&#39; | &#39;smzdm&#39; | &#39;sspai&#39; | &#39;starrail&#39; | &#39;tencent-news&#39; | &#39;thepaper&#39; | &#39;tieba&#39; | &#39;toutiao&#39; | &#39;v2ex&#39; | &#39;weatheralarm&#39; | &#39;weibo&#39; | &#39;weread&#39; | &#39;xiaohongshu&#39; | &#39;xueqiu&#39; | &#39;yystv&#39; | &#39;zhihu&#39; | &#39;zhihu-daily&#39;**]**Array<&#39;163-hot&#39; &#124; &#39;36kr&#39; &#124; &#39;51cto&#39; &#124; &#39;52pojie&#39; &#124; &#39;acfun&#39; &#124; &#39;baidu&#39; &#124; &#39;baidu-tieba&#39; &#124; &#39;bilibili&#39; &#124; &#39;coolapk&#39; &#124; &#39;csdn&#39; &#124; &#39;dgtle&#39; &#124; &#39;douban-community&#39; &#124; &#39;douban-group&#39; &#124; &#39;douban-hot-groups&#39; &#124; &#39;douban-movie&#39; &#124; &#39;douyin&#39; &#124; &#39;earthquake&#39; &#124; &#39;fanqie-finish&#39; &#124; &#39;genshin&#39; &#124; &#39;github&#39; &#124; &#39;guokr&#39; &#124; &#39;hellogithub&#39; &#124; &#39;history&#39; &#124; &#39;honkai&#39; &#124; &#39;hupu&#39; &#124; &#39;huxiu&#39; &#124; &#39;ifanr&#39; &#124; &#39;ithome&#39; &#124; &#39;ithome-xijiayi&#39; &#124; &#39;jianshu&#39; &#124; &#39;jjwxc-finish&#39; &#124; &#39;juejin&#39; &#124; &#39;kuaishou&#39; &#124; &#39;lol&#39; &#124; &#39;ne-news&#39; &#124; &#39;netease-music&#39; &#124; &#39;netease-news&#39; &#124; &#39;ngabbs&#39; &#124; &#39;nodeseek&#39; &#124; &#39;nodeseek-hot&#39; &#124; &#39;qidian-finish&#39; &#124; &#39;qq-music&#39; &#124; &#39;qq-news&#39; &#124; &#39;sina&#39; &#124; &#39;sina-news&#39; &#124; &#39;smzdm&#39; &#124; &#39;sspai&#39; &#124; &#39;starrail&#39; &#124; &#39;tencent-news&#39; &#124; &#39;thepaper&#39; &#124; &#39;tieba&#39; &#124; &#39;toutiao&#39; &#124; &#39;v2ex&#39; &#124; &#39;weatheralarm&#39; &#124; &#39;weibo&#39; &#124; &#39;weread&#39; &#124; &#39;xiaohongshu&#39; &#124; &#39;xueqiu&#39; &#124; &#39;yystv&#39; &#124; &#39;zhihu&#39; &#124; &#39;zhihu-daily&#39;>** | 你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。 | defaults to undefined|
 | **time** | [**number**] | 时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。 | (optional) defaults to undefined|
 | **keyword** | [**string**] | 搜索模式：搜索关键词，在指定历史时间范围内搜索包含该关键词的条目。需配合 time_start 和 time_end 使用。 | (optional) defaults to undefined|
 | **timeStart** | [**number**] | 搜索模式必填：搜索起始时间戳（毫秒），需位于该平台历史数据覆盖范围内。 | (optional) defaults to undefined|
@@ -505,7 +508,7 @@ No authorization required
 # **getMiscPhoneinfo**
 > GetMiscPhoneinfo200Response getMiscPhoneinfo()
 
-想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
 
 ### Example
 
@@ -789,11 +792,13 @@ const apiInstance = new MiscApi(configuration);
 let trackingNumber: string; //快递单号，通常是一串10-20位的数字或字母数字组合。 (default to undefined)
 let carrierCode: string; //快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional) (default to undefined)
 let phone: string; //收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional) (default to undefined)
+let refresh: boolean; //是否重新获取最新物流信息。 (optional) (default to false)
 
 const { status, data } = await apiInstance.getMiscTrackingQuery(
     trackingNumber,
     carrierCode,
-    phone
+    phone,
+    refresh
 );
 ```
 
@@ -804,6 +809,7 @@ const { status, data } = await apiInstance.getMiscTrackingQuery(
 | **trackingNumber** | [**string**] | 快递单号，通常是一串10-20位的数字或字母数字组合。 | defaults to undefined|
 | **carrierCode** | [**string**] | 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 | (optional) defaults to undefined|
 | **phone** | [**string**] | 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 | (optional) defaults to undefined|
+| **refresh** | [**boolean**] | 是否重新获取最新物流信息。 | (optional) defaults to false|
 
 
 ### Return type
@@ -832,7 +838,7 @@ No authorization required
 # **getMiscWeather**
 > GetMiscWeather200Response getMiscWeather()
 
-出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
 
 ### Example
 
@@ -850,7 +856,7 @@ let adcode: string; //城市行政区划代码（如 `110000`），优先级高�
 let extended: boolean; //返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional) (default to undefined)
 let forecast: boolean; //返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional) (default to undefined)
 let hourly: boolean; //返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional) (default to undefined)
-let minutely: boolean; //返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional) (default to undefined)
+let minutely: boolean; //返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional) (default to undefined)
 let indices: boolean; //返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional) (default to undefined)
 let lang: 'zh' | 'en'; //返回语言。`zh` 返回中文（默认），`en` 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（`indices`）目前仅支持中文。 (optional) (default to 'zh')
 
@@ -875,7 +881,7 @@ const { status, data } = await apiInstance.getMiscWeather(
 | **extended** | [**boolean**] | 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 | (optional) defaults to undefined|
 | **forecast** | [**boolean**] | 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 | (optional) defaults to undefined|
 | **hourly** | [**boolean**] | 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 | (optional) defaults to undefined|
-| **minutely** | [**boolean**] | 返回分钟级降水预报（仅国内城市），精确到2分钟。 | (optional) defaults to undefined|
+| **minutely** | [**boolean**] | 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 | (optional) defaults to undefined|
 | **indices** | [**boolean**] | 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 | (optional) defaults to undefined|
 | **lang** | [**&#39;zh&#39; | &#39;en&#39;**]**Array<&#39;zh&#39; &#124; &#39;en&#39;>** | 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 | (optional) defaults to 'zh'|
 

@@ -1,5 +1,6 @@
 # GetGithubUser400ResponseOneOf1
 
+非法的作用域
 
 ## Properties
 

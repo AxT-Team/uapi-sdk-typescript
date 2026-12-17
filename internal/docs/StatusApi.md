@@ -4,13 +4,110 @@ All URIs are relative to *https://uapis.cn*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**getStatusInfo**](#getstatusinfo) | **GET** /status/info | 获取应用版本信息|
+|[**getStatusOverview**](#getstatusoverview) | **GET** /status/overview | 获取公开状态概览|
 |[**getStatusRatelimit**](#getstatusratelimit) | **GET** /status/ratelimit | 限流状态|
 |[**getStatusUsage**](#getstatususage) | **GET** /status/usage | 获取API端点使用统计|
+
+# **getStatusInfo**
+> GetStatusInfo200Response getStatusInfo()
+
+获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+
+### Example
+
+```typescript
+import {
+    StatusApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new StatusApi(configuration);
+
+const { status, data } = await apiInstance.getStatusInfo();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**GetStatusInfo200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回应用信息 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getStatusOverview**
+> GetStatusOverview200Response getStatusOverview()
+
+获取系统整体健康状态、服务状态、接口分类与可用性历史。
+
+### Example
+
+```typescript
+import {
+    StatusApi,
+    Configuration
+} from 'uapi-sdk-typescript';
+
+const configuration = new Configuration();
+const apiInstance = new StatusApi(configuration);
+
+let days: number; //历史天数（1-90，默认 90）。 (optional) (default to 90)
+
+const { status, data } = await apiInstance.getStatusOverview(
+    days
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **days** | [**number**] | 历史天数（1-90，默认 90）。 | (optional) defaults to 90|
+
+
+### Return type
+
+**GetStatusOverview200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 成功返回公开状态概览 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatusRatelimit**
 > GetStatusRatelimit200Response getStatusRatelimit()
 
-想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
 
 ### Example
 
@@ -43,7 +140,7 @@ const { status, data } = await apiInstance.getStatusRatelimit(
 
 ### Authorization
 
-No authorization required
+[BearerAuth](../README.md#BearerAuth)
 
 ### HTTP request headers
 

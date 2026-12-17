@@ -136,6 +136,36 @@ class HTTP {
     }
   }
 }
+export type GetAiModelsResponse =
+  Internal.GetAiModels200Response
+export interface GetAiModelsArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 全局模糊搜索关键词，支持匹配模型 ID、名称、厂商或模型描述。 */
+  q?: string;
+  /** 按模型所属厂商过滤。支持逗号分隔多选，例如 `deepseek,openai`。查看[全部支持厂商](#enum-list)。 */
+  provider?: string;
+  /** 按模型的基础用途类型过滤。 */
+  type?: string;
+  /** 按模型支持的模态过滤。只要模型的输入或输出支持该模态即算命中。 */
+  modality?: string;
+  /** 按模型支持的进阶功能能力过滤。 */
+  capability?: string;
+  /** 排序字段。不传则使用系统默认排序。 */
+  sort?: string;
+  /** 排序方向。 */
+  order?: string;
+  /** 当前请求的页码。默认为 1。 */
+  page?: number;
+  /** 单次返回的最大数量。范围 0 - 5000。默认值为 0，表示不做分页限制，直接返回全部。 */
+  limit?: number;
+}
+export type GetBillingBalanceResponse =
+  Internal.GetBillingBalance200Response
 export type GetClipzyGetResponse =
   Internal.GetClipzyGet200Response
 export interface GetClipzyGetArgs {
@@ -255,9 +285,89 @@ export interface GetDictionaryLookupArgs {
   word: string;
   /** 目标语种。目前仅支持 en（默认）。 */
   lang?: string;
+  /** 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 */
+  engine?: string;
+}
+export type GetDictionarySuggestResponse =
+  Internal.GetDictionarySuggest200Response
+export interface GetDictionarySuggestArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 */
+  q: string;
+  /** 最多返回多少条候选词。默认 10，最大 30。 */
+  limit?: number;
+}
+export type GetFoodIngredientResponse =
+  Internal.GetFoodIngredient200Response
+export interface GetFoodIngredientArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 食材关键词，长度不超过 64 个字符。 */
+  keyword: string;
+  /** 分页页码。范围 1-100。 */
+  page?: number;
+}
+export type GetFoodIngredientDetailResponse =
+  Internal.GetFoodIngredientDetail200Response
+export interface GetFoodIngredientDetailArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 食材名称，如：小白菜。与 code 参数二选一。 */
+  name?: string;
+  /** 食材独有编码。与 name 参数二选一。 */
+  code?: string;
+}
+export type GetFoodRecipeResponse =
+  Internal.GetFoodRecipe200Response
+export interface GetFoodRecipeArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 菜名或食材关键词，长度不超过 64 个字符。 */
+  keyword: string;
+}
+export type GetFoodRecipeDetailResponse =
+  Internal.GetFoodRecipeDetail200Response
+export interface GetFoodRecipeDetailArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 菜谱的唯一标识 ID。 */
+  id: string;
 }
 export type GetGameEpicFreeResponse =
   Internal.GetGameEpicFree200Response
+export type GetGameMinecraftBedrockstatusResponse =
+  Internal.GetGameMinecraftBedrockstatus200Response
+export interface GetGameMinecraftBedrockstatusArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 */
+  server: string;
+}
 export type GetGameMinecraftHistoryidResponse =
   Internal.GetGameMinecraftHistoryid200Response
 export interface GetGameMinecraftHistoryidArgs {
@@ -391,6 +501,8 @@ export interface GetImageBingDailyArgs {
   random?: boolean;
   /** 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。 */
   resolution?: string;
+  /** 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。 */
+  market?: string;
   /** 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。 */
   format?: string;
 }
@@ -527,6 +639,50 @@ export interface PostImageFrombase64Args {
   _t?: string | number;
   /** 图片的Base64 Data URI，必须包含MIME类型头。例如：`data:image/png;base64,...` */
   imageData: string;
+}
+export type PostImageMattingResponse =
+  Internal.PostImageMatting200Response
+export interface PostImageMattingArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 合成的底色。仅在 output=background 时生效。 */
+  backgroundColor?: string;
+  /** Same as `backgroundColor`. Kept for compatibility. */
+  "background_color"?: string;
+  /** 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 */
+  featherPx?: number;
+  /** Same as `featherPx`. Kept for compatibility. */
+  "feather_px"?: number;
+  /** 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 */
+  file?: NodeUpload;
+  /** 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 */
+  imageBase64?: string;
+  /** Same as `imageBase64`. Kept for compatibility. */
+  "image_base64"?: string;
+  /** 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 */
+  imageName?: string;
+  /** Same as `imageName`. Kept for compatibility. */
+  "image_name"?: string;
+  /** JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。 */
+  jpegQuality?: number;
+  /** Same as `jpegQuality`. Kept for compatibility. */
+  "jpeg_quality"?: number;
+  /** 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 */
+  model?: string;
+  /** 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 */
+  outFormat?: string;
+  /** Same as `outFormat`. Kept for compatibility. */
+  "out_format"?: string;
+  /** 输出内容的形态。不传时默认输出 cutout。 */
+  output?: string;
+  /** alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 */
+  threshold?: number;
+  /** 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 */
+  url?: string;
 }
 export type PostImageMotouResponse =
   ArrayBuffer
@@ -695,6 +851,8 @@ export interface GetMiscHolidayCalendarArgs {
   holidayType?: string;
   /** Same as `holidayType`. Kept for compatibility. */
   "holiday_type"?: string;
+  /** 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region=HK。 */
+  region?: string;
   /** 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 */
   includeNearby?: boolean;
   /** Same as `includeNearby`. Kept for compatibility. */
@@ -857,6 +1015,8 @@ export interface GetMiscTrackingQueryArgs {
   "carrier_code"?: string;
   /** 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 */
   phone?: string;
+  /** 是否重新获取最新物流信息。 */
+  refresh?: boolean;
 }
 export type GetMiscWeatherResponse =
   Internal.GetMiscWeather200Response
@@ -877,7 +1037,7 @@ export interface GetMiscWeatherArgs {
   forecast?: boolean;
   /** 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 */
   hourly?: boolean;
-  /** 返回分钟级降水预报（仅国内城市），精确到2分钟。 */
+  /** 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 */
   minutely?: boolean;
   /** 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 */
   indices?: boolean;
@@ -979,7 +1139,7 @@ export interface GetNetworkIpinfoArgs {
   _t?: string | number;
   /** 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。 */
   ip: string;
-  /** 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。 */
+  /** 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 */
   source?: string;
 }
 export type GetNetworkMyipResponse =
@@ -991,7 +1151,7 @@ export interface GetNetworkMyipArgs {
   "disable_cache"?: boolean;
   /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
   _t?: string | number;
-  /** 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。 */
+  /** 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 */
   source?: string;
 }
 export type GetNetworkPingResponse =
@@ -1064,6 +1224,50 @@ export interface GetNetworkWxdomainArgs {
 }
 export type GetSayingResponse =
   Internal.GetSaying200Response
+export type GetSayingDailyResponse =
+  Internal.GetSayingDaily200Response
+export interface GetSayingDailyArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 语料库来源过滤，支持逗号分隔多个值。 */
+  source?: string;
+  /** 语料分类过滤，支持逗号分隔多个值。 */
+  category?: string;
+  /** 语料标签过滤，支持逗号分隔多个值。 */
+  tag?: string;
+}
+export type GetSayingListResponse =
+  Internal.GetSayingList200Response
+export interface GetSayingListArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 按语料库来源过滤，支持逗号分隔多个值。 */
+  source?: string;
+}
+export type GetSayingMomentResponse =
+  Internal.GetSayingMoment200Response
+export interface GetSayingMomentArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 语料库来源过滤，支持逗号分隔多个值。 */
+  source?: string;
+  /** 语料分类过滤，支持逗号分隔多个值。 */
+  category?: string;
+  /** 语料标签过滤，支持逗号分隔多个值。 */
+  tag?: string;
+}
 export type GetSayingRandomResponse =
   Internal.GetSayingRandom200Response
 export interface GetSayingRandomArgs {
@@ -1083,6 +1287,44 @@ export interface GetSayingRandomArgs {
   category?: string;
   /** 标签过滤。支持重复传参，或使用逗号/分号分隔多个值。请从[支持的标签列表](#enum-list)中选择。 */
   tag?: string;
+}
+export type GetSayingRecommendResponse =
+  Internal.GetSayingRecommend200Response
+export interface GetSayingRecommendArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 推荐场景标识。 */
+  scene?: string;
+  /** 语料库来源过滤，支持逗号分隔多个值。 */
+  source?: string;
+  /** 语料分类过滤，支持逗号分隔多个值。 */
+  category?: string;
+  /** 语料标签过滤，支持逗号分隔多个值。 */
+  tag?: string;
+}
+export type PostSayingMatchResponse =
+  Internal.PostSayingMatch200Response
+export interface PostSayingMatchArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 分类过滤（逗号分隔） */
+  category?: string;
+  /** 返回条数上限 */
+  limit?: number;
+  /** 语料库过滤（逗号分隔） */
+  source?: string;
+  /** 标签过滤（逗号分隔） */
+  tag?: string;
+  /** 待匹配的输入文本 */
+  text: string;
 }
 export type GetAnswerbookAskResponse =
   Internal.GetAnswerbookAsk200Response
@@ -1304,6 +1546,20 @@ export interface GetSocialQqUserinfoArgs {
   _t?: string | number;
   /** 需要查询的QQ号 */
   qq: string;
+}
+export type GetStatusInfoResponse =
+  Internal.GetStatusInfo200Response
+export type GetStatusOverviewResponse =
+  Internal.GetStatusOverview200Response
+export interface GetStatusOverviewArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 历史天数（1-90，默认 90）。 */
+  days?: number;
 }
 export type GetStatusRatelimitResponse =
   Internal.GetStatusRatelimit200Response
@@ -1649,6 +1905,30 @@ export interface PostWebTomarkdownAsyncArgs {
   /** 需要转换的网页URL。URL必须经过编码。 */
   url: string;
 }
+export type PostExecutionRunResponse =
+  Internal.PostExecutionRun200Response
+export interface PostExecutionRunArgs {
+  /** 为 true 时会自动附加 `_t` 时间戳，绕过服务端缓存。 */
+  disableCache?: boolean;
+  /** Same as `disableCache`. Kept for compatibility. */
+  "disable_cache"?: boolean;
+  /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
+  _t?: string | number;
+  /** 完整的源代码内容。最大 65536 字节。 */
+  code: string;
+  /** 编程语言及其推荐标识符。 */
+  language: string;
+  /** 沙盒的网络访问策略。未提供时默认采用 offline 断网模式。 */
+  network?: Record<string, unknown>;
+  /** 请求加载的第三方库运行包。可选值：python-libs、node-libs（JavaScript/TypeScript 共用）、go-libs、c-libs、cpp-libs。各包包含的库请见[支持的库列表](#enum-list)。不需要时传空数组 [] 或不传。 */
+  packs?: unknown[];
+  /** 传递给程序的标准输入流内容。最大 65536 字节。 */
+  stdin?: string;
+  /** 用户程序的执行超时时间（毫秒）。范围 1 - 30000。 */
+  timeoutMs?: number;
+  /** Same as `timeoutMs`. Kept for compatibility. */
+  "timeout_ms"?: number;
+}
 export type GetSensitiveWordAnalyzeQueryResponse =
   Internal.PostSensitiveWordAnalyze200Response
 export interface GetSensitiveWordAnalyzeQueryArgs {
@@ -1670,8 +1950,10 @@ export interface PostSensitiveWordAnalyzeArgs {
   "disable_cache"?: boolean;
   /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
   _t?: string | number;
-  /** 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。 */
-  keywords: unknown[];
+  /** 要分析的单个关键词。最长 1,000 字符。 */
+  keyword?: string;
+  /** 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。 */
+  keywords?: unknown[];
 }
 export type PostSensitiveWordQuickCheckResponse =
   Internal.PostSensitiveWordQuickCheck200Response
@@ -1682,7 +1964,7 @@ export interface PostSensitiveWordQuickCheckArgs {
   "disable_cache"?: boolean;
   /** 手动指定缓存穿透时间戳。传入后会原样带到查询参数中。 */
   _t?: string | number;
-  /** 需要检测的文本内容。支持简体和繁体中文。 */
+  /** 需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。 */
   text: string;
 }
 export type GetSearchEnginesResponse =
@@ -1877,6 +2159,10 @@ export interface PostWatermarkProducerCodeArgs {
 // Facade per tag.
 export class UapiClient {
   private http: HTTP
+  readonly aiAndModels: AiAndModelsApi
+  readonly "AI & Models": AiAndModelsApi
+  readonly billing: BillingApi
+  readonly "Billing": BillingApi
   readonly clipzyZaiXianJianTieBan: ClipzyZaiXianJianTieBanApi
   readonly "Clipzy 在线剪贴板": ClipzyZaiXianJianTieBanApi
   readonly convert: ConvertApi
@@ -1885,6 +2171,8 @@ export class UapiClient {
   readonly "Daily": DailyApi
   readonly dictionary: DictionaryApi
   readonly "Dictionary": DictionaryApi
+  readonly food: FoodApi
+  readonly "Food": FoodApi
   readonly game: GameApi
   readonly "Game": GameApi
   readonly image: ImageApi
@@ -1907,6 +2195,8 @@ export class UapiClient {
   readonly "Translate": TranslateApi
   readonly webparse: WebparseApi
   readonly "WebParse": WebparseApi
+  readonly daiMaZhiXing: DaiMaZhiXingApi
+  readonly "代码执行": DaiMaZhiXingApi
   readonly minGanCiShiBie: MinGanCiShiBieApi
   readonly "敏感词识别": MinGanCiShiBieApi
   readonly zhiNengSouSuo: ZhiNengSouSuoApi
@@ -1918,6 +2208,12 @@ export class UapiClient {
     const token = typeof tokenOrOptions === 'string' ? tokenOrOptions : undefined
     const options = typeof tokenOrOptions === 'string' ? maybeOptions : (tokenOrOptions ?? {})
     this.http = new HTTP({ baseURL, token, ...options })
+    const aiAndModels = new AiAndModelsApi(this.http)
+    this.aiAndModels = aiAndModels
+    this["AI & Models"] = aiAndModels
+    const billing = new BillingApi(this.http)
+    this.billing = billing
+    this["Billing"] = billing
     const clipzyZaiXianJianTieBan = new ClipzyZaiXianJianTieBanApi(this.http)
     this.clipzyZaiXianJianTieBan = clipzyZaiXianJianTieBan
     this["Clipzy 在线剪贴板"] = clipzyZaiXianJianTieBan
@@ -1930,6 +2226,9 @@ export class UapiClient {
     const dictionary = new DictionaryApi(this.http)
     this.dictionary = dictionary
     this["Dictionary"] = dictionary
+    const food = new FoodApi(this.http)
+    this.food = food
+    this["Food"] = food
     const game = new GameApi(this.http)
     this.game = game
     this["Game"] = game
@@ -1963,6 +2262,9 @@ export class UapiClient {
     const webparse = new WebparseApi(this.http)
     this.webparse = webparse
     this["WebParse"] = webparse
+    const daiMaZhiXing = new DaiMaZhiXingApi(this.http)
+    this.daiMaZhiXing = daiMaZhiXing
+    this["代码执行"] = daiMaZhiXing
     const minGanCiShiBie = new MinGanCiShiBieApi(this.http)
     this.minGanCiShiBie = minGanCiShiBie
     this["敏感词识别"] = minGanCiShiBie
@@ -1976,6 +2278,73 @@ export class UapiClient {
 
   get lastResponseMeta(): ResponseMeta | undefined {
     return this.http.getLastResponseMeta()
+  }
+}
+export class AiAndModelsApi {
+  constructor(private http: HTTP) {}
+
+  /** 查询 AI 模型列表 */
+  async getAiModels(args: GetAiModelsArgs = {} as GetAiModelsArgs
+  ): Promise<GetAiModelsResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argQ = args.q
+    if (argQ !== undefined) query["q"] = argQ
+    const argProvider = args.provider
+    if (argProvider !== undefined) query["provider"] = argProvider
+    const argType = args.type
+    if (argType !== undefined) query["type"] = argType
+    const argModality = args.modality
+    if (argModality !== undefined) query["modality"] = argModality
+    const argCapability = args.capability
+    if (argCapability !== undefined) query["capability"] = argCapability
+    const argSort = args.sort
+    if (argSort !== undefined) query["sort"] = argSort
+    const argOrder = args.order
+    if (argOrder !== undefined) query["order"] = argOrder
+    const argPage = args.page
+    if (argPage !== undefined) query["page"] = argPage
+    const argLimit = args.limit
+    if (argLimit !== undefined) query["limit"] = argLimit
+    let requestPath = '/api/v1/ai/models'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetAiModelsResponse
+  }
+}
+export class BillingApi {
+  constructor(private http: HTTP) {}
+
+  /** 查询账户余额与配额快照 */
+  async getBillingBalance(
+  ): Promise<GetBillingBalanceResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    let requestPath = '/api/v1/billing/balance'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetBillingBalanceResponse
   }
 }
 export class ClipzyZaiXianJianTieBanApi {
@@ -2225,6 +2594,8 @@ export class DictionaryApi {
     if (argWord !== undefined) query["word"] = argWord
     const argLang = args.lang
     if (argLang !== undefined) query["lang"] = argLang
+    const argEngine = args.engine
+    if (argEngine !== undefined) query["engine"] = argEngine
     let requestPath = '/api/v1/dictionary/lookup'
     const responseKind = 'json'
     return await this.http.request(
@@ -2236,6 +2607,140 @@ export class DictionaryApi {
       responseKind,
       disableCache !== undefined ? { disableCache } : undefined,
     ) as GetDictionaryLookupResponse
+  }
+
+  /** 词典推荐语 */
+  async getDictionarySuggest(args: GetDictionarySuggestArgs
+  ): Promise<GetDictionarySuggestResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argQ = args.q
+    if (argQ !== undefined) query["q"] = argQ
+    const argLimit = args.limit
+    if (argLimit !== undefined) query["limit"] = argLimit
+    let requestPath = '/api/v1/dictionary/suggest'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetDictionarySuggestResponse
+  }
+}
+export class FoodApi {
+  constructor(private http: HTTP) {}
+
+  /** 食材搜索 */
+  async getFoodIngredient(args: GetFoodIngredientArgs
+  ): Promise<GetFoodIngredientResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argKeyword = args.keyword
+    if (argKeyword !== undefined) query["keyword"] = argKeyword
+    const argPage = args.page
+    if (argPage !== undefined) query["page"] = argPage
+    let requestPath = '/api/v1/food/ingredient'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetFoodIngredientResponse
+  }
+
+  /** 食材营养详情 */
+  async getFoodIngredientDetail(args: GetFoodIngredientDetailArgs = {} as GetFoodIngredientDetailArgs
+  ): Promise<GetFoodIngredientDetailResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argName = args.name
+    if (argName !== undefined) query["name"] = argName
+    const argCode = args.code
+    if (argCode !== undefined) query["code"] = argCode
+    let requestPath = '/api/v1/food/ingredient/detail'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetFoodIngredientDetailResponse
+  }
+
+  /** 菜谱搜索 */
+  async getFoodRecipe(args: GetFoodRecipeArgs
+  ): Promise<GetFoodRecipeResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argKeyword = args.keyword
+    if (argKeyword !== undefined) query["keyword"] = argKeyword
+    let requestPath = '/api/v1/food/recipe'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetFoodRecipeResponse
+  }
+
+  /** 菜谱详情 */
+  async getFoodRecipeDetail(args: GetFoodRecipeDetailArgs
+  ): Promise<GetFoodRecipeDetailResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argId = args.id
+    if (argId !== undefined) query["id"] = argId
+    let requestPath = '/api/v1/food/recipe/detail'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetFoodRecipeDetailResponse
   }
 }
 export class GameApi {
@@ -2259,6 +2764,31 @@ export class GameApi {
       responseKind,
       disableCache !== undefined ? { disableCache } : undefined,
     ) as GetGameEpicFreeResponse
+  }
+
+  /** 查询 MC 基岩版服务器 */
+  async getGameMinecraftBedrockstatus(args: GetGameMinecraftBedrockstatusArgs
+  ): Promise<GetGameMinecraftBedrockstatusResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argServer = args.server
+    if (argServer !== undefined) query["server"] = argServer
+    let requestPath = '/api/v1/game/minecraft/bedrockstatus'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetGameMinecraftBedrockstatusResponse
   }
 
   /** 查询 MC 曾用名 */
@@ -2503,6 +3033,8 @@ export class ImageApi {
     if (argRandom !== undefined) query["random"] = argRandom
     const argResolution = args.resolution
     if (argResolution !== undefined) query["resolution"] = argResolution
+    const argMarket = args.market
+    if (argMarket !== undefined) query["market"] = argMarket
     const argFormat = args.format
     if (argFormat !== undefined) query["format"] = argFormat
     let requestPath = '/api/v1/image/bing-daily'
@@ -2743,6 +3275,74 @@ export class ImageApi {
     ) as PostImageFrombase64Response
   }
 
+  /** 图片抠图（背景移除） */
+  async postImageMatting(args: PostImageMattingArgs
+  ): Promise<PostImageMattingResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body = new FormData()
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argBackgroundColor = args.backgroundColor ?? args["background_color"]
+    if (argBackgroundColor !== undefined) {
+      body.append("background_color", toMultipartText(argBackgroundColor))
+    }
+    const argFeatherPx = args.featherPx ?? args["feather_px"]
+    if (argFeatherPx !== undefined) {
+      body.append("feather_px", toMultipartText(argFeatherPx))
+    }
+    const argFile = args.file
+    if (argFile !== undefined) {
+      const multipartPartFile = await toNodeFilePart(argFile)
+      body.append("file", multipartPartFile.value, multipartPartFile.fileName)
+    }
+    const argImageBase64 = args.imageBase64 ?? args["image_base64"]
+    if (argImageBase64 !== undefined) {
+      body.append("image_base64", toMultipartText(argImageBase64))
+    }
+    const argImageName = args.imageName ?? args["image_name"]
+    if (argImageName !== undefined) {
+      body.append("image_name", toMultipartText(argImageName))
+    }
+    const argJpegQuality = args.jpegQuality ?? args["jpeg_quality"]
+    if (argJpegQuality !== undefined) {
+      body.append("jpeg_quality", toMultipartText(argJpegQuality))
+    }
+    const argModel = args.model
+    if (argModel !== undefined) {
+      body.append("model", toMultipartText(argModel))
+    }
+    const argOutFormat = args.outFormat ?? args["out_format"]
+    if (argOutFormat !== undefined) {
+      body.append("out_format", toMultipartText(argOutFormat))
+    }
+    const argOutput = args.output
+    if (argOutput !== undefined) {
+      body.append("output", toMultipartText(argOutput))
+    }
+    const argThreshold = args.threshold
+    if (argThreshold !== undefined) {
+      body.append("threshold", toMultipartText(argThreshold))
+    }
+    const argUrl = args.url
+    if (argUrl !== undefined) {
+      body.append("url", toMultipartText(argUrl))
+    }
+    let requestPath = '/api/v1/image/matting'
+    const responseKind = 'json'
+    return await this.http.request(
+      'POST',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      body,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as PostImageMattingResponse
+  }
+
   /** 生成摸摸头GIF */
   async postImageMotou(args: PostImageMotouArgs
   ): Promise<PostImageMotouResponse> {
@@ -2895,7 +3495,7 @@ export class ImageApi {
   }
 
   /** SVG转图片 */
-  async postImageSvg(args: PostImageSvgArgs = {} as PostImageSvgArgs
+  async postImageSvg(args: PostImageSvgArgs
   ): Promise<PostImageSvgResponse> {
     const query: Record<string, unknown> = {}
     const headers: Record<string, string> = {}
@@ -3037,6 +3637,8 @@ export class MiscApi {
     if (argTimezone !== undefined) query["timezone"] = argTimezone
     const argHolidayType = args.holidayType ?? args["holiday_type"]
     if (argHolidayType !== undefined) query["holiday_type"] = argHolidayType
+    const argRegion = args.region
+    if (argRegion !== undefined) query["region"] = argRegion
     const argIncludeNearby = args.includeNearby ?? args["include_nearby"]
     if (argIncludeNearby !== undefined) query["include_nearby"] = argIncludeNearby
     const argNearbyLimit = args.nearbyLimit ?? args["nearby_limit"]
@@ -3317,6 +3919,8 @@ export class MiscApi {
     if (argCarrierCode !== undefined) query["carrier_code"] = argCarrierCode
     const argPhone = args.phone
     if (argPhone !== undefined) query["phone"] = argPhone
+    const argRefresh = args.refresh
+    if (argRefresh !== undefined) query["refresh"] = argRefresh
     let requestPath = '/api/v1/misc/tracking/query'
     const responseKind = 'json'
     return await this.http.request(
@@ -3745,6 +4349,89 @@ export class PoemApi {
     ) as GetSayingResponse
   }
 
+  /** 每日一言 */
+  async getSayingDaily(args: GetSayingDailyArgs = {} as GetSayingDailyArgs
+  ): Promise<GetSayingDailyResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argSource = args.source
+    if (argSource !== undefined) query["source"] = argSource
+    const argCategory = args.category
+    if (argCategory !== undefined) query["category"] = argCategory
+    const argTag = args.tag
+    if (argTag !== undefined) query["tag"] = argTag
+    let requestPath = '/api/v1/saying/daily'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetSayingDailyResponse
+  }
+
+  /** 一言语料库目录 */
+  async getSayingList(args: GetSayingListArgs = {} as GetSayingListArgs
+  ): Promise<GetSayingListResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argSource = args.source
+    if (argSource !== undefined) query["source"] = argSource
+    let requestPath = '/api/v1/saying/list'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetSayingListResponse
+  }
+
+  /** 按当前时段推荐一言 */
+  async getSayingMoment(args: GetSayingMomentArgs = {} as GetSayingMomentArgs
+  ): Promise<GetSayingMomentResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argSource = args.source
+    if (argSource !== undefined) query["source"] = argSource
+    const argCategory = args.category
+    if (argCategory !== undefined) query["category"] = argCategory
+    const argTag = args.tag
+    if (argTag !== undefined) query["tag"] = argTag
+    let requestPath = '/api/v1/saying/moment'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetSayingMomentResponse
+  }
+
   /** 一言（随机/每日/场景/此刻） */
   async getSayingRandom(args: GetSayingRandomArgs = {} as GetSayingRandomArgs
   ): Promise<GetSayingRandomResponse> {
@@ -3776,6 +4463,80 @@ export class PoemApi {
       responseKind,
       disableCache !== undefined ? { disableCache } : undefined,
     ) as GetSayingRandomResponse
+  }
+
+  /** 按场景推荐一言 */
+  async getSayingRecommend(args: GetSayingRecommendArgs = {} as GetSayingRecommendArgs
+  ): Promise<GetSayingRecommendResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argScene = args.scene
+    if (argScene !== undefined) query["scene"] = argScene
+    const argSource = args.source
+    if (argSource !== undefined) query["source"] = argSource
+    const argCategory = args.category
+    if (argCategory !== undefined) query["category"] = argCategory
+    const argTag = args.tag
+    if (argTag !== undefined) query["tag"] = argTag
+    let requestPath = '/api/v1/saying/recommend'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetSayingRecommendResponse
+  }
+
+  /** 按文本关键词匹配一言 */
+  async postSayingMatch(args: PostSayingMatchArgs
+  ): Promise<PostSayingMatchResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argCategory = args.category
+    if (argCategory !== undefined) {
+      body["category"] = argCategory
+    }
+    const argLimit = args.limit
+    if (argLimit !== undefined) {
+      body["limit"] = argLimit
+    }
+    const argSource = args.source
+    if (argSource !== undefined) {
+      body["source"] = argSource
+    }
+    const argTag = args.tag
+    if (argTag !== undefined) {
+      body["tag"] = argTag
+    }
+    const argText = args.text
+    if (argText !== undefined) {
+      body["text"] = argText
+    }
+    let requestPath = '/api/v1/saying/match'
+    const responseKind = 'json'
+    return await this.http.request(
+      'POST',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as PostSayingMatchResponse
   }
 }
 export class RandomApi {
@@ -4147,6 +4908,51 @@ export class SocialApi {
 }
 export class StatusApi {
   constructor(private http: HTTP) {}
+
+  /** 获取应用版本信息 */
+  async getStatusInfo(
+  ): Promise<GetStatusInfoResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    let requestPath = '/api/v1/status/info'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetStatusInfoResponse
+  }
+
+  /** 获取公开状态概览 */
+  async getStatusOverview(args: GetStatusOverviewArgs = {} as GetStatusOverviewArgs
+  ): Promise<GetStatusOverviewResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argDays = args.days
+    if (argDays !== undefined) query["days"] = argDays
+    let requestPath = '/api/v1/status/overview'
+    const responseKind = 'json'
+    return await this.http.request(
+      'GET',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as GetStatusOverviewResponse
+  }
 
   /** 限流状态 */
   async getStatusRatelimit(args: GetStatusRatelimitArgs
@@ -4869,6 +5675,56 @@ export class WebparseApi {
     ) as PostWebTomarkdownAsyncResponse
   }
 }
+export class DaiMaZhiXingApi {
+  constructor(private http: HTTP) {}
+
+  /** 在线运行代码 */
+  async postExecutionRun(args: PostExecutionRunArgs
+  ): Promise<PostExecutionRunResponse> {
+    const query: Record<string, unknown> = {}
+    const headers: Record<string, string> = {}
+    const body: Record<string, unknown> = {}
+    let disableCache: boolean | undefined
+    disableCache = args.disableCache ?? args["disable_cache"]
+    const argCacheBuster = args._t
+    if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argCode = args.code
+    if (argCode !== undefined) {
+      body["code"] = argCode
+    }
+    const argLanguage = args.language
+    if (argLanguage !== undefined) {
+      body["language"] = argLanguage
+    }
+    const argNetwork = args.network
+    if (argNetwork !== undefined) {
+      body["network"] = argNetwork
+    }
+    const argPacks = args.packs
+    if (argPacks !== undefined) {
+      body["packs"] = argPacks
+    }
+    const argStdin = args.stdin
+    if (argStdin !== undefined) {
+      body["stdin"] = argStdin
+    }
+    const argTimeoutMs = args.timeoutMs ?? args["timeout_ms"]
+    if (argTimeoutMs !== undefined) {
+      body["timeout_ms"] = argTimeoutMs
+    }
+    let requestPath = '/api/v1/execution/run'
+    const responseKind = 'json'
+    return await this.http.request(
+      'POST',
+      requestPath,
+      Object.keys(query).length > 0 ? query : undefined,
+      Object.keys(body).length > 0 ? body : undefined,
+      Object.keys(headers).length > 0 ? headers : undefined,
+      responseKind,
+      disableCache !== undefined ? { disableCache } : undefined,
+    ) as PostExecutionRunResponse
+  }
+}
 export class MinGanCiShiBieApi {
   constructor(private http: HTTP) {}
 
@@ -4907,6 +5763,10 @@ export class MinGanCiShiBieApi {
     disableCache = args.disableCache ?? args["disable_cache"]
     const argCacheBuster = args._t
     if (argCacheBuster !== undefined) query["_t"] = argCacheBuster
+    const argKeyword = args.keyword
+    if (argKeyword !== undefined) {
+      body["keyword"] = argKeyword
+    }
     const argKeywords = args.keywords
     if (argKeywords !== undefined) {
       body["keywords"] = argKeywords
